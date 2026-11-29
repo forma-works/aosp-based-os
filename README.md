@@ -9,16 +9,21 @@ displays **AOSP OS Cuttlefish** as its model.
 
 This repo contains the custom product makefiles, source manifests,
 [build and setup scripts](scripts/), and [Ubuntu AppArmor profiles](apparmor/).
-The first clone at `~/aosp-based-os` gives you the host setup scripts.
-When you run `repo sync` from `~/aosp`, it reads the manifests and downloads
-the pinned Android 17 source. It also creates a separate copy of this repo
-at `~/aosp/device/aosp_os/cuttlefish`. The Android build reads the custom
-product makefiles from that copy, so make product changes there when testing
-a local build.
-On the host, the setup scripts install Ubuntu build dependencies and build and
-install the Cuttlefish host packages from a pinned revision of Google's
-`android-cuttlefish` repository. Cuttlefish uses the host's KVM support to run
-the Android image you build.
+
+There are two checkouts on your Linux build machine.
+
+- **Setup checkout.** Clone this Git repository anywhere convenient so you
+  can run the host setup scripts. They install Ubuntu build dependencies and
+  build and install Cuttlefish host packages from a pinned revision of Google's
+  `android-cuttlefish` repository. Cuttlefish uses KVM to run the Android image.
+- **Android workspace.** Pick a separate directory for the full source tree.
+  In that directory, `repo init` selects this repository's manifest and
+  `repo sync` fetches the pinned Android 17 source and the custom product.
+  The manifest places the product at `device/aosp_os/cuttlefish` relative to
+  the workspace root. Edit the makefiles there when testing product changes.
+
+The commands below use `~/aosp-based-os` for the setup checkout and
+`~/aosp` for the Android workspace. You can choose either location.
 
 | File | What it controls |
 | --- | --- |
@@ -31,8 +36,8 @@ the Android image you build.
 
 Use an x86-64 Ubuntu 24.04 machine with KVM access, sudo, and Git credentials
 that can read this private repository. Enable nested virtualization if the host
-is itself a VM. The reference VM has 16 vCPUs, about 62 GiB of RAM available to
-Linux, and a 500 GiB disk.
+is itself a VM. For sizing, the reference build host has 16 vCPUs, about 62 GiB
+of RAM available to Linux, and a 500 GiB disk.
 
 Clone the project outside the Android source tree and install the host
 dependencies and Cuttlefish packages.
