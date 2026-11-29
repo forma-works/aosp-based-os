@@ -1,70 +1,93 @@
-# AOSP OS
+# AOSP-based OS
 
-This repository contains the custom Cuttlefish phone product, pinned upstream
-Android 17 revisions, host setup scripts, and project notes.
+A custom Android OS project built on AOSP for Cuttlefish. The current goal is
+to learn how Android is built and experiment with changes in a virtual phone.
+The custom product inherits the stock x86-64 Cuttlefish phone configuration and
+displays **AOSP OS Cuttlefish** as its model.
 
-## Rebuild on a replacement VM
+## How the checkout fits together
 
-Use Ubuntu 24.04 with nested virtualization and access to this private GitHub
-repository. The reference VM uses Google Cloud’s `n2-standard-16` machine type with
-16 vCPUs, 62 GiB of RAM available to Linux,
-and a 500 GiB Balanced persistent disk. See Project.txt for the current Google
-Cloud project, zone, and VM settings. Configure SSH and GitHub authentication
-separately.
+Use Android's `repo` tool to assemble the full source tree. This Git repository
+serves as the manifest repository and is also checked out inside the Android
+tree at `device/aosp_os/cuttlefish`.
 
-Clone this repository outside the Android checkout. On the VM, install the build
-dependencies and Cuttlefish host packages:
+| File | What it controls |
+| --- | --- |
+| [default.xml](default.xml) | Adds the custom product from this repository's `main` branch. |
+| [manifests/aosp-stock.xml](manifests/aosp-stock.xml) | Pins the upstream Android 17 repositories to specific commits. |
+| [AndroidProducts.mk](AndroidProducts.mk) | Registers the custom product and its lunch target. |
+| [aosp_os_cf.mk](aosp_os_cf.mk) | Inherits the stock phone configuration and sets the custom product name and model. |
+
+## Set up a build host
+
+Use an x86-64 Ubuntu 24.04 machine with KVM access, sudo, and Git credentials
+that can read this private repository. Enable nested virtualization if the host
+is itself a VM. The reference VM has 16 vCPUs, about 62 GiB of RAM available to
+Linux, and a 500 GiB disk.
+
+Clone the project outside the Android source tree and install the host
+dependencies and Cuttlefish packages.
 
 ```sh
-git clone https://github.com/marcellofuschi/aosp-os-product.git ~/aosp-os-product
-~/aosp-os-product/scripts/aosp-setup.sh --host-only
-~/aosp-os-product/scripts/aosp-tools.sh
+git clone https://github.com/marcellofuschi/aosp-based-os.git ~/aosp-based-os
+~/aosp-based-os/scripts/aosp-setup.sh --host-only
+~/aosp-based-os/scripts/aosp-tools.sh --cuttlefish-only
 ```
 
-Reconnect over SSH after the group changes. Install the two AppArmor profiles
-and build the pinned workspace:
+Reconnect over SSH so the new Linux group memberships take effect. On a fresh
+host, sync into an empty directory and load the AppArmor profiles for the
+checkout's build sandbox and virtual machine.
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
 mkdir -p ~/aosp
 cd ~/aosp
-repo init --partial-clone --no-use-superproject -u https://github.com/marcellofuschi/aosp-os-product.git -b main
+repo init --partial-clone --no-use-superproject -u https://github.com/marcellofuschi/aosp-based-os.git -b main
 repo sync -c -j8
-device/aosp_os/cuttlefish/install-workspace-notes.sh "$PWD"
 device/aosp_os/cuttlefish/scripts/install-apparmor-profiles.sh "$PWD"
-source build/envsetup.sh
-lunch aosp_os_cf-aosp_current-userdebug
-m
 ```
 
-The notes installer copies the workspace instructions and project notes,
-including the HTML concept file. Merge local edits if it reports a conflict.
-The AppArmor installer renders the profiles for the actual checkout path and
-loads them on the VM.
+## Build and boot
 
-## Verify the custom image
-
-From the build shell:
+From the Android checkout, select the custom target and build it. If a
+Cuttlefish instance is already using this checkout's images, run `stop_cvd`
+from the build shell before rebuilding.
 
 ```sh
+cd ~/aosp
+source build/envsetup.sh
+lunch aosp_os_cf-aosp_current-userdebug
+NINJA_ARGS=--local_jobs=6 m
 launch_cvd --daemon --num_instances=1 --report_anonymous_usage_stats=n
+```
+
+Run the same build command after editing the product makefile. It reuses
+previous build outputs, including after an interruption. The six-job limit
+keeps parallel build and test work within the reference VM's memory.
+
+## Verify the running image
+
+With one device connected, wait until `sys.boot_completed` returns `1`.
+Confirm the build type is `userdebug` and the model is `AOSP OS Cuttlefish`,
+then run the SDK-level smoke test.
+
+```sh
 adb devices -l
 adb shell getprop sys.boot_completed
 adb shell getprop ro.build.type
 adb shell getprop ro.product.model
 adb shell getprop ro.build.fingerprint
 NINJA_ARGS=--local_jobs=6 atest 'CtsOsTestCases:android.os.cts.BuildTest#testSdkInt'
+```
+
+To record the exact revisions tested, export a manifest from the Android
+checkout. Save it with the build fingerprint and test result. Commit or back
+up any local source changes separately.
+
+```sh
 repo manifest -r -o "$HOME/aosp-custom-revisions.xml"
 ```
 
-Expect boot completion `1`, build type `userdebug`, and model
-`AOSP OS Cuttlefish`. The six-job limit avoided the first smoke test running
-out of memory on the reference VM.
-
-The upstream revisions are pinned by commit in `manifests/aosp-stock.xml`. The
-custom product follows `main`. Export the exact revisions after verification
-to record the tested product commit.
-
-The remaining scripts preserve the original VM workflow, which built the stock
-product first and staged the custom product from a local mirror. The steps above
-build the custom product directly using the pinned GitHub manifest.
+[Project.txt](Project.txt) has the original VM recovery steps and stock
+verification history. The [concept notes](malleable-smartphone-os-notes.html)
+describe the longer-term direction.

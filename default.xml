@@ -2,6 +2,6 @@
 <manifest>
   <include name="manifests/aosp-stock.xml"/>
   <remote name="github" fetch="https://github.com/marcellofuschi/"/>
-  <project name="aosp-os-product" path="device/aosp_os/cuttlefish"
+  <project name="aosp-based-os" path="device/aosp_os/cuttlefish"
            remote="github" revision="refs/heads/main"/>
 </manifest>

@@ -5,8 +5,10 @@ for attempt in $(seq 1 120); do
   sleep 5
 done
 test -x "$HOME/.local/bin/repo"
-sudo npm install -g @openai/codex
-codex --version
+if [[ "${1:-}" != --cuttlefish-only ]]; then
+  sudo npm install -g @openai/codex
+  codex --version
+fi
 cd "$HOME"
 if [[ ! -d android-cuttlefish/.git ]]; then
   git clone https://github.com/google/android-cuttlefish.git
