@@ -1,0 +1,6 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+"@AOSP_ROOT@/prebuilts/build-tools/linux-x86/bin/nsjail" flags=(unconfined) {
+  userns,
+}

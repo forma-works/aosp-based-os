@@ -44,6 +44,12 @@ BUILD CHECKPOINT — 29 NOVEMBER 2026, 11:00 UTC (12:00 CET)
 - aosp-custom was waiting for stock verification. The build had not started, and ~/aosp-custom-build.log was empty.
 - All three tmux sessions were left running.
 
+BUILD CHECKPOINT — 29 NOVEMBER 2026, 20:55 UTC
+
+- The stock build completed and Android booted as userdebug. The verified pinned stock manifest is at ~/aosp/aosp-baseline.xml.
+- Ubuntu 24.04 AppArmor blocked user namespace operations in both the prebuilt nsjail and the Cuttlefish crosvm. The VM loads per-executable profiles from /etc/apparmor.d/aosp-nsjail and /etc/apparmor.d/aosp-crosvm. Recreate both profiles with the actual executable paths when provisioning another VM.
+- The first Atest attempt exhausted the VM's memory while running R8 jobs. The verification retry and queued custom job use NINJA_ARGS=--local_jobs=6 on this VM. Check the live logs for the test and custom build results.
+
 HOW TO RESUME
 
 Run these commands in macOS Terminal. If the VM is stopped and you are ready to resume work, start it from the MacBook Pro before connecting.

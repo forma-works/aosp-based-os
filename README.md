@@ -1,28 +1,69 @@
 # AOSP OS
 
-This repository contains the custom Cuttlefish phone product, the pinned upstream
-Android 17 build inputs, and workspace instructions. Google’s `repo` tool
-fetches the AOSP source from Android Git repositories.
+This repository contains the custom Cuttlefish phone product, pinned upstream
+Android 17 revisions, host setup scripts, and project notes.
 
-## Set up a fresh workspace
+## Rebuild on a replacement VM
 
-Set up an AOSP build host with Google's `repo` tool and Git access to this
-private GitHub repository. In an empty directory on that host, run:
+Use Ubuntu 24.04 with nested virtualization and access to this private GitHub
+repository. The reference VM has 16 vCPUs, 62 GiB of RAM available to Linux,
+and a 500 GiB Balanced persistent disk. See Project.txt for the current Google
+Cloud project, zone, and VM settings. Configure SSH and GitHub authentication
+separately.
+
+Clone this repository outside the Android checkout. On the VM, install the build
+dependencies and Cuttlefish host packages:
 
 ```sh
-repo init -u https://github.com/marcellofuschi/aosp-os-product.git -b main
-repo sync
+git clone https://github.com/marcellofuschi/aosp-os-product.git ~/aosp-os-product
+~/aosp-os-product/scripts/aosp-setup.sh --host-only
+~/aosp-os-product/scripts/aosp-tools.sh
+```
+
+Reconnect over SSH after the group changes. Install the two AppArmor profiles
+and build the pinned workspace:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+mkdir -p ~/aosp
+cd ~/aosp
+repo init --partial-clone --no-use-superproject -u https://github.com/marcellofuschi/aosp-os-product.git -b main
+repo sync -c -j8
 device/aosp_os/cuttlefish/install-workspace-notes.sh "$PWD"
+device/aosp_os/cuttlefish/scripts/install-apparmor-profiles.sh "$PWD"
 source build/envsetup.sh
 lunch aosp_os_cf-aosp_current-userdebug
 m
 ```
 
-The notes installer copies `AGENTS.md` to the workspace root and `Project.txt`
-to `~/project-notes/`. If either destination differs from the tracked copy,
-merge the two copies before rerunning the script.
+The notes installer copies the workspace instructions and project notes,
+including the HTML concept file. Merge local edits if it reports a conflict.
+The AppArmor installer renders the profiles for the actual checkout path and
+loads them on the VM.
 
-The upstream revisions come from the stock build's input snapshot and are pinned
-by commit. The custom product follows `main`. To record exact revisions after
-syncing, run `repo manifest -r -o aosp-custom-revisions.xml` from the workspace
-root.
+## Verify the custom image
+
+From the build shell:
+
+```sh
+launch_cvd --daemon --num_instances=1 --report_anonymous_usage_stats=n
+adb devices -l
+adb shell getprop sys.boot_completed
+adb shell getprop ro.build.type
+adb shell getprop ro.product.model
+adb shell getprop ro.build.fingerprint
+NINJA_ARGS=--local_jobs=6 atest 'CtsOsTestCases:android.os.cts.BuildTest#testSdkInt'
+repo manifest -r -o "$HOME/aosp-custom-revisions.xml"
+```
+
+Expect boot completion `1`, build type `userdebug`, and model
+`AOSP OS Cuttlefish`. The six-job limit avoided the first smoke test running
+out of memory on the reference VM.
+
+The upstream revisions are pinned by commit in `manifests/aosp-stock.xml`. The
+custom product follows `main`. Export the exact revisions after verification
+to record the tested product commit.
+
+The remaining scripts preserve the original VM workflow, which built the stock
+product first and staged the custom product from a local mirror. The steps above
+build the custom product directly using the pinned GitHub manifest.
