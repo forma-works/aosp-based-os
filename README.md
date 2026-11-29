@@ -9,8 +9,12 @@ displays **AOSP OS Cuttlefish** as its model.
 
 This repo contains the custom product makefiles, source manifests,
 [build and setup scripts](scripts/), and [Ubuntu AppArmor profiles](apparmor/).
-Android's `repo` tool uses the manifests to fetch the pinned upstream Android
-17 source and places this repo inside that tree at `device/aosp_os/cuttlefish`.
+The first clone at `~/aosp-based-os` gives you the host setup scripts.
+When you run `repo sync` from `~/aosp`, it reads the manifests and downloads
+the pinned Android 17 source. It also creates a separate copy of this repo
+at `~/aosp/device/aosp_os/cuttlefish`. The Android build reads the custom
+product makefiles from that copy, so make product changes there when testing
+a local build.
 On the host, the setup scripts install Ubuntu build dependencies and build and
 install the Cuttlefish host packages from a pinned revision of Google's
 `android-cuttlefish` repository. Cuttlefish uses the host's KVM support to run
