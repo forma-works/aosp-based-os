@@ -1,46 +1,37 @@
 # AOSP-based OS
 
-A custom Android OS project built on AOSP for Cuttlefish. The current goal is
-to learn how Android is built and experiment with changes in a virtual phone.
-The custom product inherits the stock x86-64 Cuttlefish phone configuration and
-displays **AOSP OS Cuttlefish** as its model.
+This project is a way to learn how Android works by building it and changing
+it. It uses the Android Open Source Project (AOSP) as its base and runs on
+Cuttlefish, a virtual Android phone you can use in a browser. Today our build
+uses the standard Cuttlefish phone setup and changes the model name to
+**AOSP OS Cuttlefish**.
 
-## How the checkout fits together
+## What's in this repo
 
-This repo contains the custom product makefiles, source manifests,
-[build and setup scripts](scripts/), and [Ubuntu AppArmor profiles](apparmor/).
+- [AndroidProducts.mk](AndroidProducts.mk) registers our Android build target.
+  [aosp_os_cf.mk](aosp_os_cf.mk) defines what goes into that build.
+- [default.xml](default.xml) and [manifests/aosp-stock.xml](manifests/aosp-stock.xml)
+  tell Android's `repo` tool which Git projects to download. The Android 17
+  projects are pinned to specific commits. Our project follows `main`.
+- [scripts/](scripts/) contains host setup, build, and test scripts.
+  [apparmor/](apparmor/) contains Ubuntu profiles used by the build tools and
+  virtual phone.
 
-There are two checkouts on your Linux build machine.
+The setup below creates two folders on the Linux machine. The first,
+`~/aosp-based-os`, is a clone of this repo so you can run the setup scripts.
+The second, `~/aosp`, is where you download and build Android. Inside it,
+`repo sync` puts a copy of this repo at `device/aosp_os/cuttlefish` so the
+Android build can find our makefiles. The two folders under `~` are example
+locations. The path inside the Android workspace comes from the manifest.
 
-- **Setup checkout.** Clone this Git repository anywhere convenient so you
-  can run the host setup scripts. They install Ubuntu build dependencies and
-  build and install Cuttlefish host packages from a pinned revision of Google's
-  `android-cuttlefish` repository. Cuttlefish uses KVM to run the Android image.
-- **Android workspace.** Pick a separate directory for the full source tree.
-  In that directory, `repo init` selects this repository's manifest and
-  `repo sync` fetches the pinned Android 17 source and the custom product.
-  The manifest places the product at `device/aosp_os/cuttlefish` relative to
-  the workspace root. Edit the makefiles there when testing product changes.
+## Build and run Android
 
-The commands below use `~/aosp-based-os` for the setup checkout and
-`~/aosp` for the Android workspace. You can choose either location.
+### 1. Set up the Linux machine
 
-| File | What it controls |
-| --- | --- |
-| [default.xml](default.xml) | Adds the custom product from this repository's `main` branch. |
-| [manifests/aosp-stock.xml](manifests/aosp-stock.xml) | Pins the upstream Android 17 repositories to specific commits. |
-| [AndroidProducts.mk](AndroidProducts.mk) | Registers the custom product and its lunch target. |
-| [aosp_os_cf.mk](aosp_os_cf.mk) | Inherits the stock phone configuration and sets the custom product name and model. |
-
-## Set up a build host
-
-Use an x86-64 Ubuntu 24.04 machine with KVM access, sudo, and Git credentials
-that can read this private repository. Enable nested virtualization if the host
-is itself a VM. For sizing, the reference build host has 16 vCPUs, about 62 GiB
-of RAM available to Linux, and a 500 GiB disk.
-
-Clone the project outside the Android source tree and install the host
-dependencies and Cuttlefish packages.
+Use an x86-64 Ubuntu 24.04 machine with sudo, GitHub access to this private
+repo, and KVM, the Linux feature that runs the virtual phone. If Ubuntu itself
+runs in a VM, enable nested virtualization. Our reference machine has 16 vCPUs,
+about 62 GiB of RAM, and a 500 GiB disk.
 
 ```sh
 git clone https://github.com/marcellofuschi/aosp-based-os.git ~/aosp-based-os
@@ -48,9 +39,14 @@ git clone https://github.com/marcellofuschi/aosp-based-os.git ~/aosp-based-os
 ~/aosp-based-os/scripts/aosp-tools.sh --cuttlefish-only
 ```
 
-Reconnect over SSH so the new Linux group memberships take effect. On a fresh
-host, sync into an empty directory and load the AppArmor profiles for the
-checkout's build sandbox and virtual machine.
+The first script installs the Android build dependencies and the `repo` tool.
+The second builds and installs Google's Cuttlefish host software from a pinned
+revision. Log out and back in so your account gets access to KVM.
+
+### 2. Download the Android source
+
+Start in an empty directory for Android. These commands download the code
+and load the Ubuntu AppArmor profiles needed by the build and virtual phone.
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
@@ -61,47 +57,72 @@ repo sync -c -j8
 device/aosp_os/cuttlefish/scripts/install-apparmor-profiles.sh "$PWD"
 ```
 
-## Build and boot
+### 3. Build and open the phone
 
-From the Android checkout, select the custom target and build it. If a
-Cuttlefish instance is already using this checkout's images, run `stop_cvd`
-from the build shell before rebuilding.
+`envsetup.sh` loads Android's build commands into your shell. `lunch` selects
+our Cuttlefish phone in `userdebug` mode, a build with tools for debugging.
+`m` builds the files the virtual phone will boot. The six-job limit helps
+keep memory use within the reference machine's capacity.
 
 ```sh
 cd ~/aosp
 source build/envsetup.sh
 lunch aosp_os_cf-aosp_current-userdebug
 NINJA_ARGS=--local_jobs=6 m
+```
+
+After the build succeeds, start one virtual phone from the same shell.
+
+```sh
 launch_cvd --daemon --num_instances=1 --report_anonymous_usage_stats=n
 ```
 
-Run the same build command after editing the product makefile. It reuses
-previous build outputs, including after an interruption. The six-job limit
-keeps parallel build and test work within the reference VM's memory.
+Open [the phone screen](https://localhost:8443/) in a browser on the Linux
+machine. If you're working over SSH, forward port `8443` to your computer and
+open the same address there.
 
-## Verify the running image
+### 4. Check that it works
 
-With one device connected, wait until `sys.boot_completed` returns `1`.
-Confirm the build type is `userdebug` and the model is `AOSP OS Cuttlefish`,
-then run the SDK-level smoke test.
+`adb` is the command-line tool for talking to Android. Wait until
+`sys.boot_completed` prints `1`. The next two checks should print `userdebug`
+and `AOSP OS Cuttlefish`. The last command runs a quick test of the Android
+version reported to apps.
 
 ```sh
 adb devices -l
 adb shell getprop sys.boot_completed
 adb shell getprop ro.build.type
 adb shell getprop ro.product.model
-adb shell getprop ro.build.fingerprint
 NINJA_ARGS=--local_jobs=6 atest 'CtsOsTestCases:android.os.cts.BuildTest#testSdkInt'
 ```
 
-To record the exact revisions tested, export a manifest from the Android
-checkout. Save it with the build fingerprint and test result. Commit or back
-up any local source changes separately.
+## Make your first change
 
-```sh
-repo manifest -r -o "$HOME/aosp-custom-revisions.xml"
-```
+Try changing `PRODUCT_MODEL` in `device/aosp_os/cuttlefish/aosp_os_cf.mk`
+inside the Android workspace. Stop the phone with `stop_cvd`, run the same
+build command, then launch the phone and check its model again. The build
+reuses work it has already finished, including after an interruption.
 
-[Project.txt](Project.txt) has the original VM recovery steps and stock
-verification history. The [concept notes](malleable-smartphone-os-notes.html)
-describe the longer-term direction.
+When you want a record of a tested build, save its exact source revisions
+with `repo manifest -r -o "$HOME/aosp-custom-revisions.xml"` and its build
+identifier with `adb shell getprop ro.build.fingerprint`. Commit local code
+changes separately so the manifest can refer to them.
+
+## How the project will grow
+
+The longer-term idea is a phone people can shape themselves. They could
+change the home screen and theme, put actions from different apps on one
+screen, or save a prompt for a task they repeat. Android would continue to
+provide the foundation for ordinary Android apps and device features.
+[Read the concept notes](malleable-smartphone-os-notes.html).
+
+- Keep the build configuration, source manifests, and setup scripts here so
+  someone can reproduce the whole system from this repo.
+- Add our own code and tests here as we build it. Keep the screens and themes
+  together. Put the code that gives those screens and prompts permission-checked
+  access to Android and app features in its own module.
+- If an experiment needs a lasting change to an Android component, keep that
+  change in our own Git copy of the component and point the manifest at its
+  tested commit. The manifest can still fetch the rest of Android from upstream.
+
+[Project.txt](Project.txt) records the original VM setup and verification history.
