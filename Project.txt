@@ -5,6 +5,10 @@ GOAL
 
 I am building a custom Android OS on top of AOSP from a MacBook Pro. I use Codex CLI over SSH and VS Code Remote SSH from the MacBook Pro to work in the Linux checkout. The Ubuntu VM builds the userdebug image, runs one Cuttlefish instance, and handles device verification with adb and atest.
 
+My immediate goal is to learn AOSP by experimenting with it. I am new to AOSP and want to get familiar with the source tree, build workflow, and how changes behave on Cuttlefish. Let the experiments inform what I build next.
+
+The malleable-smartphone-os-notes.html file alongside this brief describes the longer-term direction. Use it as background only. Choose experiments based on what I want to learn and wait for an explicit request before turning a concept from that file into implementation work.
+
 Keep build notes, decisions, and copies of manifests alongside this brief. My source checkout and build outputs live on the Linux VM. AOSP uses Google's repo tool to manage its upstream Git projects.
 
 ENVIRONMENT
