@@ -7,9 +7,14 @@ displays **AOSP OS Cuttlefish** as its model.
 
 ## How the checkout fits together
 
-Use Android's `repo` tool to assemble the full source tree. This Git repository
-serves as the manifest repository and is also checked out inside the Android
-tree at `device/aosp_os/cuttlefish`.
+This repo contains the custom product makefiles, source manifests,
+[build and setup scripts](scripts/), and [Ubuntu AppArmor profiles](apparmor/).
+Android's `repo` tool uses the manifests to fetch the pinned upstream Android
+17 source and places this repo inside that tree at `device/aosp_os/cuttlefish`.
+On the host, the setup scripts install Ubuntu build dependencies and build and
+install the Cuttlefish host packages from a pinned revision of Google's
+`android-cuttlefish` repository. Cuttlefish uses the host's KVM support to run
+the Android image you build.
 
 | File | What it controls |
 | --- | --- |
