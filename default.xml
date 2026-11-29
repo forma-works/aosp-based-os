@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <include name="manifests/aosp-stock.xml"/>
+  <remote name="github" fetch="https://github.com/marcellofuschi/"/>
+  <project name="aosp-os-product" path="device/aosp_os/cuttlefish"
+           remote="github" revision="refs/heads/main"/>
+</manifest>
