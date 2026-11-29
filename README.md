@@ -6,7 +6,8 @@ Android 17 revisions, host setup scripts, and project notes.
 ## Rebuild on a replacement VM
 
 Use Ubuntu 24.04 with nested virtualization and access to this private GitHub
-repository. The reference VM has 16 vCPUs, 62 GiB of RAM available to Linux,
+repository. The reference VM uses Google Cloud’s `n2-standard-16` machine type with
+16 vCPUs, 62 GiB of RAM available to Linux,
 and a 500 GiB Balanced persistent disk. See Project.txt for the current Google
 Cloud project, zone, and VM settings. Configure SSH and GitHub authentication
 separately.

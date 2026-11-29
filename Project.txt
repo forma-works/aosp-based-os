@@ -76,6 +76,22 @@ On the VM, check the detached jobs and their logs before restarting anything.
 
 The stock tmux pane is retained after exit. A pane state of 0: means it is running, and 1:0 means it exited successfully. If the VM stopped during a build, check the logs and resume the incomplete step using the existing checkout and output directory. After the first successful build, restarting the VM and launching Cuttlefish can reuse the saved image.
 
+RESUME AN INTERRUPTED CUSTOM BUILD
+
+Once the local manifest exists and the custom product has synced, resume the
+build directly from the existing output directory. The original pipeline
+creates manifest files as part of its first run.
+
+    cd ~/aosp
+    source build/envsetup.sh
+    lunch aosp_os_cf-aosp_current-userdebug
+    NINJA_ARGS=--local_jobs=6 m
+
+After a successful build, launch Cuttlefish and verify the running model and
+Android SDK using the development loop below. Use NINJA_ARGS=--local_jobs=6
+with Atest if its dependencies need to be rebuilt. The stock build, stock
+boot, revision comparison, and testSdkInt all passed on 29 November 2026.
+
 OPEN THE SOURCE WITH CODEX CLI AND VS CODE
 
 Codex CLI sign-in on aosp-dev was completed and verified on 29 November 2026.
