@@ -96,12 +96,76 @@ adb shell getprop ro.product.model
 NINJA_ARGS=--local_jobs=6 atest 'CtsOsTestCases:android.os.cts.BuildTest#testSdkInt'
 ```
 
-## Make your first change
+## See changes on the virtual phone
 
-Try changing `PRODUCT_MODEL` in `device/aosp_os/cuttlefish/aosp_os_cf.mk`
-inside the Android workspace. Stop the phone with `stop_cvd`, run the same
-build command, then launch the phone and check its model again. The build
-reuses work it has already finished, including after an interruption.
+Start the custom Cuttlefish build and open [the phone screen](https://localhost:8443/)
+using the SSH port forward described above. Run the scripts below from the
+product repo on the build VM. Make your edits in the AOSP checkout at `~/aosp`.
+
+### Preview a UI edit as soon as you save
+
+For example, to try a different Wi-Fi tile label in Quick Settings:
+
+1. Start the watcher with `./scripts/preview-ui.py --target systemui --restart-systemui`.
+2. Wait for **Watching**. In `~/aosp/frameworks/base/packages/SystemUI/res/values/strings.xml`,
+   change the text in `quick_settings_wifi_label` and save.
+3. Reopen Quick Settings on the phone after SystemUI restarts. The tile
+   shows the new label.
+
+Choose a watcher based on the part of the UI you're editing.
+
+| Surface | Command | Source directory in `~/aosp` |
+|---|---|---|
+| Quick Settings, notifications, status bar, and lock screen | `./scripts/preview-ui.py --target systemui` | `frameworks/base/packages/SystemUI/res` |
+| Home screen and app drawer | `./scripts/preview-ui.py --target launcher` | `packages/apps/Launcher3/res` or `packages/apps/Launcher3/quickstep/res` |
+| Settings screens | `./scripts/preview-ui.py --target settings` | `packages/apps/Settings/res` |
+| Resources shared by Android apps | `./scripts/preview-ui.py --target framework` | `frameworks/base/core/res/res` |
+
+The watcher packages your edits as a temporary Android resource overlay.
+It handles existing layout and drawable XML and values such as colors,
+strings, dimensions, and styles, including variants like `values-night`.
+Start the watcher before editing, with the same base APK in the build
+output and on the phone. Add `--restart-systemui` for resources that SystemUI
+caches. For a framework resource, reopen the app that uses it if needed.
+
+Press Ctrl+C to remove the overlay and keep your source edits. If the
+watcher was interrupted, run `./scripts/preview-ui.py --target TARGET clear`
+with the same target. To preview another compatible package, run
+`./scripts/preview-ui.py --help` for the package, resource directory, APK,
+signing key, and overlayable group options.
+
+On the reference VM, a theme edit appeared in 2.7 seconds, a Quick Settings
+label in 6.6 seconds, and a Launcher layout edit in 9.7 seconds. These
+measurements include reopening the surface where needed. Framework resource
+resolution was verified separately from on-screen rendering.
+
+### Build and deploy source changes
+
+Stop the relevant watcher before deploying a build. Use the build workflow
+for Java, Kotlin, or native code, new resource IDs, and changes you want
+included in the APK or system image.
+
+| What you changed or want to check | Command |
+|---|---|
+| An app such as SystemUI | `./scripts/iterate-aosp.sh SystemUI` |
+| System services on the `system` partition | `./scripts/iterate-aosp.sh --sync system services` |
+| You only need to check that a module compiles | `./scripts/iterate-aosp.sh --build-only libbinder` |
+| You already built an APK and want to install it again | `./scripts/iterate-aosp.sh --deploy-only SystemUI` |
+| The product definition or files that require new images | `./scripts/iterate-aosp.sh --image` |
+
+The app command builds one module and installs its APK. The partition
+command builds the requested modules, then uses AOSP's
+[adevice](https://android.googlesource.com/platform/tools/asuite/+/refs/tags/android-15.0.0_r5/adevice/)
+to sync changed files and choose the restart. From the AOSP lunch environment,
+`adevice status --partitions system` shows what would change before a sync.
+If it reports that an APK previously installed with adb would take
+precedence over the bundled APK, use the app command to update that package
+or test the bundled copy on a clean guest. The image command stops and
+relaunches Cuttlefish and reuses the existing build output.
+
+On the reference VM, a warm app build with no changes took about 14 seconds
+and APK installation took about 4 seconds. Compiling changes and restarting
+system processes can take longer. Use `atest` for a focused behavior check.
 
 When you want a record of a tested build, save its exact source revisions
 with `repo manifest -r -o "$HOME/aosp-custom-revisions.xml"` and its build
