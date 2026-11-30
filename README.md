@@ -28,8 +28,8 @@ locations. The path inside the Android workspace comes from the manifest.
 
 ### 1. Set up the Linux machine
 
-Use an x86-64 Ubuntu 24.04 machine with sudo, GitHub access to this private
-repo, and KVM, the Linux feature that runs the virtual phone. If Ubuntu itself
+Use an x86-64 Ubuntu 24.04 machine with sudo, GitHub access to both private
+project repos, and KVM, the Linux feature that runs the virtual phone. If Ubuntu itself
 runs in a VM, enable nested virtualization. Our reference machine has 16 vCPUs,
 about 62 GiB of RAM, and a 500 GiB disk.
 
@@ -47,6 +47,9 @@ revision. Log out and back in so your account gets access to KVM.
 
 Start in an empty directory for Android. These commands download the code
 and load the Ubuntu AppArmor profiles needed by the build and virtual phone.
+Git needs HTTPS credentials that can read both the product and Settings
+repos. If you already use GitHub CLI on the build VM, run
+`gh auth setup-git` to make its credentials available to Git and `repo`.
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
@@ -172,6 +175,39 @@ with `repo manifest -r -o "$HOME/aosp-custom-revisions.xml"` and its build
 identifier with `adb shell getprop ro.build.fingerprint`. Commit local code
 changes separately so the manifest can refer to them.
 
+## How we maintain our Android source
+
+We follow the source layout used by LineageOS. A manifest assembles the OS
+from individual Git repositories. LineageOS's manifest fetches many projects
+from AOSP and uses its own repositories for components such as Settings.
+[LineageOS manifest](https://github.com/LineageOS/android/blob/lineage-24.0/default.xml)
+
+- **Keep a pinned AOSP base.** [manifests/aosp-stock.xml](manifests/aosp-stock.xml)
+  records the exact upstream revisions. [default.xml](default.xml) adds our
+  product repo and selects our Settings revision.
+- **Keep changes to existing components in their own repos.** Start with
+  Settings at `~/aosp/packages/apps/Settings`. Our private Settings repo
+  keeps the upstream Git history and our changes on `aosp-os/android17`.
+  Fetch upstream updates from Google, build and test our merged changes,
+  then update the Settings commit in the product manifest.
+  [Our Settings repository](https://github.com/marcellofuschi/aosp-settings)
+- **Keep product configuration and new features modular.**
+  [aosp_os_cf.mk](aosp_os_cf.mk) inherits the stock Cuttlefish phone and adds
+  our product configuration. Put new features in their own Android build
+  modules where practical. LineageOS likewise keeps shared product
+  configuration and device support in separate source trees.
+  [LineageOS product configuration](https://github.com/LineageOS/android_vendor_lineage) · [LineageOS device tree example](https://github.com/LineageOS/android_device_google_pantah)
+- **Adopt upstream updates as tested sets.** Update the pinned AOSP base,
+  merge the corresponding upstream changes into our modified repos, and
+  resolve conflicts. Build, boot, and test the combined result before
+  recording its manifest and build fingerprint.
+
+Cuttlefish, the preview watcher, and `adevice` support our development
+loop. A phone release would also need device support, release signing,
+and a way to distribute updates. LineageOS maintains a separate Updater
+app for that release workflow.
+[LineageOS Updater](https://github.com/LineageOS/android_packages_apps_Updater)
+
 ## How the project will grow
 
 The longer-term idea is a phone people can shape themselves. They could
@@ -180,13 +216,8 @@ screen, or save a prompt for a task they repeat. Android would continue to
 provide the foundation for ordinary Android apps and device features.
 [Read the concept notes](malleable-smartphone-os-notes.html).
 
-- Keep the build configuration, source manifests, and setup scripts here so
-  someone can reproduce the whole system from this repo.
 - Add our own code and tests here as we build it. Keep the screens and themes
   together. Put the code that gives those screens and prompts permission-checked
   access to Android and app features in its own module.
-- If an experiment needs a lasting change to an Android component, keep that
-  change in our own Git copy of the component and point the manifest at its
-  tested commit. The manifest can still fetch the rest of Android from upstream.
 
 [Project.txt](Project.txt) records the original VM setup and verification history.

@@ -4,4 +4,8 @@
   <remote name="github" fetch="https://github.com/marcellofuschi/"/>
   <project name="aosp-based-os" path="device/aosp_os/cuttlefish"
            remote="github" revision="refs/heads/main"/>
+  <remove-project name="platform/packages/apps/Settings" path="packages/apps/Settings"/>
+  <project name="aosp-settings" path="packages/apps/Settings" remote="github"
+           revision="32e820e3b06bc04e22e09ec3d98f8bf5a2f54a15" upstream="refs/heads/aosp-os/android17"
+           groups="pdk-cw-tvc,pdk-fs,sysui-studio"/>
 </manifest>
