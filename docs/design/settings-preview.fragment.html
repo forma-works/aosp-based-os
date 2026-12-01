@@ -1,0 +1,202 @@
+<div id="settings-design-preview" class="viz-dotted-background">
+  <div class="design-review" aria-label="Settings redesign conversation and preview">
+    <div class="design-conversation">
+      <p class="design-request">Make Reading easier to find in Settings.</p>
+      <p class="design-reply" aria-live="polite">I put Reading at the top as a shortcut. Try it in the preview to see where it opens.</p>
+      <button class="design-followup" type="button">Make it a regular row</button>
+    </div>
+    <div class="design-device">
+      <div class="design-toolbar" aria-label="Compare designs">
+        <button type="button" data-version="current" aria-pressed="false">Current</button>
+        <button type="button" data-version="preview" aria-pressed="true">Preview</button>
+      </div>
+      <div class="design-screen">
+        <div data-page="settings">
+          <h3>Settings</h3>
+          <button type="button" class="design-reading" data-open="reading">
+            <i data-lucide="book-open" aria-hidden="true"></i><span>Reading</span><i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+          <ul class="design-list">
+            <li><i data-lucide="wifi" aria-hidden="true"></i><span>Network &amp; internet</span></li>
+            <li><i data-lucide="sun" aria-hidden="true"></i><span>Display</span></li>
+            <li><i data-lucide="volume-2" aria-hidden="true"></i><span>Sound</span></li>
+            <li><i data-lucide="battery" aria-hidden="true"></i><span>Battery</span></li>
+          </ul>
+        </div>
+        <div data-page="reading" hidden>
+          <button type="button" class="design-back" data-open="settings"><i data-lucide="arrow-left" aria-hidden="true"></i> Settings</button>
+          <h3>Reading</h3>
+          <ul class="design-list">
+            <li><i data-lucide="moon" aria-hidden="true"></i><span>Dark theme</span></li>
+            <li><i data-lucide="type" aria-hidden="true"></i><span>Text size</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  #settings-design-preview {
+    font: 15px/1.45 system-ui, sans-serif;
+    --design-paper: light-dark(#fffdfa, #211d27);
+    --design-ink: light-dark(#272133, #f8effb);
+    --design-muted: light-dark(#685f73, #c8b9cf);
+    --design-edge: light-dark(#e4dbe8, #493e52);
+    --design-wash: light-dark(#f4edf8, #35293e);
+    --design-feature: light-dark(#e9dcf4, #493456);
+    --design-accent: light-dark(#653a80, #e1b8fa);
+    padding: clamp(12px, 4%, 28px) 12px;
+  }
+  #settings-design-preview .design-review {
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 304px);
+    align-items: start;
+    gap: clamp(14px, 4vw, 32px);
+    color: var(--design-ink);
+  }
+  #settings-design-preview .design-conversation {
+    background: var(--design-paper);
+    border: 1px solid var(--design-edge);
+    border-radius: 20px;
+    padding: 18px;
+  }
+  #settings-design-preview p { margin: 0; }
+  #settings-design-preview .design-request {
+    background: var(--design-wash);
+    padding: 10px 12px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+  }
+  #settings-design-preview .design-reply { min-height: 3em; }
+  #settings-design-preview button {
+    font: inherit;
+    color: inherit;
+    min-height: 44px;
+  }
+  #settings-design-preview .design-followup {
+    margin-top: 12px;
+    background: var(--design-paper);
+    color: var(--design-accent);
+    padding: 7px 12px;
+    border: 1px solid var(--design-edge);
+    border-radius: 12px;
+    text-align: left;
+  }
+  #settings-design-preview .design-device {
+    overflow: hidden;
+    border: 1px solid var(--design-edge);
+    border-radius: 24px;
+    background: var(--design-paper);
+  }
+  #settings-design-preview .design-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    background: var(--design-wash);
+    border-bottom: 1px solid var(--design-edge);
+  }
+  #settings-design-preview .design-toolbar button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--design-muted);
+    border-radius: 17px;
+  }
+  #settings-design-preview .design-toolbar button[aria-pressed="true"] {
+    background: var(--design-paper);
+    border-color: var(--design-edge);
+    color: var(--design-ink);
+    font-weight: 600;
+  }
+  #settings-design-preview .design-screen { padding: 16px; min-height: 335px; }
+  #settings-design-preview h3 {
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin: 5px 0 15px;
+  }
+  #settings-design-preview .design-reading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+    border: 0;
+    border-radius: 15px;
+    background: var(--design-feature);
+    padding: 18px 12px;
+    font-weight: 650;
+  }
+  #settings-design-preview .design-reading span { flex: 1; }
+  #settings-design-preview .design-reading[data-compact] {
+    background: var(--design-paper);
+    border-bottom: 1px solid var(--design-edge);
+    border-radius: 0;
+    padding: 9px 5px;
+    font-weight: 500;
+  }
+  #settings-design-preview [hidden] { display: none; }
+  #settings-design-preview .design-list { margin: 0; padding: 0; list-style: none; }
+  #settings-design-preview .design-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 5px;
+    border-bottom: 1px solid var(--design-edge);
+  }
+  #settings-design-preview svg { flex: 0 0 17px; width: 17px; height: 17px; color: var(--design-accent); }
+  #settings-design-preview .design-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+  }
+  @media (max-width: 570px) {
+    #settings-design-preview .design-review { grid-template-columns: minmax(0, 1fr); max-width: 350px; }
+  }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById('settings-design-preview');
+    const versions = root.querySelectorAll('[data-version]');
+    const pages = root.querySelectorAll('[data-page]');
+    const reading = root.querySelector('.design-reading');
+    const followup = root.querySelector('.design-followup');
+    const request = root.querySelector('.design-request');
+    const reply = root.querySelector('.design-reply');
+
+    function showPage(page) {
+      pages.forEach(panel => { panel.hidden = panel.dataset.page !== page; });
+    }
+
+    function showVersion(version) {
+      versions.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.version === version));
+      });
+      reading.hidden = version === 'current';
+      showPage('settings');
+    }
+
+    versions.forEach(button => button.addEventListener('click', () => showVersion(button.dataset.version)));
+    root.querySelectorAll('[data-open]').forEach(button => {
+      button.addEventListener('click', () => {
+        showPage(button.dataset.open);
+        root.querySelector(button.dataset.open === 'reading' ? '.design-back' : '.design-reading').focus();
+      });
+    });
+    followup.addEventListener('click', () => {
+      const compact = reading.toggleAttribute('data-compact');
+      request.textContent = compact ? 'Make it a regular row.' : 'Make it stand out again.';
+      reply.textContent = compact
+        ? 'Reading still opens the same page. It now takes up one row at the top.'
+        : 'Reading is back to a larger tile at the top.';
+      followup.textContent = compact ? 'Make it stand out again' : 'Make it a regular row';
+      showVersion('preview');
+    });
+  })();
+</script>
