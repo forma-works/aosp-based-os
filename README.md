@@ -34,7 +34,7 @@ runs in a VM, enable nested virtualization. Our reference machine has 16 vCPUs,
 about 62 GiB of RAM, and a 500 GiB disk.
 
 ```sh
-git clone https://github.com/marcellofuschi/aosp-based-os.git ~/aosp-based-os
+git clone https://github.com/forma-works/aosp-based-os.git ~/aosp-based-os
 ~/aosp-based-os/scripts/aosp-setup.sh --host-only
 ~/aosp-based-os/scripts/aosp-tools.sh --cuttlefish-only
 ```
@@ -55,7 +55,7 @@ repos. If you already use GitHub CLI on the build VM, run
 export PATH="$HOME/.local/bin:$PATH"
 mkdir -p ~/aosp
 cd ~/aosp
-repo init --partial-clone --no-use-superproject -u https://github.com/marcellofuschi/aosp-based-os.git -b main
+repo init --partial-clone --no-use-superproject -u https://github.com/forma-works/aosp-based-os.git -b main
 repo sync -c -j8
 device/aosp_os/cuttlefish/scripts/install-apparmor-profiles.sh "$PWD"
 ```
@@ -190,7 +190,7 @@ from AOSP and uses its own repositories for components such as Settings.
   keeps the upstream Git history and our changes on `aosp-os/android17`.
   Fetch upstream updates from Google, build and test our merged changes,
   then update the Settings commit in the product manifest.
-  [Our Settings repository](https://github.com/marcellofuschi/aosp-settings)
+  [Our Settings repository](https://github.com/forma-works/aosp-settings)
 - **Keep product configuration and new features modular.**
   [aosp_os_cf.mk](aosp_os_cf.mk) inherits the stock Cuttlefish phone and adds
   our product configuration. Put new features in their own Android build
