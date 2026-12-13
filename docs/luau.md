@@ -1,10 +1,12 @@
 ---
 layout: default
 title: Forma Developer Docs
-permalink: /
+permalink: /luau/
 ---
 
 # How Forma plans to use Luau
+
+[All developer docs](../)
 
 Forma aims to let people describe a change to their phone, try it, and keep editing it. Luau is the scripting language we’re evaluating for the interface and the rules behind it.
 
