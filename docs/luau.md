@@ -31,7 +31,7 @@ We call a saved customization an **artifact**. It contains a description of a sc
 3.  **Android validates the request.** The host checks the arguments, permissions, and current device policy before asking the relevant service to act.
 4.  **The screen reflects the outcome.** A countdown should appear only after the service confirms the timer started. If the request fails, the person should see why.
 
-The proposed API is the vocabulary available to generated scripts. It covers UI components, events, state, and actions. Changing a layout or combining existing actions should only require an artifact edit. Adding a new Android operation requires a host update.
+The [Artifact API reference](../artifact-api/) breaks down the proposed contract for events, state, UI, and actions.
 
 ## What each Android host owns
 
