@@ -8,7 +8,7 @@ uses the standard Cuttlefish phone setup and changes the model name to
 
 ## What's in this repo
 
-- [Forma developer docs](https://forma-delta-bay.vercel.app/dev-docs/) explain the Luau design and verified capabilities. Edit [docs/luau.md](docs/luau.md) here. GitHub Actions publishes this file publicly when changes land on main. To retry, run **Publish developer docs** in Actions.
+- [Developer docs](docs/luau.md) explain the Luau design and verified capabilities. This guide is public.
 
 - [AndroidProducts.mk](AndroidProducts.mk) registers our Android build target.
   [aosp_os_cf.mk](aosp_os_cf.mk) defines what goes into that build.
