@@ -1,3 +1,9 @@
+---
+layout: default
+title: Forma Developer Docs
+permalink: /
+---
+
 # How Forma plans to use Luau
 
 Forma aims to let people describe a change to their phone, try it, and keep editing it. Luau is the scripting language we’re evaluating for the interface and the rules behind it.
