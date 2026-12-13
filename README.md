@@ -216,7 +216,7 @@ The longer-term idea is a phone people can shape themselves. They could
 change the home screen and theme, put actions from different apps on one
 screen, or save a prompt for a task they repeat. Android would continue to
 provide the foundation for ordinary Android apps and device features.
-[Read the concept notes](malleable-smartphone-os-notes.html).
+[Read the concept notes](docs/concept-notes.html).
 
 - Add our own code and tests here as we build it. Keep the screens and themes
   together. Put the code that gives those screens and prompts permission-checked

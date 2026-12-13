@@ -10,16 +10,24 @@ if [[ ! -d "$workspace/.repo" ]]; then
   exit 1
 fi
 
-for destination in "$workspace/AGENTS.md" "$notes_dir/Project.txt" "$notes_dir/malleable-smartphone-os-notes.html"; do
-  if [[ -e "$destination" || -L "$destination" ]]; then
-    if ! cmp -s -- "$project_dir/${destination##*/}" "$destination"; then
-      printf 'Existing file differs. Merge your edits before installing %s.\n' "$destination" >&2
-      exit 1
-    fi
+concept_source="$project_dir/docs/concept-notes.html"
+concept_note="$notes_dir/malleable-smartphone-os-notes.html"
+
+check_destination() {
+  local source=$1 destination=$2
+  if [[ -e "$destination" || -L "$destination" ]] && ! cmp -s -- "$source" "$destination"; then
+    printf 'Existing file differs. Merge your edits before installing %s.\n' "$destination" >&2
+    exit 1
   fi
-done
+}
+
+check_destination "$project_dir/AGENTS.md" "$workspace/AGENTS.md"
+check_destination "$project_dir/Project.txt" "$notes_dir/Project.txt"
+check_destination "$concept_source" "$concept_note"
 
 mkdir -p -- "$notes_dir"
 cp --update=none -- "$project_dir/AGENTS.md" "$workspace/AGENTS.md"
 cp --update=none -- "$project_dir/Project.txt" "$notes_dir/Project.txt"
-cp --update=none -- "$project_dir/malleable-smartphone-os-notes.html" "$notes_dir/malleable-smartphone-os-notes.html"
+if [[ $(readlink -- "$concept_note" || true) != "$concept_source" ]]; then
+  ln -sfn -- "$concept_source" "$concept_note"
+fi
