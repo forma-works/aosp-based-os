@@ -10,5 +10,5 @@
 
 ## Agent setup in an AOSP checkout
 
-- From the AOSP root, run `device/aosp_os/cuttlefish/install-workspace-notes.sh "$PWD"` to install the root `AGENTS.md` and shared project notes. The installer links the workspace instructions, project brief, and concept notes to their canonical files. If it reports a conflict, merge the existing edits before retrying.
+- If you want Codex to pick up project context from the AOSP workspace, run `~/aosp-based-os/install-workspace-notes.sh ~/aosp` after source sync. This uses the OS repository clone already created for host setup and links to its canonical files. If it reports a conflict, merge the existing edits before retrying.
 - Running `scripts/aosp-tools.sh` without arguments also installs Codex CLI. The README uses `--cuttlefish-only` for Android build hosts that only need Cuttlefish.
