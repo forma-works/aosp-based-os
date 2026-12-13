@@ -1,9 +1,7 @@
 ---
-layout: default
+layout: guide
 title: UI
 ---
-
-[Artifact API](./)
 
 # UI
 

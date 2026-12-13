@@ -1,10 +1,8 @@
 ---
-layout: default
+layout: guide
 title: Forma OS Workspace Brief
 permalink: /project.html
 ---
-
-[All developer docs](./)
 
 # Forma OS workspace brief
 

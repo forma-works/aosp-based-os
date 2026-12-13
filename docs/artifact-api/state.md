@@ -1,9 +1,7 @@
 ---
-layout: default
+layout: guide
 title: State
 ---
-
-[Artifact API](./)
 
 # State
 

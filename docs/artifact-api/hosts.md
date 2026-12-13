@@ -1,9 +1,7 @@
 ---
-layout: default
+layout: guide
 title: Hosts and runtime
 ---
-
-[Artifact API](./)
 
 # Hosts and runtime
 

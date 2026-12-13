@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.url == '/' %} · {{ site.title | escape }}{% endunless %}</title>
+  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a href="{{ site.github.repository_url }}">GitHub</a>
+  </header>
+  <div class="guide">
+    <nav class="sections" aria-label="Documentation">
+      <ul>
+        {% for entry in site.data.navigation %}
+        <li>
+          <a href="{{ entry.url | relative_url }}"{% if page.url == entry.url %} aria-current="page"{% endif %}>{{ entry.title | escape }}</a>
+          {% if entry.children %}
+          <ul>
+            {% for child in entry.children %}
+            <li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <main>
+      {% unless page.url == '/' %}
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Docs</a>
+        {% if page.url contains '/artifact-api/' and page.url != '/artifact-api/' %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/artifact-api/' | relative_url }}">Artifact API</a>
+        {% endif %}
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ page.title | escape }}</span>
+      </nav>
+      {% endunless %}
+      {{ content }}
+    </main>
+  </div>
+</body>
+</html>

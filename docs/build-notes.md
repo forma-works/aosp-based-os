@@ -1,9 +1,7 @@
 ---
-layout: default
+layout: guide
 title: Build notes and verification history
 ---
-
-[All developer docs](./)
 
 # Build notes and verification history
 

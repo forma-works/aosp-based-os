@@ -1,9 +1,7 @@
 ---
-layout: default
+layout: guide
 title: Artifact API
 ---
-
-[Developer docs](../)
 
 # Artifact API
 
