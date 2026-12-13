@@ -2,4 +2,3 @@ title: Forma Developer Docs
 theme: jekyll-theme-minimal
 exclude:
   - design
-  - project.md

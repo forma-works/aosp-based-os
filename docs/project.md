@@ -1,6 +1,14 @@
+---
+layout: default
+title: Forma OS Workspace Brief
+permalink: /project.html
+---
+
+[All developer docs](./)
+
 # Forma OS workspace brief
 
-Project context for Codex CLI and VS Code. VM setup and build checkpoints below are historical.
+Project context for Codex CLI and VS Code. When setting up a new machine, use the [current build guide](https://github.com/forma-works/aosp-based-os#build-and-run-android). The VM setup and build checkpoints below are historical.
 
 ## Goal
 
@@ -8,7 +16,7 @@ I am building a custom Android OS on top of AOSP from a MacBook Pro. I use Codex
 
 My immediate goal is to learn AOSP by experimenting with it. I am new to AOSP and want to get familiar with the source tree, build workflow, and how changes behave on Cuttlefish. Let the experiments inform what I build next.
 
-The [concept notes](concept-notes.html) describes the longer-term direction. Use it as background only. Choose experiments based on what I want to learn and wait for an explicit request before turning a concept from that file into implementation work.
+The [concept notes](concept-notes.html) describe the longer-term direction. Use it as background only. Choose experiments based on what I want to learn and wait for an explicit request before turning a concept from that file into implementation work.
 
 Keep build notes, decisions, and copies of manifests alongside this brief. My source checkout and build outputs live on the Linux VM. AOSP uses Google's repo tool to manage its upstream Git projects.
 
