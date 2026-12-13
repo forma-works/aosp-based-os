@@ -222,4 +222,4 @@ provide the foundation for ordinary Android apps and device features.
   together. Put the code that gives those screens and prompts permission-checked
   access to Android and app features in its own module.
 
-[Project.txt](Project.txt) records the original VM setup and verification history.
+[The workspace brief](docs/project.md) records the original VM setup and verification history.

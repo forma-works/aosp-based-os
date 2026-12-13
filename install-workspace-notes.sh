@@ -10,24 +10,24 @@ if [[ ! -d "$workspace/.repo" ]]; then
   exit 1
 fi
 
-concept_source="$project_dir/docs/concept-notes.html"
-concept_note="$notes_dir/malleable-smartphone-os-notes.html"
+destinations=("$workspace/AGENTS.md" "$notes_dir/project.md" "$notes_dir/concept-notes.html")
+sources=("$project_dir/AGENTS.md" "$project_dir/docs/project.md" "$project_dir/docs/concept-notes.html")
 
-check_destination() {
-  local source=$1 destination=$2
+# Check every destination before modifying any of them.
+for i in "${!sources[@]}"; do
+  source=${sources[i]}
+  destination=${destinations[i]}
+  if [[ ! -f "$source" ]]; then
+    printf 'Missing source file %s.\n' "$source" >&2
+    exit 1
+  fi
   if [[ -e "$destination" || -L "$destination" ]] && ! cmp -s -- "$source" "$destination"; then
     printf 'Existing file differs. Merge your edits before installing %s.\n' "$destination" >&2
     exit 1
   fi
-}
-
-check_destination "$project_dir/AGENTS.md" "$workspace/AGENTS.md"
-check_destination "$project_dir/Project.txt" "$notes_dir/Project.txt"
-check_destination "$concept_source" "$concept_note"
+done
 
 mkdir -p -- "$notes_dir"
-cp --update=none -- "$project_dir/AGENTS.md" "$workspace/AGENTS.md"
-cp --update=none -- "$project_dir/Project.txt" "$notes_dir/Project.txt"
-if [[ $(readlink -- "$concept_note" || true) != "$concept_source" ]]; then
-  ln -sfn -- "$concept_source" "$concept_note"
-fi
+for i in "${!sources[@]}"; do
+  ln -sfn -- "${sources[i]}" "${destinations[i]}"
+done
