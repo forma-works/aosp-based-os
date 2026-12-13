@@ -7,7 +7,7 @@ title: Forma Developer Docs
 
 ## Start here
 
-[**Forma OS workspace brief**](project.html) explains the project’s goals, development environment, and how to resume work on the Android build.
+[Forma OS workspace brief](project.html) explains the project’s goals, development environment, and how to resume work on the Android build.
 
 ## Design and engineering
 
