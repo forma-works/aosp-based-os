@@ -1,0 +1,28 @@
+name: Publish developer docs
+on:
+  push:
+    branches: [main]
+    paths: [docs/luau.md, .github/workflows/developer-docs.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: developer-docs
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: docs/luau.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Publish the public guide
+        env:
+          PUBLISH_KEY: ${{ secrets.FORMA_DOCS_PUBLISH_KEY }}
+        run: |
+          curl --fail-with-body --retry 3 --max-time 45 \
+            -H "Authorization: Bearer $PUBLISH_KEY" \
+            -H 'Content-Type: text/plain' \
+            --data-binary @docs/luau.md https://forma-delta-bay.vercel.app/api/docs
