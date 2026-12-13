@@ -5,7 +5,7 @@
 
 ## Artifact API documentation
 
-- When changing the APIs exposed to Luau scripts, update the visual reference under `docs/dsl/` in the product repo as part of the same work. Cover UI components, events, state, actions, and Android capabilities.
+- When changing the APIs exposed to Luau scripts, update the visual reference at `docs/index.html` in the `forma-works/forma-site` repo as part of the same work. Cover UI components, events, state, actions, and Android capabilities.
 - Lead with a diagram or on-device example. For each API, show what a script can receive, return, or request, where it works, and what permissions or limits apply. Use shipped defaults as examples when they demonstrate how APIs compose. Label proposals and record what has been verified on Cuttlefish.
 
 ## Agent setup in an AOSP checkout
