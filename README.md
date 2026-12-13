@@ -8,6 +8,8 @@ uses the standard Cuttlefish phone setup and changes the model name to
 
 ## What's in this repo
 
+- [Luau capabilities](docs/dsl/README.md) records what user-generated scripts can access in the reviewed build.
+
 - [AndroidProducts.mk](AndroidProducts.mk) registers our Android build target.
   [aosp_os_cf.mk](aosp_os_cf.mk) defines what goes into that build.
 - [default.xml](default.xml) and [manifests/aosp-stock.xml](manifests/aosp-stock.xml)
