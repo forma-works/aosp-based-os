@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: Actions
+nav_order: 40
+nav_parent: artifact-api
 ---
 
 # Actions

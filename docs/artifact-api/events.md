@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: Events
+nav_order: 10
+nav_parent: artifact-api
 ---
 
 # Events

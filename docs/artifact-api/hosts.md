@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: Hosts and runtime
+nav_order: 50
+nav_parent: artifact-api
 ---
 
 # Hosts and runtime

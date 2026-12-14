@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: Build notes and verification history
+nav_order: 60
+nav_title: Build notes
 ---
 
 # Build notes and verification history

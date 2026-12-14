@@ -2,6 +2,8 @@
 layout: guide
 title: Forma OS Workspace Brief
 permalink: /project.html
+nav_order: 20
+nav_title: Workspace brief
 ---
 
 # Forma OS workspace brief

@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: Artifact API
+nav_order: 40
+nav_id: artifact-api
 ---
 
 # Artifact API

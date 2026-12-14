@@ -1,3 +1,7 @@
+{% assign navigation = site.pages | where_exp: "item", "item.nav_order != nil" | sort: "nav_order" %}
+{% if page.nav_parent %}
+  {% assign parent = navigation | where: "nav_id", page.nav_parent | first %}
+{% endif %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,17 +18,20 @@
   <div class="guide">
     <nav class="sections" aria-label="Documentation">
       <ul>
-        {% for entry in site.data.navigation %}
+        {% for entry in navigation %}
+        {% unless entry.nav_parent %}
         <li>
-          <a href="{{ entry.url | relative_url }}"{% if page.url == entry.url %} aria-current="page"{% endif %}>{{ entry.title | escape }}</a>
-          {% if entry.children %}
+          <a href="{{ entry.url | relative_url }}"{% if page.url == entry.url %} aria-current="page"{% endif %}>{{ entry.nav_title | default: entry.title | escape }}</a>
+          {% if entry.nav_id %}
+          {% assign children = navigation | where: "nav_parent", entry.nav_id %}
           <ul>
-            {% for child in entry.children %}
+            {% for child in children %}
             <li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
             {% endfor %}
           </ul>
           {% endif %}
         </li>
+        {% endunless %}
         {% endfor %}
       </ul>
     </nav>
@@ -32,9 +39,9 @@
       {% unless page.url == '/' %}
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ '/' | relative_url }}">Docs</a>
-        {% if page.url contains '/artifact-api/' and page.url != '/artifact-api/' %}
+        {% if parent %}
         <span aria-hidden="true">/</span>
-        <a href="{{ '/artifact-api/' | relative_url }}">Artifact API</a>
+        <a href="{{ parent.url | relative_url }}">{{ parent.nav_title | default: parent.title | escape }}</a>
         {% endif %}
         <span aria-hidden="true">/</span>
         <span aria-current="page">{{ page.title | escape }}</span>

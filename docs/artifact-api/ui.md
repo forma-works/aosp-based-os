@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: UI
+nav_order: 30
+nav_parent: artifact-api
 ---
 
 # UI

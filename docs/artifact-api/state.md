@@ -1,6 +1,8 @@
 ---
 layout: guide
 title: State
+nav_order: 20
+nav_parent: artifact-api
 ---
 
 # State
