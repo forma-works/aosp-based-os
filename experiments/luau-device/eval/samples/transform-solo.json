@@ -1,0 +1,22 @@
+{
+  "0": "ui.transform(\"title\", function(value, s)\n    return \"Inbox\"\nend)",
+  "1": "ui.transform(\"detail\", function(value, s)\n    return \"Quiet\"\nend)",
+  "2": "ui.transform(\"title\", function(value, s)\n    return value .. \" (\" .. tostring(s.n) .. \")\"\nend)",
+  "3": "ui.transform(\"title\", function(value, s)\n    if s.star then\n        return \"* \" .. value\n    end\nend)",
+  "4": "ui.transform(\"title\", function(value, s)\n    return string.upper(value)\nend)",
+  "5": "ui.transform(\"detail\", function(value, s)\n    if s.group then\n        return value .. \"!\"\n    end\nend)",
+  "6": "ui.transform(\"detail\", function(value, s)\n    return tostring(s.n) .. \": \" .. value\nend)",
+  "7": "ui.transform(\"title\", function(value, s)\n    if s.sharing then\n        return \"Private\"\n    end\nend)",
+  "8": "ui.transform(\"detail\", function(value, s)\n    if s.n > 10 then\n        return \"Busy\"\n    end\nend)",
+  "9": "ui.transform(\"detail\", function(value, s)\n    return if s.n == 0 then \"Read\" else \"Unread\"\nend)",
+  "10": "ui.transform(\"title\", function(value, s)\n    if s.star and s.n > 0 then\n        return value .. \" +\"\n    end\nend)",
+  "11": "ui.transform(\"title\", function(value, s)\n    return \"[\" .. value .. \"]\"\nend)",
+  "12": "ui.transform(\"title\", function(value, s)\n    if s.group then\n        return value .. \" / group\"\n    end\nend)",
+  "13": "ui.transform(\"detail\", function(value, s)\n    return s.title\nend)",
+  "14": "ui.transform(\"title\", function(value, s)\n    if s.sharing then\n        return \"Hidden\"\n    end\nend)\nui.transform(\"detail\", function(value, s)\n    if s.sharing then\n        return \"Hidden\"\n    end\nend)",
+  "15": "ui.transform(\"detail\", function(value, s)\n    if not s.star then\n        return value .. \"?\"\n    end\nend)",
+  "16": "ui.transform(\"title\", function(value, s)\n    if not s.group then\n        return \"DM \" .. value\n    end\nend)",
+  "17": "ui.transform(\"detail\", function(value, s)\n    return if s.n == 1 then \"1 message\" else tostring(s.n) .. \" messages\"\nend)",
+  "18": "ui.transform(\"title\", function(value, s)\n    if s.n >= 50 then\n        return value .. \" [many]\"\n    end\nend)",
+  "19": "ui.transform(\"detail\", function(value, s)\n    return string.lower(value)\nend)"
+}

@@ -1,0 +1,22 @@
+{
+  "0": "ui.onDraw(function(s) ui.setText(\"title\", \"Inbox\") end)",
+  "1": "ui.onDraw(function(s) ui.setText(\"detail\", \"Quiet\") end)",
+  "2": "ui.onDraw(function(s) ui.setText(\"title\", ui.read(\"title\") .. \" (\" .. s.n .. \")\") end)",
+  "3": "ui.onDraw(function(s) if s.star then ui.setText(\"title\", \"* \" .. ui.read(\"title\")) end end)",
+  "4": "ui.onDraw(function(s) ui.setText(\"title\", string.upper(ui.read(\"title\"))) end)",
+  "5": "ui.onDraw(function(s) if s.group then ui.setText(\"detail\", ui.read(\"detail\") .. \"!\") end end)",
+  "6": "ui.onDraw(function(s) ui.setText(\"detail\", s.n .. \": \" .. ui.read(\"detail\")) end)",
+  "7": "ui.onDraw(function(s) if s.sharing then ui.setText(\"title\", \"Private\") end end)",
+  "8": "ui.onDraw(function(s) if s.n > 10 then ui.setText(\"detail\", \"Busy\") end end)",
+  "9": "ui.onDraw(function(s) ui.setText(\"detail\", if s.n == 0 then \"Read\" else \"Unread\") end)",
+  "10": "ui.onDraw(function(s) if s.star and s.n > 0 then ui.setText(\"title\", ui.read(\"title\") .. \" +\") end end)",
+  "11": "ui.onDraw(function(s) ui.setText(\"title\", \"[\" .. ui.read(\"title\") .. \"]\") end)",
+  "12": "ui.onDraw(function(s) if s.group then ui.setText(\"title\", ui.read(\"title\") .. \" / group\") end end)",
+  "13": "ui.onDraw(function(s) ui.setText(\"detail\", s.title) end)",
+  "14": "ui.onDraw(function(s)\n  if s.sharing then\n    ui.setText(\"title\", \"Hidden\")\n    ui.setText(\"detail\", \"Hidden\")\n  end\nend)",
+  "15": "ui.onDraw(function(s) if not s.star then ui.setText(\"detail\", ui.read(\"detail\") .. \"?\") end end)",
+  "16": "ui.onDraw(function(s) if not s.group then ui.setText(\"title\", \"DM \" .. ui.read(\"title\")) end end)",
+  "17": "ui.onDraw(function(s) ui.setText(\"detail\", if s.n == 1 then \"1 message\" else s.n .. \" messages\") end)",
+  "18": "ui.onDraw(function(s) if s.n >= 50 then ui.setText(\"title\", ui.read(\"title\") .. \" [many]\") end end)",
+  "19": "ui.onDraw(function(s) ui.setText(\"detail\", string.lower(ui.read(\"detail\"))) end)"
+}

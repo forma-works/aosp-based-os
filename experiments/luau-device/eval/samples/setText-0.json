@@ -1,0 +1,7 @@
+{
+  "0": "ui.onDraw(function(s)\n    ui.setText(\"title\", ui.read(\"title\") .. \" (\" .. s.n .. \")\")\nend)",
+  "1": "ui.onDraw(function(s)\n    if s.star then\n        ui.setText(\"title\", \"* \" .. ui.read(\"title\"))\n    end\nend)",
+  "2": "ui.onDraw(function(s)\n    if s.n > 10 then\n        ui.setText(\"detail\", \"Busy\")\n    end\nend)",
+  "3": "ui.onDraw(function(s)\n    ui.setText(\"title\", ui.read(\"title\") .. \"?\")\nend)",
+  "4": "ui.onDraw(function(s)\n    ui.setText(\"title\", ui.read(\"title\"):upper())\nend)"
+}

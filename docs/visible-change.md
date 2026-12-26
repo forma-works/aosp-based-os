@@ -79,4 +79,4 @@ Install once per guest. The installer generates a temporary signing key. To rein
 
 Use trusted scripts and synthetic screens only. The runner has ADB shell privileges and the test activity is exported. Only the fixture build enables `FORMA_UI_FIXTURE`. Updating Settings, drawing over another app and handling real conversations are still open questions.
 
-[Previous · Reading the device model](../device-model/) · [Next · Artifact API](../artifact-api/)
+[Previous · Reading the device model](../device-model/) · [Next · Choosing an abstraction](../choosing-an-api/)

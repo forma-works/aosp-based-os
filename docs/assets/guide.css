@@ -39,3 +39,7 @@ code { font-size: .92em; }
 .fixture-pair figure { flex: 1; min-width: 0; margin: 0; text-align: center; }
 .fixture-pair img { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .fixture-pair figcaption { margin-top: .5rem; font-size: .9rem; }
+
+.api-example { max-width: 18rem; margin: 1.5rem auto; text-align: center; }
+.api-example img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.api-example figcaption { margin-top: .5rem; font-size: .9rem; }

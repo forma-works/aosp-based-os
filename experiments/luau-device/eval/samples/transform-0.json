@@ -1,0 +1,7 @@
+{
+  "0": "ui.transform(\"title\", function(value, s)\n    return value .. \" (\" .. tostring(s.n) .. \")\"\nend)",
+  "1": "ui.transform(\"title\", function(value, s)\n    if s.star then\n        return \"* \" .. value\n    end\n    return nil\nend)",
+  "2": "ui.transform(\"detail\", function(value, s)\n    if s.n > 10 then\n        local first, last = string.find(value, s.detail, 1, true)\n        if first then\n            return string.sub(value, 1, first - 1) .. \"Busy\" .. string.sub(value, last + 1)\n        end\n    end\n    return nil\nend)",
+  "3": "ui.transform(\"title\", function(value, s)\n    return value .. \"?\"\nend)",
+  "4": "ui.transform(\"title\", function(value, s)\n    local first, last = string.find(value, s.title, 1, true)\n    if first then\n        return string.sub(value, 1, first - 1) .. string.upper(s.title) .. string.sub(value, last + 1)\n    end\n    return nil\nend)"
+}

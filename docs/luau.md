@@ -71,6 +71,8 @@ Passing this test would establish that a screen can be edited and recovered. Cha
 
 ## What can I script today?
 
+**Experimental composition.** [Compare three ways to update a title](../choosing-an-api/). In the Android replay fixture, `ui.onDraw` receives synthetic chat state. A handler can read the current composed label with `ui.read(key)` and write with `ui.setText(key, text)`. A `ui.bind(key, fn)` callback receives state. A `ui.transform(key, fn)` callback receives current text and state. Each returns text or nil to leave the label alone. The fixture accepts only title and detail. These Luau experiments grant no additional access to Android or other apps.
+
 **Two verified operations in test hosts.** [`device.model()`](../device-model/) returns the model of the running Android guest. The UI fixture adds [`ui.setText()`](../visible-change/) for two named regions in a test app. The earlier product and Settings source review at revisions `1af605e` and `32e820e` found no built-in script entry point.
 
 **Settings home and Dark theme**

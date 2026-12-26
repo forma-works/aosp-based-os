@@ -18,6 +18,7 @@ If you prefer to start with running code, [read the device model on Android](dev
 3. [Developing capabilities](self-improvement/) shows how to decide whether a failed request needs a new operation and how to measure the cost of a change.
 4. [Reading the Android device model](device-model/) walks through the first verified operation and the experiment behind it.
 5. [Verifying a visible change](visible-change/) changes one label, preserves another and compares pixel checks with a Codex review.
+6. [Choosing a Luau abstraction](choosing-an-api/) tests three ways to edit the same title and explains why all three stayed experimental.
 
 ## Look up a concept
 

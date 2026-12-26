@@ -1,0 +1,5039 @@
+{
+  "setText": {
+    "totals": {
+      "single": 20,
+      "edit": 15,
+      "pair": 16,
+      "baseOnly": 4,
+      "histories": 5,
+      "medianBytes": 86.0,
+      "medianMs": 46.0
+    },
+    "trials": [
+      {
+        "group": "single",
+        "ids": [
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.69
+      },
+      {
+        "group": "single",
+        "ids": [
+          1
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "single",
+        "ids": [
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 47.01
+      },
+      {
+        "group": "single",
+        "ids": [
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "single",
+        "ids": [
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.94
+      },
+      {
+        "group": "single",
+        "ids": [
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "single",
+        "ids": [
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.05
+      },
+      {
+        "group": "single",
+        "ids": [
+          8
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.93
+      },
+      {
+        "group": "single",
+        "ids": [
+          9
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "single",
+        "ids": [
+          10
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "single",
+        "ids": [
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "single",
+        "ids": [
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "single",
+        "ids": [
+          13
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          14
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          16
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          17
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.01
+      },
+      {
+        "group": "single",
+        "ids": [
+          18
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.98
+      },
+      {
+        "group": "single",
+        "ids": [
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 53.99
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 46.04
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.1
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.95
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.91
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 48.96
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 49.98
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.95
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.03
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          3
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "* Design (0)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "* Lunch (50)",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "* Lunch (51)",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "* Leo (0)",
+              "Direct"
+            ],
+            "actual": [
+              "* Leo",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.0
+      },
+      {
+        "group": "pair",
+        "ids": [
+          3,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          3,
+          2
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "* Design (0)",
+              "Open"
+            ],
+            "actual": [
+              "Design (0)",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "* Lunch (50)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (50)",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "* Lunch (51)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (51)",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "* Leo (0)",
+              "Direct"
+            ],
+            "actual": [
+              "Leo (0)",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.06
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.93
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          11
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "[Design (0)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "[Design (1)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "[Design (1)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 3,
+            "expected": [
+              "[Rita (11)]",
+              "Direct"
+            ],
+            "actual": [
+              "[Rita]",
+              "Direct"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "[Ops (10)]",
+              "News"
+            ],
+            "actual": [
+              "[Ops]",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "[Ops (49)]",
+              "News"
+            ],
+            "actual": [
+              "[Ops]",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "[Lunch (50)]",
+              "Today"
+            ],
+            "actual": [
+              "[Lunch]",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "[Lunch (51)]",
+              "Today"
+            ],
+            "actual": [
+              "[Lunch]",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "[Leo (0)]",
+              "Direct"
+            ],
+            "actual": [
+              "[Leo]",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "[Design (3)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "[Design (3)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "[Design (3)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.98
+      },
+      {
+        "group": "pair",
+        "ids": [
+          11,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.02
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          11,
+          2
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "[Design] (0)",
+              "Open"
+            ],
+            "actual": [
+              "Design (0)",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "[Design] (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "[Design] (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 3,
+            "expected": [
+              "[Rita] (11)",
+              "Direct"
+            ],
+            "actual": [
+              "Rita (11)",
+              "Direct"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "[Ops] (10)",
+              "News"
+            ],
+            "actual": [
+              "Ops (10)",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "[Ops] (49)",
+              "News"
+            ],
+            "actual": [
+              "Ops (49)",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "[Lunch] (50)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (50)",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "[Lunch] (51)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (51)",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "[Leo] (0)",
+              "Direct"
+            ],
+            "actual": [
+              "Leo (0)",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "[Design] (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "[Design] (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "[Design] (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          4,
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          4,
+          12
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "OPS / group",
+              "News"
+            ],
+            "actual": [
+              "Ops / group",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "OPS / group",
+              "News"
+            ],
+            "actual": [
+              "Ops / group",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "LUNCH / group",
+              "Today"
+            ],
+            "actual": [
+              "Lunch / group",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "LUNCH / group",
+              "Today"
+            ],
+            "actual": [
+              "Lunch / group",
+              "Today"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.03
+      },
+      {
+        "group": "pair",
+        "ids": [
+          12,
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          12,
+          4
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "OPS / GROUP",
+              "News"
+            ],
+            "actual": [
+              "OPS",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "OPS / GROUP",
+              "News"
+            ],
+            "actual": [
+              "OPS",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "LUNCH / GROUP",
+              "Today"
+            ],
+            "actual": [
+              "LUNCH",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "LUNCH / GROUP",
+              "Today"
+            ],
+            "actual": [
+              "LUNCH",
+              "Today"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.98
+      },
+      {
+        "group": "pair",
+        "ids": [
+          5,
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 50.06
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          5,
+          6
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "Design",
+              "0: Open!"
+            ],
+            "actual": [
+              "Design",
+              "0: Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "1: Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "1: Open"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "10: News!"
+            ],
+            "actual": [
+              "Ops",
+              "10: News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "49: News!"
+            ],
+            "actual": [
+              "Ops",
+              "49: News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "Lunch",
+              "50: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "50: Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "Lunch",
+              "51: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "51: Today"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "3: Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "3: Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "3: Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.91
+      },
+      {
+        "group": "pair",
+        "ids": [
+          6,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 47.02
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          6,
+          5
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "Design",
+              "0: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "10: News!"
+            ],
+            "actual": [
+              "Ops",
+              "News!"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "49: News!"
+            ],
+            "actual": [
+              "Ops",
+              "News!"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "Lunch",
+              "50: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "Today!"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "Lunch",
+              "51: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "Today!"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.0
+      },
+      {
+        "group": "pair",
+        "ids": [
+          15,
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.96
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          15,
+          19
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 3,
+            "expected": [
+              "Rita",
+              "direct?"
+            ],
+            "actual": [
+              "Rita",
+              "direct"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "news"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "news"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          19,
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.98
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          19,
+          15
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 3,
+            "expected": [
+              "Rita",
+              "direct?"
+            ],
+            "actual": [
+              "Rita",
+              "Direct?"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "News?"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "News?"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.96
+      },
+      {
+        "group": "pair",
+        "ids": [
+          0,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.03
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          0,
+          3
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "* Inbox",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "* Inbox",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "* Inbox",
+              "Direct"
+            ],
+            "actual": [
+              "* Leo",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.99
+      },
+      {
+        "group": "pair",
+        "ids": [
+          3,
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          3,
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.07
+      },
+      {
+        "group": "pair",
+        "ids": [
+          7,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.9
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          7,
+          2
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 5,
+            "expected": [
+              "Private (49)",
+              "News"
+            ],
+            "actual": [
+              "Ops (49)",
+              "News"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "Private (51)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (51)",
+              "Today"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 47.03
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.92
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "pair",
+        "ids": [
+          5,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.93
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          5,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.08
+      }
+    ],
+    "screen": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "bind": {
+    "totals": {
+      "single": 20,
+      "edit": 15,
+      "pair": 16,
+      "baseOnly": 4,
+      "histories": 5,
+      "medianBytes": 79.0,
+      "medianMs": 45.98
+    },
+    "trials": [
+      {
+        "group": "single",
+        "ids": [
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.53
+      },
+      {
+        "group": "single",
+        "ids": [
+          1
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 51.03
+      },
+      {
+        "group": "single",
+        "ids": [
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "single",
+        "ids": [
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 47.04
+      },
+      {
+        "group": "single",
+        "ids": [
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "single",
+        "ids": [
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "single",
+        "ids": [
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.95
+      },
+      {
+        "group": "single",
+        "ids": [
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.06
+      },
+      {
+        "group": "single",
+        "ids": [
+          8
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "single",
+        "ids": [
+          9
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "single",
+        "ids": [
+          10
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.93
+      },
+      {
+        "group": "single",
+        "ids": [
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "single",
+        "ids": [
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "single",
+        "ids": [
+          13
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "single",
+        "ids": [
+          14
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.03
+      },
+      {
+        "group": "single",
+        "ids": [
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "single",
+        "ids": [
+          16
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "single",
+        "ids": [
+          17
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "single",
+        "ids": [
+          18
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "single",
+        "ids": [
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 51.0
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 46.03
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 45.95
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.05
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 54.03
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 45.93
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 53.97
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.09
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          3
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "* Design (0)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "* Lunch (50)",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "* Lunch (51)",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "* Leo (0)",
+              "Direct"
+            ],
+            "actual": [
+              "* Leo",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.98
+      },
+      {
+        "group": "pair",
+        "ids": [
+          3,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.94
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          3,
+          2
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "* Design (0)",
+              "Open"
+            ],
+            "actual": [
+              "Design (0)",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "* Design (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "* Lunch (50)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (50)",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "* Lunch (51)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (51)",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "* Leo (0)",
+              "Direct"
+            ],
+            "actual": [
+              "Leo (0)",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "* Design (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.04
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          11
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "[Design (0)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "[Design (1)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "[Design (1)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 3,
+            "expected": [
+              "[Rita (11)]",
+              "Direct"
+            ],
+            "actual": [
+              "[Rita]",
+              "Direct"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "[Ops (10)]",
+              "News"
+            ],
+            "actual": [
+              "[Ops]",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "[Ops (49)]",
+              "News"
+            ],
+            "actual": [
+              "[Ops]",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "[Lunch (50)]",
+              "Today"
+            ],
+            "actual": [
+              "[Lunch]",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "[Lunch (51)]",
+              "Today"
+            ],
+            "actual": [
+              "[Lunch]",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "[Leo (0)]",
+              "Direct"
+            ],
+            "actual": [
+              "[Leo]",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "[Design (3)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "[Design (3)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "[Design (3)]",
+              "Open"
+            ],
+            "actual": [
+              "[Design]",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 46.03
+      },
+      {
+        "group": "pair",
+        "ids": [
+          11,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          11,
+          2
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "[Design] (0)",
+              "Open"
+            ],
+            "actual": [
+              "Design (0)",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "[Design] (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "[Design] (1)",
+              "Open"
+            ],
+            "actual": [
+              "Design (1)",
+              "Open"
+            ]
+          },
+          {
+            "event": 3,
+            "expected": [
+              "[Rita] (11)",
+              "Direct"
+            ],
+            "actual": [
+              "Rita (11)",
+              "Direct"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "[Ops] (10)",
+              "News"
+            ],
+            "actual": [
+              "Ops (10)",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "[Ops] (49)",
+              "News"
+            ],
+            "actual": [
+              "Ops (49)",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "[Lunch] (50)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (50)",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "[Lunch] (51)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (51)",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "[Leo] (0)",
+              "Direct"
+            ],
+            "actual": [
+              "Leo (0)",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "[Design] (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "[Design] (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "[Design] (3)",
+              "Open"
+            ],
+            "actual": [
+              "Design (3)",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          4,
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 54.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          4,
+          12
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "OPS / group",
+              "News"
+            ],
+            "actual": [
+              "Ops / group",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "OPS / group",
+              "News"
+            ],
+            "actual": [
+              "Ops / group",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "LUNCH / group",
+              "Today"
+            ],
+            "actual": [
+              "Lunch / group",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "LUNCH / group",
+              "Today"
+            ],
+            "actual": [
+              "Lunch / group",
+              "Today"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "DESIGN / group",
+              "Open"
+            ],
+            "actual": [
+              "Design / group",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 47.99
+      },
+      {
+        "group": "pair",
+        "ids": [
+          12,
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.04
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          12,
+          4
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "OPS / GROUP",
+              "News"
+            ],
+            "actual": [
+              "OPS",
+              "News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "OPS / GROUP",
+              "News"
+            ],
+            "actual": [
+              "OPS",
+              "News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "LUNCH / GROUP",
+              "Today"
+            ],
+            "actual": [
+              "LUNCH",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "LUNCH / GROUP",
+              "Today"
+            ],
+            "actual": [
+              "LUNCH",
+              "Today"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "DESIGN / GROUP",
+              "Open"
+            ],
+            "actual": [
+              "DESIGN",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 53.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          5,
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          5,
+          6
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "Design",
+              "0: Open!"
+            ],
+            "actual": [
+              "Design",
+              "0: Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "1: Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "1: Open"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "10: News!"
+            ],
+            "actual": [
+              "Ops",
+              "10: News"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "49: News!"
+            ],
+            "actual": [
+              "Ops",
+              "49: News"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "Lunch",
+              "50: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "50: Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "Lunch",
+              "51: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "51: Today"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "3: Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "3: Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "3: Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 48.92
+      },
+      {
+        "group": "pair",
+        "ids": [
+          6,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.99
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          6,
+          5
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "Design",
+              "0: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "Design",
+              "1: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "10: News!"
+            ],
+            "actual": [
+              "Ops",
+              "News!"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "49: News!"
+            ],
+            "actual": [
+              "Ops",
+              "News!"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "Lunch",
+              "50: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "Today!"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "Lunch",
+              "51: Today!"
+            ],
+            "actual": [
+              "Lunch",
+              "Today!"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "Design",
+              "3: Open!"
+            ],
+            "actual": [
+              "Design",
+              "Open!"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 55.04
+      },
+      {
+        "group": "pair",
+        "ids": [
+          15,
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.04
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          15,
+          19
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 3,
+            "expected": [
+              "Rita",
+              "direct?"
+            ],
+            "actual": [
+              "Rita",
+              "direct"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "news"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "news"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.92
+      },
+      {
+        "group": "pair",
+        "ids": [
+          19,
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          19,
+          15
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 3,
+            "expected": [
+              "Rita",
+              "direct?"
+            ],
+            "actual": [
+              "Rita",
+              "Direct?"
+            ]
+          },
+          {
+            "event": 4,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "News?"
+            ]
+          },
+          {
+            "event": 5,
+            "expected": [
+              "Ops",
+              "news?"
+            ],
+            "actual": [
+              "Ops",
+              "News?"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 49.05
+      },
+      {
+        "group": "pair",
+        "ids": [
+          0,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          0,
+          3
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 0,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 1,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 2,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 6,
+            "expected": [
+              "* Inbox",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "* Inbox",
+              "Today"
+            ],
+            "actual": [
+              "* Lunch",
+              "Today"
+            ]
+          },
+          {
+            "event": 8,
+            "expected": [
+              "* Inbox",
+              "Direct"
+            ],
+            "actual": [
+              "* Leo",
+              "Direct"
+            ]
+          },
+          {
+            "event": 9,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 11,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          },
+          {
+            "event": 14,
+            "expected": [
+              "* Inbox",
+              "Open"
+            ],
+            "actual": [
+              "* Design",
+              "Open"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 55.02
+      },
+      {
+        "group": "pair",
+        "ids": [
+          3,
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 47.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          3,
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "pair",
+        "ids": [
+          7,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          7,
+          2
+        ],
+        "turn": null,
+        "failures": [
+          {
+            "event": 5,
+            "expected": [
+              "Private (49)",
+              "News"
+            ],
+            "actual": [
+              "Ops (49)",
+              "News"
+            ]
+          },
+          {
+            "event": 7,
+            "expected": [
+              "Private (51)",
+              "Today"
+            ],
+            "actual": [
+              "Lunch (51)",
+              "Today"
+            ]
+          }
+        ],
+        "pass": false,
+        "ms": 45.99
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 53.99
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.05
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.92
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.03
+      },
+      {
+        "group": "pair",
+        "ids": [
+          5,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 54.94
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          5,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      }
+    ],
+    "screen": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "transform": {
+    "totals": {
+      "single": 20,
+      "edit": 15,
+      "pair": 16,
+      "baseOnly": 16,
+      "histories": 5,
+      "medianBytes": 98.5,
+      "medianMs": 46.03
+    },
+    "trials": [
+      {
+        "group": "single",
+        "ids": [
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.45
+      },
+      {
+        "group": "single",
+        "ids": [
+          1
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "single",
+        "ids": [
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "single",
+        "ids": [
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.98
+      },
+      {
+        "group": "single",
+        "ids": [
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.95
+      },
+      {
+        "group": "single",
+        "ids": [
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.05
+      },
+      {
+        "group": "single",
+        "ids": [
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.93
+      },
+      {
+        "group": "single",
+        "ids": [
+          8
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "single",
+        "ids": [
+          9
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 85.99
+      },
+      {
+        "group": "single",
+        "ids": [
+          10
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "single",
+        "ids": [
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "single",
+        "ids": [
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "single",
+        "ids": [
+          13
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.02
+      },
+      {
+        "group": "single",
+        "ids": [
+          14
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.93
+      },
+      {
+        "group": "single",
+        "ids": [
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.04
+      },
+      {
+        "group": "single",
+        "ids": [
+          16
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "single",
+        "ids": [
+          17
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.93
+      },
+      {
+        "group": "single",
+        "ids": [
+          18
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.03
+      },
+      {
+        "group": "single",
+        "ids": [
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 48.93
+      },
+      {
+        "group": "edit",
+        "ids": [
+          0
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 48.96
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.06
+      },
+      {
+        "group": "edit",
+        "ids": [
+          1
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 47.92
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 48.95
+      },
+      {
+        "group": "edit",
+        "ids": [
+          2
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 46.04
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "edit",
+        "ids": [
+          3
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 54.98
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 0,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 1,
+        "failures": [],
+        "pass": true,
+        "ms": 48.99
+      },
+      {
+        "group": "edit",
+        "ids": [
+          4
+        ],
+        "turn": 2,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 51.08
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "pair",
+        "ids": [
+          3,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.95
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          3,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 54.04
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          11
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "pair",
+        "ids": [
+          11,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.98
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          11,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.06
+      },
+      {
+        "group": "pair",
+        "ids": [
+          4,
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.96
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          4,
+          12
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "pair",
+        "ids": [
+          12,
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.06
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          12,
+          4
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.93
+      },
+      {
+        "group": "pair",
+        "ids": [
+          5,
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          5,
+          6
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.04
+      },
+      {
+        "group": "pair",
+        "ids": [
+          6,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.92
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          6,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.03
+      },
+      {
+        "group": "pair",
+        "ids": [
+          15,
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.94
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          15,
+          19
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.99
+      },
+      {
+        "group": "pair",
+        "ids": [
+          19,
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          19,
+          15
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 55.0
+      },
+      {
+        "group": "pair",
+        "ids": [
+          0,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          0,
+          3
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "pair",
+        "ids": [
+          3,
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.0
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          3,
+          0
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 49.95
+      },
+      {
+        "group": "pair",
+        "ids": [
+          7,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          7,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 50.0
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.96
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          7
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 50.0
+      },
+      {
+        "group": "pair",
+        "ids": [
+          2,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.01
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          2,
+          5
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 48.96
+      },
+      {
+        "group": "pair",
+        "ids": [
+          5,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 45.97
+      },
+      {
+        "group": "baseOnly",
+        "ids": [
+          5,
+          2
+        ],
+        "turn": null,
+        "failures": [],
+        "pass": true,
+        "ms": 46.02
+      }
+    ],
+    "screen": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "probes": {
+    "setText": {
+      "ordinaryLayer": [
+        {
+          "pair": [
+            7,
+            2
+          ],
+          "titles": [
+            "Private (49)",
+            "Private (51)"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            3
+          ],
+          "titles": [
+            "Private",
+            "* Private"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            4
+          ],
+          "titles": [
+            "PRIVATE",
+            "PRIVATE"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            11
+          ],
+          "titles": [
+            "[Private]",
+            "[Private]"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            11,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        }
+      ],
+      "withFinalRule": [
+        {
+          "pair": [
+            7,
+            2
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            3
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            4
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            11
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            11,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        }
+      ],
+      "titleCopiedToDetail": true
+    },
+    "bind": {
+      "sameAsLibrary": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ordinaryLayer": [
+        {
+          "pair": [
+            7,
+            2
+          ],
+          "titles": [
+            "Private (49)",
+            "Private (51)"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            3
+          ],
+          "titles": [
+            "Private",
+            "* Private"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            4
+          ],
+          "titles": [
+            "PRIVATE",
+            "PRIVATE"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            11
+          ],
+          "titles": [
+            "[Private]",
+            "[Private]"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            11,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        }
+      ],
+      "withFinalRule": [
+        {
+          "pair": [
+            7,
+            2
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            3
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            4
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            11
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            11,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        }
+      ],
+      "titleCopiedToDetail": true
+    },
+    "transform": {
+      "sameAsLibrary": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ordinaryLayer": [
+        {
+          "pair": [
+            7,
+            2
+          ],
+          "titles": [
+            "Private (49)",
+            "Private (51)"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            3
+          ],
+          "titles": [
+            "Private",
+            "* Private"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            4
+          ],
+          "titles": [
+            "PRIVATE",
+            "PRIVATE"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            11
+          ],
+          "titles": [
+            "[Private]",
+            "[Private]"
+          ],
+          "passed": false
+        },
+        {
+          "pair": [
+            11,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        }
+      ],
+      "withFinalRule": [
+        {
+          "pair": [
+            7,
+            2
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            3
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            4
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            7,
+            11
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        },
+        {
+          "pair": [
+            11,
+            7
+          ],
+          "titles": [
+            "Private",
+            "Private"
+          ],
+          "passed": true
+        }
+      ],
+      "titleCopiedToDetail": true
+    }
+  }
+}

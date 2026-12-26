@@ -1,0 +1,22 @@
+{
+  "0": "ui.bind(\"title\", function(s) return \"Inbox\" end)",
+  "1": "ui.bind(\"detail\", function(s) return \"Quiet\" end)",
+  "2": "ui.bind(\"title\", function(s) return ui.read(\"title\") .. \" (\" .. s.n .. \")\" end)",
+  "3": "ui.bind(\"title\", function(s) if s.star then return \"* \" .. ui.read(\"title\") end end)",
+  "4": "ui.bind(\"title\", function(s) return string.upper(ui.read(\"title\")) end)",
+  "5": "ui.bind(\"detail\", function(s) if s.group then return ui.read(\"detail\") .. \"!\" end end)",
+  "6": "ui.bind(\"detail\", function(s) return s.n .. \": \" .. ui.read(\"detail\") end)",
+  "7": "ui.bind(\"title\", function(s) if s.sharing then return \"Private\" end end)",
+  "8": "ui.bind(\"detail\", function(s) if s.n > 10 then return \"Busy\" end end)",
+  "9": "ui.bind(\"detail\", function(s) return if s.n == 0 then \"Read\" else \"Unread\" end)",
+  "10": "ui.bind(\"title\", function(s) if s.star and s.n > 0 then return ui.read(\"title\") .. \" +\" end end)",
+  "11": "ui.bind(\"title\", function(s) return \"[\" .. ui.read(\"title\") .. \"]\" end)",
+  "12": "ui.bind(\"title\", function(s) if s.group then return ui.read(\"title\") .. \" / group\" end end)",
+  "13": "ui.bind(\"detail\", function(s) return s.title end)",
+  "14": "ui.bind(\"title\", function(s) if s.sharing then return \"Hidden\" end end)\nui.bind(\"detail\", function(s) if s.sharing then return \"Hidden\" end end)",
+  "15": "ui.bind(\"detail\", function(s) if not s.star then return ui.read(\"detail\") .. \"?\" end end)",
+  "16": "ui.bind(\"title\", function(s) if not s.group then return \"DM \" .. ui.read(\"title\") end end)",
+  "17": "ui.bind(\"detail\", function(s) return if s.n == 1 then \"1 message\" else s.n .. \" messages\" end)",
+  "18": "ui.bind(\"title\", function(s) if s.n >= 50 then return ui.read(\"title\") .. \" [many]\" end end)",
+  "19": "ui.bind(\"detail\", function(s) return string.lower(ui.read(\"detail\")) end)"
+}

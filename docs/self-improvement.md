@@ -79,6 +79,14 @@ Use a separate Android chat app with synthetic conversations for the first integ
 
 A successful run demonstrates the mechanism against the tested app. To claim WhatsApp compatibility, repeat the checks on WhatsApp with a dedicated test account and consenting participants. Record the app version, device, permissions, observed signals and missing data. If authentication or access fails, mark that integration unverified. An explicit share into Forma can provide a useful fallback, but it does not satisfy automatic display on entry.
 
+## Decide whether an operation belongs in the API
+
+[Choosing a Luau abstraction](../choosing-an-api/) walks through the first runnable comparison. A scenario author supplies later requests. A designer freezes each alternative. Fresh authoring sessions use one contract at a time. An independent evaluator checks the same events against explicit promises. The first implementation automates script writing, replay and the review decision. People still choose the scenarios and designs.
+
+Keep an operation **experimental** while comparing it with existing scripts and libraries. Advance it to **candidate** only when it solves independent requests with no broken commitments and the benefit justifies the extra concepts and privileges. Require human review before treating it as **stable**. When replacing a stable interface, **deprecate** it with a migration path and replay the old scripts.
+
+A tie is useful. If a smaller interface reproduces every observed behavior, keep the library implementation and look for a case it cannot express. Record the counterexample before expanding the native surface.
+
 ## Evaluate conversations, not just final screens
 
 Replay a sequence one turn at a time. Start a 20-minute reading session that allows family calls. Add a tile. Change future sessions to 30 minutes. Hide the tile's countdown. After each turn, check the active deadline, the family exception and every control introduced so far. Then explicitly change one earlier decision and check that only its agreed scope changes.

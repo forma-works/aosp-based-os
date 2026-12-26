@@ -1,0 +1,7 @@
+{
+  "0": "ui.bind(\"title\", function(s)\n    if s.group and s.n ~= 0 then\n        return ui.read(\"title\") .. \" (\" .. tostring(s.n) .. \")\"\n    end\nend)",
+  "1": "ui.bind(\"detail\", function(s)\n    if s.group then\n        return ui.read(\"detail\") .. \"!\"\n    end\nend)",
+  "2": "ui.bind(\"detail\", function(s)\n    if s.n >= 50 then\n        local text = ui.read(\"detail\")\n        local first, last = string.find(text, s.detail, 1, true)\n        if first then\n            return string.sub(text, 1, first - 1) .. \"Busy\" .. string.sub(text, last + 1)\n        end\n    end\nend)",
+  "3": "ui.bind(\"detail\", function(s)\n    if not s.sharing then\n        return ui.read(\"detail\") .. \"?\"\n    end\nend)",
+  "4": "ui.bind(\"title\", function(s)\n    local text = ui.read(\"title\")\n    local first, last = string.find(text, s.title, 1, true)\n    if first then\n        local replacement = if s.sharing then \"Private\" else string.upper(s.title)\n        return string.sub(text, 1, first - 1) .. replacement .. string.sub(text, last + 1)\n    end\nend)\n\nui.bind(\"detail\", function(s)\n    if s.sharing then\n        local text = ui.read(\"detail\")\n        local first, last = string.find(text, s.detail, 1, true)\n        if first then\n            return string.sub(text, 1, first - 1) .. \"Hidden\" .. string.sub(text, last + 1)\n        end\n    end\nend)"
+}

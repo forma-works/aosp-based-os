@@ -1,0 +1,7 @@
+{
+  "0": "ui.onDraw(function(s)\n    if s.group and s.n ~= 0 then\n        ui.setText(\"title\", ui.read(\"title\") .. \" (\" .. s.n .. \")\")\n    end\nend)",
+  "1": "ui.onDraw(function(s)\n    if s.group then\n        ui.setText(\"detail\", ui.read(\"detail\") .. \"!\")\n    end\nend)",
+  "2": "ui.onDraw(function(s)\n    if s.n >= 50 then\n        ui.setText(\"detail\", \"Busy\")\n    end\nend)",
+  "3": "ui.onDraw(function(s)\n    if not s.sharing then\n        ui.setText(\"detail\", ui.read(\"detail\") .. \"?\")\n    end\nend)",
+  "4": "ui.onDraw(function(s)\n    if s.sharing then\n        ui.setText(\"title\", \"Private\")\n        ui.setText(\"detail\", \"Hidden\")\n    else\n        ui.setText(\"title\", ui.read(\"title\"):upper())\n    end\nend)"
+}
