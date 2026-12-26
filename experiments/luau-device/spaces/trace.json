@@ -1,0 +1,703 @@
+{
+  "build": "generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys",
+  "versions": {
+    "1": [
+      {
+        "route": "inbox",
+        "nodes": [
+          [
+            "",
+            "Conversations"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": true,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": true,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": false,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Family"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": false,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Family"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": true,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": true,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": false,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Family"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": false,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Space: Family"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "home",
+        "nodes": []
+      }
+    ],
+    "2": [
+      {
+        "route": "inbox",
+        "nodes": [
+          [
+            "",
+            "Conversations"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": true,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Studio"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": true,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Studio"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": false,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Family"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": false,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Family"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": true,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Studio"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": true,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Studio"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": false,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Family"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": false,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ],
+          [
+            "workspace",
+            "Space: Family"
+          ]
+        ]
+      },
+      {
+        "route": "home",
+        "nodes": []
+      }
+    ],
+    "3": [
+      {
+        "route": "inbox",
+        "nodes": [
+          [
+            "",
+            "Conversations"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": true,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": true,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": false,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "list",
+        "work": false,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": true,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": true,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": false,
+        "unread": true,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "New posts"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "notification",
+        "work": false,
+        "unread": false,
+        "nodes": [
+          [
+            "",
+            "Design"
+          ],
+          [
+            "subtitle",
+            "Topic: Studio"
+          ],
+          [
+            "status",
+            "Caught up"
+          ],
+          [
+            "",
+            "Alex   Can we do Thursday?"
+          ]
+        ]
+      },
+      {
+        "route": "home",
+        "nodes": []
+      }
+    ]
+  },
+  "dump_ms": [
+    2064,
+    2288,
+    2026,
+    2023,
+    2236,
+    2133,
+    2016,
+    2027,
+    2311,
+    2308,
+    4099,
+    2420,
+    2018,
+    2016,
+    2208,
+    2345,
+    3347,
+    2390,
+    2017,
+    2020,
+    2243,
+    2147,
+    2045,
+    2200,
+    2027,
+    2021,
+    2251,
+    2136,
+    2022,
+    2022,
+    2295,
+    2314,
+    3515,
+    2462,
+    2019,
+    2024,
+    2241,
+    2353,
+    3696,
+    2421,
+    2065,
+    2025,
+    2143,
+    2140,
+    2030,
+    2161,
+    2026,
+    2061,
+    2317,
+    2130,
+    2017,
+    2020,
+    2206,
+    2322,
+    3737,
+    2398,
+    2016,
+    2024,
+    2236,
+    4568,
+    3482,
+    2305,
+    2024,
+    2016,
+    2288,
+    2120
+  ],
+  "capture_seconds": 178.12
+}

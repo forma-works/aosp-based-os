@@ -12,7 +12,7 @@ nav_title: Independent apps
 
 Imagine two groups called “Design”. One is planning a surprise party. The other is discussing a client. A beautiful recap shown in the wrong conversation is a serious failure, even if every screenshot looks plausible.
 
-**Research proposal.** Neither architecture below has been selected or verified against WhatsApp. The first question is whether Forma can tell which conversation is open using only information it is allowed to see. Summarization can wait.
+**Research direction.** Read [Two groups named Design](../two-spaces/) for the first measured comparison on a synthetic app. Neither architecture below has been selected or verified against WhatsApp. The first question is whether Forma can tell which conversation is open using only information it is allowed to see. Summarization can wait.
 
 ## What we know so far
 
@@ -87,4 +87,4 @@ Test app updates alone, owner edits alone, then interleave them. Replay a recap 
 
 Could discovery be most useful while **building** a maintained integration? Once A and B have independent baselines, try promoting a verified adapter into B. Compare the cost of discovery, review and subsequent updates with both originals. Keep repairs within the existing authorization and contract. Escalate changes to access, intended targets or user-visible promises for explicit review. No automatic promotion or shared distribution is part of this proposal.
 
-[Previous · Spoken requests](../spoken-requests/) · [Next · Artifact API](../artifact-api/)
+[Previous · Spoken requests](../spoken-requests/) · [Next · Two groups named Design](../two-spaces/)
