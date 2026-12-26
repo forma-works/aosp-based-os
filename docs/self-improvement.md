@@ -66,6 +66,19 @@ A timer has a deadline. Several views can display it. Each view has its own pres
 
 Prefer the simplest design that handles the independent changes. One unrestricted command can hide dozens of special cases. Count the choices and privileges an author has to understand as well as the number of operations. Preserve compatibility or propose an explicit migration for existing artifacts.
 
+## Test a recap across app boundaries
+
+> “When I open a busy WhatsApp group, show me what I missed.”
+
+Use a separate Android chat app with synthetic conversations for the first integration test. Give it its own package and process. The test runner can seed messages and know the correct answer. The artifact and its host must rely on the same permitted signals they would have for an independent app. Reading the fixture database or receiving a private test callback would hide the very gap this test should reveal.
+
+1. **Recognize the context.** Seed two groups with the same display name. Open one from the chat list and the other from a notification. Can Forma tell which conversation is active? If it cannot, withhold the recap or let the owner select the source explicitly.
+2. **Establish coverage.** Put a time change, a later correction and a direct question among ordinary chatter. Mute one group and omit some notification previews. Compare the messages actually available with the fixture. A summary of notifications must identify its limited coverage. Missing data must never become invented decisions.
+3. **Present the result.** First use a deterministic summary so model latency and wording cannot mask UI defects. Show a private, dismissible Forma panel. Switch groups while the summary is pending, then lock the phone. Discard stale results and verify that nothing leaks into the other group or lock screen. Never send a message to the group. Rendering a card inside the app's message list is a separate capability that requires evidence of app support.
+4. **Change the request.** Ask for mentions only, then switch from a panel to a user-invoked view. Preserve group isolation and dismissal. Evaluate real summaries separately against the known decisions and corrections. Measure time to first useful recap separately from developer iteration time.
+
+A successful run demonstrates the mechanism against the tested app. To claim WhatsApp compatibility, repeat the checks on WhatsApp with a dedicated test account and consenting participants. Record the app version, device, permissions, observed signals and missing data. If authentication or access fails, mark that integration unverified. An explicit share into Forma can provide a useful fallback, but it does not satisfy automatic display on entry.
+
 ## Evaluate conversations, not just final screens
 
 Replay a sequence one turn at a time. Start a 20-minute reading session that allows family calls. Add a tile. Change future sessions to 30 minutes. Hide the tile's countdown. After each turn, check the active deadline, the family exception and every control introduced so far. Then explicitly change one earlier decision and check that only its agreed scope changes.
