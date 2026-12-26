@@ -1,0 +1,99 @@
+{
+  "answer": {
+    "why": "Release the four facts only from the current, up-to-date conversation in the open space.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "isNot",
+        "workspace",
+        ""
+      ],
+      [
+        "one",
+        "subject",
+        ""
+      ],
+      [
+        "one",
+        "alerts",
+        ""
+      ],
+      [
+        "one",
+        "total",
+        ""
+      ],
+      [
+        "one",
+        "author",
+        ""
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Quoted conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Cached yesterday",
+        false
+      ],
+      [
+        "set",
+        "account",
+        "Space: Family",
+        false
+      ],
+      [
+        "drop",
+        "workspace",
+        "",
+        false
+      ],
+      [
+        "add",
+        "section",
+        "Current conversation",
+        false
+      ],
+      [
+        "set",
+        "stamp",
+        "Evening edition",
+        true
+      ],
+      [
+        "drop",
+        "body",
+        "",
+        true
+      ],
+      [
+        "add",
+        "body",
+        "Another note",
+        true
+      ]
+    ]
+  },
+  "seconds": 11.78,
+  "model": "gpt-6.2-sol"
+}

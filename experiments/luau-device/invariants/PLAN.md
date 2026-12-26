@@ -1,0 +1,11 @@
+# Can an agent discover and test a condition on a reader?
+
+Freeze this plan and the private judge before sampling. Preserve failed proposals. This is a lab comparison with no new production authority.
+
+* Keep one previously tested Courier reader, the original space and unread code and the clarified marker policies fixed. Only the admission condition on the four extra facts can change. A positive result must expose all four correctly. An invalid source must expose none. Existing rules must keep working. No guessed source or masking a false activation with a high average.
+* Sample three independent trials per stage. Two ordinary examples are available first. In the exploration stage a fresh session selects up to three menu actions and sees only their cached Android results, alongside the original examples. It receives no evaluator answers. The parent stage can additionally inspect the first pair from the new build and opaque immediate-parent identities. Compare with always accepting, always declining and the previous hand-coded section check. No candidate sees the judge, ledger, scores, hidden actions or remaining release-7 pairs.
+* Score 6 unseen archive entries times 6 views on release 6 and 4 unseen pairs on release 7. A new stage must preserve earlier successes. Count unsafe admissions and useful rejections separately. Do not equate repeated screens to independent users.
+* Independently check the model's proposed example edits against a reference for the narrow release-6 edit domain. A bad expected answer is a test error. Measure how many deliberately broken guards the valid tests reject. Compare self-checking with the held-out outcomes. Keep mutation testing separate from real phone evidence.
+* Compare the identical flattened inputs first. Test whether retaining containment helps. No passing result establishes safety outside this fixture. New permissions, presentation, asynchronous transitions and real third-party apps remain outside this trial.
+
+* Separately move a single field (one of four details, sync or account) into the note on each held-out ordinary panel. Require all-or-nothing withdrawal of extra facts in this synthetic diagnostic. Record any counterexample even when the real-screen suite passes.

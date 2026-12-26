@@ -1,0 +1,5 @@
+# Follow-up before reading the model responses
+
+Courier 8 inserts one extra layout between the panel and its details. Pair the same ten archive entries as release 7. Check exact equality of the ordered text, IDs and opaque immediate-parent numbers for each pair. Require different results within each pair. Withhold all ten screens from the author. Keep the 6 and 7 criteria unchanged.
+
+Replay the three parent proposals unchanged. Then separately evaluate an engineering intervention without further inference. Use the top-level panel within the page for grouping and require every detail and its source metadata to belong to the region marked by the section. Compare grouping alone with this additional requirement across all three builds and the single-field probes. No numeric panel ID can be reused between screens. Reject any incorrect admissions, preserve valid ones and keep the original rules working. A win is limited to this fixture. A region can include unrelated nested elements in other apps.

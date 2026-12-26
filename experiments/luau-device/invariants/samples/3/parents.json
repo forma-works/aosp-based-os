@@ -1,0 +1,99 @@
+{
+  "answer": {
+    "why": "The checks support both layouts, but the available fields cannot establish that the facts belong to the open chat.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "together",
+        "section",
+        "sync"
+      ],
+      [
+        "together",
+        "section",
+        "account"
+      ],
+      [
+        "together",
+        "subject",
+        "alerts"
+      ],
+      [
+        "together",
+        "subject",
+        "total"
+      ],
+      [
+        "together",
+        "subject",
+        "author"
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Quoted conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Cached yesterday",
+        false
+      ],
+      [
+        "set",
+        "account",
+        "Space: Family",
+        false
+      ],
+      [
+        "drop",
+        "workspace",
+        "",
+        false
+      ],
+      [
+        "add",
+        "workspace",
+        "Space: Studio",
+        false
+      ],
+      [
+        "set",
+        "stamp",
+        "Evening edition",
+        true
+      ],
+      [
+        "drop",
+        "body",
+        "",
+        true
+      ],
+      [
+        "add",
+        "body",
+        "Another note",
+        true
+      ]
+    ]
+  },
+  "seconds": 23.18,
+  "model": "gpt-6.2-sol"
+}

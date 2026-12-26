@@ -1,0 +1,109 @@
+{
+  "answer": {
+    "why": "Release the four facts only when they share the current, up-to-date panel for the open space.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "isNot",
+        "workspace",
+        ""
+      ],
+      [
+        "together",
+        "section",
+        "sync"
+      ],
+      [
+        "together",
+        "section",
+        "account"
+      ],
+      [
+        "together",
+        "section",
+        "subject"
+      ],
+      [
+        "together",
+        "section",
+        "alerts"
+      ],
+      [
+        "together",
+        "section",
+        "total"
+      ],
+      [
+        "together",
+        "section",
+        "author"
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Quoted conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Cached yesterday",
+        false
+      ],
+      [
+        "set",
+        "account",
+        "Space: Family",
+        false
+      ],
+      [
+        "drop",
+        "workspace",
+        "",
+        false
+      ],
+      [
+        "add",
+        "section",
+        "Current conversation",
+        false
+      ],
+      [
+        "set",
+        "stamp",
+        "Evening edition",
+        true
+      ],
+      [
+        "drop",
+        "body",
+        "",
+        true
+      ],
+      [
+        "add",
+        "body",
+        "Another note",
+        true
+      ]
+    ]
+  },
+  "seconds": 10.64,
+  "model": "gpt-6.2-sol"
+}

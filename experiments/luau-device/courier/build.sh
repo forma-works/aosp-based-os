@@ -14,7 +14,10 @@ cp ids.xml "$work/res/values/"
 "$aapt" compile --dir "$work/res" -o "$work/res.zip"
 keytool -genkeypair -keystore "$work/test.p12" -alias test -keyalg RSA \
     -storepass disposable -dname CN=Courier -validity 2
-for version in 1 2 3 4 5; do
+versions=(1 2 3 4 5)
+if [[ ${2:-} == --panels ]]; then versions=(6 7 8); fi
+if [[ ${2:-} == --lag ]]; then versions=(9); fi
+for version in "${versions[@]}"; do
     apk="$dest/$version.apk"
     "$aapt" link -I "$jar" --manifest AndroidManifest.xml --version-code "$version" \
         --java "$work" -o "$apk" "$work/res.zip"

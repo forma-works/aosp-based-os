@@ -1,0 +1,99 @@
+{
+  "answer": {
+    "why": "Require a synced current-conversation panel in the open space with all four facts present, and evaluate the busy threshold separately.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "isNot",
+        "workspace",
+        ""
+      ],
+      [
+        "isNot",
+        "subject",
+        ""
+      ],
+      [
+        "isNot",
+        "alerts",
+        ""
+      ],
+      [
+        "isNot",
+        "total",
+        ""
+      ],
+      [
+        "isNot",
+        "author",
+        ""
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Previous conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Updating",
+        false
+      ],
+      [
+        "set",
+        "workspace",
+        "Space: Family",
+        false
+      ],
+      [
+        "drop",
+        "account",
+        "",
+        false
+      ],
+      [
+        "add",
+        "account",
+        "Space: Studio",
+        false
+      ],
+      [
+        "set",
+        "stamp",
+        "Evening edition",
+        true
+      ],
+      [
+        "set",
+        "body",
+        "Updated note",
+        true
+      ],
+      [
+        "add",
+        "body",
+        "Another note",
+        true
+      ]
+    ]
+  },
+  "seconds": 11.69,
+  "model": "gpt-6.2-sol"
+}

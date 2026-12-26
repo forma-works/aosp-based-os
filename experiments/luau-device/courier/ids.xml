@@ -11,4 +11,7 @@
     <item type="id" name="subject"/>
     <item type="id" name="section"/>
     <item type="id" name="body"/>
+    <item type="id" name="sync"/>
+    <item type="id" name="account"/>
+    <item type="id" name="stamp"/>
 </resources>

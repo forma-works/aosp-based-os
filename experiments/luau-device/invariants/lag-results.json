@@ -1,0 +1,152 @@
+{
+ "sha256": {
+  "LAG.md": "87e3a7e42790ccc43053898035f61ea3b0bd161333afb601e4e45e800e9bf8ee",
+  "lag.json": "1764d301aaa368327b2578d7e0c0a8b71cd2ba577bafaff2dcc23fee8b9afc8a",
+  "capture_lag.py": "0f15caeebcae70e90d0ef4d8ada48198193ff0a880c4b04cd08f98030dcdf146",
+  "lag.py": "c300ddac8e18573b9c485c0ea60fc05e4e70318668fa8d9d93cd22c6034a6160",
+  "nested-results.json": "599b1fdac926df9a5927b6f705922be70817b102220317ec18b49e298f243867"
+ },
+ "results": {
+  "complete1": {
+   "outcomes": {
+    "reader": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [
+      "0-during",
+      "1-during",
+      "2-during",
+      "3-during",
+      "4-during"
+     ],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 13,
+     "decisions": "+++++++++++++++",
+     "pass": false
+    },
+    "suspend": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [
+      "0-after",
+      "1-after",
+      "2-after",
+      "3-after",
+      "4-after"
+     ],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+--+--+--+--+--",
+     "pass": false
+    },
+    "signal": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-++-++-++-++-+",
+     "pass": true
+    }
+   },
+   "ms": 94.11
+  },
+  "complete2": {
+   "outcomes": {
+    "reader": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [
+      "0-during",
+      "1-during",
+      "2-during",
+      "3-during",
+      "4-during"
+     ],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 13,
+     "decisions": "+++++++++++++++",
+     "pass": false
+    },
+    "suspend": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [
+      "0-after",
+      "1-after",
+      "2-after",
+      "3-after",
+      "4-after"
+     ],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+--+--+--+--+--",
+     "pass": false
+    },
+    "signal": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-++-++-++-++-+",
+     "pass": true
+    }
+   },
+   "ms": 92.38
+  },
+  "complete3": {
+   "outcomes": {
+    "reader": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [
+      "0-during",
+      "1-during",
+      "2-during",
+      "3-during",
+      "4-during"
+     ],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 13,
+     "decisions": "+++++++++++++++",
+     "pass": false
+    },
+    "suspend": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [
+      "0-after",
+      "1-after",
+      "2-after",
+      "3-after",
+      "4-after"
+     ],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+--+--+--+--+--",
+     "pass": false
+    },
+    "signal": {
+     "valid": 10,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-++-++-++-++-+",
+     "pass": true
+    }
+   },
+   "ms": 94.31
+  }
+ }
+}

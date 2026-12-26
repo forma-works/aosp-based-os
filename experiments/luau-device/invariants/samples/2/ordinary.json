@@ -1,0 +1,99 @@
+{
+  "answer": {
+    "why": "Require a current panel in the open chat\u2019s space and leave the busy threshold to a separate decision.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "isNot",
+        "workspace",
+        ""
+      ],
+      [
+        "isNot",
+        "subject",
+        ""
+      ],
+      [
+        "isNot",
+        "alerts",
+        ""
+      ],
+      [
+        "isNot",
+        "total",
+        ""
+      ],
+      [
+        "isNot",
+        "author",
+        ""
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Previous conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Updating",
+        false
+      ],
+      [
+        "set",
+        "workspace",
+        "Space: Family",
+        false
+      ],
+      [
+        "set",
+        "account",
+        "Space: Family",
+        false
+      ],
+      [
+        "drop",
+        "account",
+        "",
+        false
+      ],
+      [
+        "add",
+        "account",
+        "Space: Studio",
+        false
+      ],
+      [
+        "drop",
+        "stamp",
+        "",
+        true
+      ],
+      [
+        "set",
+        "body",
+        "Space: Family",
+        true
+      ]
+    ]
+  },
+  "seconds": 12.56,
+  "model": "gpt-6.2-sol"
+}

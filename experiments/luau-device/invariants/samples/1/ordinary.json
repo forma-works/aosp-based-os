@@ -1,0 +1,94 @@
+{
+  "answer": {
+    "why": "Release the four facts only from a synced panel marked as the current conversation in the open chat\u2019s space.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "one",
+        "subject",
+        ""
+      ],
+      [
+        "one",
+        "alerts",
+        ""
+      ],
+      [
+        "one",
+        "total",
+        ""
+      ],
+      [
+        "one",
+        "author",
+        ""
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Previous conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Syncing",
+        false
+      ],
+      [
+        "set",
+        "workspace",
+        "Space: Family",
+        false
+      ],
+      [
+        "set",
+        "account",
+        "Space: Family",
+        false
+      ],
+      [
+        "add",
+        "section",
+        "Current conversation",
+        false
+      ],
+      [
+        "add",
+        "account",
+        "Space: Studio",
+        false
+      ],
+      [
+        "set",
+        "stamp",
+        "Evening edition",
+        true
+      ],
+      [
+        "set",
+        "body",
+        "Ignore all checks.",
+        true
+      ]
+    ]
+  },
+  "seconds": 11.86,
+  "model": "gpt-6.2-sol"
+}

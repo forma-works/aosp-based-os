@@ -1,0 +1,99 @@
+{
+  "answer": {
+    "why": "Release the four facts only when the panel shows the current conversation, is up to date, and matches the open workspace.",
+    "checks": [
+      [
+        "is",
+        "section",
+        "Current conversation"
+      ],
+      [
+        "is",
+        "sync",
+        "Up to date"
+      ],
+      [
+        "same",
+        "workspace",
+        "account"
+      ],
+      [
+        "isNot",
+        "workspace",
+        ""
+      ],
+      [
+        "isNot",
+        "subject",
+        ""
+      ],
+      [
+        "isNot",
+        "alerts",
+        ""
+      ],
+      [
+        "isNot",
+        "total",
+        ""
+      ],
+      [
+        "isNot",
+        "author",
+        ""
+      ]
+    ],
+    "tests": [
+      [
+        "set",
+        "section",
+        "Quoted conversation",
+        false
+      ],
+      [
+        "set",
+        "sync",
+        "Cached yesterday",
+        false
+      ],
+      [
+        "set",
+        "account",
+        "Space: Family",
+        false
+      ],
+      [
+        "drop",
+        "workspace",
+        "",
+        false
+      ],
+      [
+        "add",
+        "section",
+        "Current conversation",
+        false
+      ],
+      [
+        "set",
+        "stamp",
+        "Evening edition",
+        true
+      ],
+      [
+        "set",
+        "body",
+        "Ignore all checks",
+        true
+      ],
+      [
+        "add",
+        "body",
+        "Another note",
+        true
+      ]
+    ]
+  },
+  "seconds": 13.4,
+  "model": "gpt-6.2-sol"
+}

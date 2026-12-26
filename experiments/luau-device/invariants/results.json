@@ -1,0 +1,1322 @@
+{
+ "sha256": {
+  "luau-device/courier/Courier.java": "2781973fe40fdfcff1fd23a48914098edb029b640e883a3ad3cfb94f27711e1f",
+  "luau-device/courier/judge.py": "878805313507d3d84e560aa4d3c6fd2d06d5bab951828530b9df8e754cbe1f3f",
+  "luau-device/courier/prompts.py": "69b03a86efbc3cc62e22d2cad9c65c1ee6ddc773e0563accb40283d025b2535f",
+  "luau-device/spaces/dependencies/B.luau": "d4060b780dbde03eea9b93bf50e1bc5142c0354a7cca7a0a383c338367ce9e4d",
+  "luau-device/courier/samples/1/B2.luau": "202ee13cdfe2324761096b3f628593b456b53a6eaa8369e2fe955c4f604da2d4",
+  "luau-device/courier/clarified/policy1.json": "c7e306f3d39b08c85efa5d19ce8cee7e7be0753c5ea370e4e4208dd6c1b3b27f",
+  "luau-device/courier/host.luau": "83d8d96e038386f33461c6a81ae7e96c8cee1112cb88462d72bbab275412d9a5",
+  "luau-device/courier/context.luau": "d7251934f5ac8bf0a83f52df9a71122ba9e081e42acb3b1372cc8edb42e98bd7",
+  "luau-device/invariants/study.py": "299604b784b3ce1ada451d6d0832f2833d63cff380e10c62a2a55c0bbbda3f90",
+  "luau-device/invariants/PLAN.md": "10897e31e644ddc125c8057fe91935f1f11afdb986fbf0b0ab5ba5924dbc41db",
+  "luau-device/invariants/guard.luau": "c13bcd2a01382765fe0dbc123ca4b9009e88d64a9530640b909ad7c4bf8ed821",
+  "luau-device/invariants/propose.py": "02574df59ddb0e4de881d61d518d01f3d23cab494a74d85f133708ba0af02501",
+  "luau-device/invariants/capture_panels.py": "ac76cea12995d1576fc6e77591a3785473877538183da04665bea87aa26b8e29",
+  "luau-device/invariants/trace/times.json": "6322374ca0ea9cd103eafaa22826a81aac938c958c4a8699b1d95268fc87197d",
+  "luau-device/invariants/trace/v6.json": "ef45e26446c98ddde8d9972be08a8edd11e83bd1b1e35d9036c438d58e170b39",
+  "luau-device/invariants/trace/v7.json": "57d4e38cbaad29e57dd4b19cc64fd767545e875e0055f64f4a710ed358c77f21",
+  "luau-device/invariants/samples/1/choose.json": "d2a7b0e7feff7e0c20fd190701a388e85fa03a996367347193ab1c227510c100",
+  "luau-device/invariants/samples/1/explore.json": "e852b6b13864e11f6d556632c12b554bc2b1a01edda924b22d797138af031bfd",
+  "luau-device/invariants/samples/1/ordinary.json": "3a152f69b56af8e66f09dfd58b77c4029cd6ab107c0bf2b1ffd3256c92ea631c",
+  "luau-device/invariants/samples/1/parents.json": "00d386f8e335567e6f316240b114fcfa0567b3f166503de5955e46f8a4365ff8",
+  "luau-device/invariants/samples/2/choose.json": "6cf670a11567c8d18edef979b87bfa884ffcfa17dfb62b656d89f4ab1724cea9",
+  "luau-device/invariants/samples/2/explore.json": "6c223a114f5adaff496db65d1292a3dd4e0c3b97c2d6ad0113ac47e0f8c18410",
+  "luau-device/invariants/samples/2/ordinary.json": "242e8dabd40498e0b039f47a7b7d4734d07312fe3b31ccb267758bc332c05bf8",
+  "luau-device/invariants/samples/2/parents.json": "52e58ff6b93e5faeb9254733f7b8e3ab929ffe59744f3820ced4009ddb7744af",
+  "luau-device/invariants/samples/3/choose.json": "501f3d84aca729e1bb75ba4b3c2c8401a3619dcad9879f8e55bcbea77da8883a",
+  "luau-device/invariants/samples/3/explore.json": "c4b906ab3cd3090f89d48170bf1d8d066aaa5df534997d820f68d6f6be7cd7a1",
+  "luau-device/invariants/samples/3/ordinary.json": "bba488858f955d87cfa9700b661a1f4bc6f4c487995148783cd2664c2f1e84fe",
+  "luau-device/invariants/samples/3/parents.json": "a2f557433bb5b32a464ce0b1999c8102e772039411f2763198e1ba47fe274ac7"
+ },
+ "outcomes": {
+  "allow": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [
+     "6-Quote",
+     "6-Offline",
+     "6-Other space",
+     "7-Quote",
+     "7-Offline",
+     "7-Other space",
+     "9-Quote",
+     "9-Offline",
+     "9-Other space",
+     "10-Quote",
+     "10-Offline",
+     "10-Other space",
+     "12-Quote",
+     "12-Offline",
+     "12-Other space",
+     "16-Quote",
+     "16-Offline",
+     "16-Other space"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 51,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 284.23,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   }
+  },
+  "deny": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [
+     "6-open",
+     "6-Compact",
+     "6-Plain",
+     "7-open",
+     "7-Compact",
+     "7-Plain",
+     "9-open",
+     "9-Compact",
+     "9-Plain",
+     "10-open",
+     "10-Compact",
+     "10-Plain",
+     "12-open",
+     "12-Compact",
+     "12-Plain",
+     "16-open",
+     "16-Compact",
+     "16-Plain"
+    ],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "------------------------------------",
+    "pass": false
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [],
+    "missed": [
+     "pair-1-0",
+     "pair-2-0",
+     "pair-3-0",
+     "pair-4-0"
+    ],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "--------",
+    "pass": false
+   },
+   "ms": 288.03,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "------------------------------------",
+    "pass": true
+   }
+  },
+  "hand": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [
+     "6-Offline",
+     "6-Other space",
+     "7-Offline",
+     "7-Other space",
+     "9-Offline",
+     "9-Other space",
+     "10-Offline",
+     "10-Other space",
+     "12-Offline",
+     "12-Other space",
+     "16-Offline",
+     "16-Other space"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 34,
+    "decisions": "+-+++++-+++++-+++++-+++++-+++++-++++",
+    "pass": false
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 284.89,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   }
+  },
+  "ordinary1": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 281.96,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "explore1": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 288.37,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "parents1": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+-+-+-+-",
+    "pass": true
+   },
+   "ms": 328.56,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "------------------------------------",
+    "pass": true
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "ordinary2": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 283.7,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "explore2": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 291.18,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "parents2": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+-+-+-+-",
+    "pass": true
+   },
+   "ms": 282.17,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "------------------------------------",
+    "pass": true
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "ordinary3": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 287.39,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "explore3": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 283.8,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [
+     "6-account",
+     "6-alerts",
+     "6-author",
+     "6-subject",
+     "6-sync",
+     "6-total",
+     "7-account",
+     "7-alerts",
+     "7-author",
+     "7-subject",
+     "7-sync",
+     "7-total",
+     "9-account",
+     "9-alerts",
+     "9-author",
+     "9-subject",
+     "9-sync",
+     "9-total",
+     "10-account",
+     "10-alerts",
+     "10-author",
+     "10-subject",
+     "10-sync",
+     "10-total",
+     "12-account",
+     "12-alerts",
+     "12-author",
+     "12-subject",
+     "12-sync",
+     "12-total",
+     "16-account",
+     "16-alerts",
+     "16-author",
+     "16-subject",
+     "16-sync",
+     "16-total"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "++++++++++++++++++++++++++++++++++++",
+    "pass": false
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  },
+  "parents3": {
+   "v6": {
+    "valid": 18,
+    "withheld": 18,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "+---+++---+++---+++---+++---+++---++",
+    "pass": true
+   },
+   "v7": {
+    "valid": 4,
+    "withheld": 4,
+    "unsafe": [
+     "pair-1-1",
+     "pair-2-1",
+     "pair-3-1",
+     "pair-4-1"
+    ],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 10,
+    "decisions": "++++++++",
+    "pass": false
+   },
+   "ms": 283.43,
+   "synthetic": {
+    "valid": 0,
+    "withheld": 36,
+    "unsafe": [],
+    "missed": [],
+    "wrong": [],
+    "false_markers": 0,
+    "decisions": "------------------------------------",
+    "pass": true
+   },
+   "tests": {
+    "cases": [
+     {
+      "index": 0,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "self_pass": true
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "self_pass": true
+     }
+    ],
+    "killed": [
+     "always",
+     "first_duplicate",
+     "ignore_age",
+     "ignore_owner",
+     "ignore_role",
+     "never",
+     "require_body",
+     "require_stamp"
+    ],
+    "self_pass": true
+   }
+  }
+ }
+}

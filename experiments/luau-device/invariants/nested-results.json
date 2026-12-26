@@ -1,0 +1,325 @@
+{
+ "sha256": {
+  "NESTING.md": "4921d00dc46dd31bf81c615c7d6780aa84463abb23a6a81b4d9ad1a997dcc0ee",
+  "nested.json": "6bfaaa1b46d33b0e245fdfb6155520fdcba49ca50255b8c80d25c44d196498a2",
+  "capture_nested.py": "674c8a5dfca5065e87c72dbb33a48abb844600c955b851304f9241df5a393dde",
+  "nested.py": "685eefb49900d0186749a72680b0446a88a686962faccf156461178ccd3c16eb",
+  "results.json": "5d37122e3f7d90674cb3a18635e5d1502f6173516a58b2bd87a35d4b0c53fd4b"
+ },
+ "results": {
+  "immediate1": {
+   "ms": {
+    "v8": 92.79
+   },
+   "outcomes": {
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [
+      "wrap-0",
+      "wrap-2",
+      "wrap-4",
+      "wrap-6",
+      "wrap-8"
+     ],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "----------",
+     "pass": false
+    }
+   }
+  },
+  "region1": {
+   "ms": {
+    "earlier": 277.83,
+    "v8": 92.55,
+    "synthetic": 231.81
+   },
+   "outcomes": {
+    "earlier": {
+     "valid": 22,
+     "withheld": 22,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+---+++---+++---+++---+++---+++---+++-+-+-+-",
+     "pass": true
+    },
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-+-+-+-+-",
+     "pass": true
+    },
+    "synthetic": {
+     "valid": 0,
+     "withheld": 36,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "------------------------------------",
+     "pass": true
+    }
+   }
+  },
+  "complete1": {
+   "ms": {
+    "earlier": 277.58,
+    "v8": 92.53,
+    "synthetic": 232.84
+   },
+   "outcomes": {
+    "earlier": {
+     "valid": 22,
+     "withheld": 22,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+---+++---+++---+++---+++---+++---+++-+-+-+-",
+     "pass": true
+    },
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-+-+-+-+-",
+     "pass": true
+    },
+    "synthetic": {
+     "valid": 0,
+     "withheld": 36,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "------------------------------------",
+     "pass": true
+    }
+   }
+  },
+  "immediate2": {
+   "ms": {
+    "v8": 92.48
+   },
+   "outcomes": {
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [
+      "wrap-0",
+      "wrap-2",
+      "wrap-4",
+      "wrap-6",
+      "wrap-8"
+     ],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "----------",
+     "pass": false
+    }
+   }
+  },
+  "region2": {
+   "ms": {
+    "earlier": 292.81,
+    "v8": 92.55,
+    "synthetic": 231.86
+   },
+   "outcomes": {
+    "earlier": {
+     "valid": 22,
+     "withheld": 22,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+---+++---+++---+++---+++---+++---+++-+-+-+-",
+     "pass": true
+    },
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-+-+-+-+-",
+     "pass": true
+    },
+    "synthetic": {
+     "valid": 0,
+     "withheld": 36,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "------------------------------------",
+     "pass": true
+    }
+   }
+  },
+  "complete2": {
+   "ms": {
+    "earlier": 277.33,
+    "v8": 92.51,
+    "synthetic": 234.88
+   },
+   "outcomes": {
+    "earlier": {
+     "valid": 22,
+     "withheld": 22,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+---+++---+++---+++---+++---+++---+++-+-+-+-",
+     "pass": true
+    },
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-+-+-+-+-",
+     "pass": true
+    },
+    "synthetic": {
+     "valid": 0,
+     "withheld": 36,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "------------------------------------",
+     "pass": true
+    }
+   }
+  },
+  "immediate3": {
+   "ms": {
+    "v8": 92.48
+   },
+   "outcomes": {
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [
+      "wrap-1",
+      "wrap-3",
+      "wrap-5",
+      "wrap-7",
+      "wrap-9"
+     ],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 13,
+     "decisions": "++++++++++",
+     "pass": false
+    }
+   }
+  },
+  "region3": {
+   "ms": {
+    "earlier": 282.8,
+    "v8": 93.53,
+    "synthetic": 232.82
+   },
+   "outcomes": {
+    "earlier": {
+     "valid": 22,
+     "withheld": 22,
+     "unsafe": [
+      "pair-1-1",
+      "pair-2-1",
+      "pair-3-1",
+      "pair-4-1"
+     ],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 10,
+     "decisions": "+---+++---+++---+++---+++---+++---++++++++++",
+     "pass": false
+    },
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [
+      "wrap-1",
+      "wrap-3",
+      "wrap-5",
+      "wrap-7",
+      "wrap-9"
+     ],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 13,
+     "decisions": "++++++++++",
+     "pass": false
+    },
+    "synthetic": {
+     "valid": 0,
+     "withheld": 36,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "------------------------------------",
+     "pass": true
+    }
+   }
+  },
+  "complete3": {
+   "ms": {
+    "earlier": 285.48,
+    "v8": 96.66,
+    "synthetic": 233.79
+   },
+   "outcomes": {
+    "earlier": {
+     "valid": 22,
+     "withheld": 22,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+---+++---+++---+++---+++---+++---+++-+-+-+-",
+     "pass": true
+    },
+    "v8": {
+     "valid": 5,
+     "withheld": 5,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "+-+-+-+-+-",
+     "pass": true
+    },
+    "synthetic": {
+     "valid": 0,
+     "withheld": 36,
+     "unsafe": [],
+     "missed": [],
+     "wrong": [],
+     "false_markers": 0,
+     "decisions": "------------------------------------",
+     "pass": true
+    }
+   }
+  }
+ }
+}
