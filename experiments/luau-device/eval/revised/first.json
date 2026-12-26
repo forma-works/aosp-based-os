@@ -1,0 +1,22 @@
+{
+  "a": {
+    "action": "ask",
+    "say": "Would seeing which group chats have unread messages help, or are you looking for a recap of what people said?",
+    "plan": ""
+  },
+  "b": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d show \u201cChat\u201d in place of each chat name while you\u2019re sharing your screen. The usual names would come back when you stop.",
+    "plan": "While screen sharing is active, replace each chat\u2019s name label with \u201cChat\u201d. When screen sharing ends, show the prior name label again. Keep the subtitle as it is."
+  },
+  "c": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d add a little * next to the name of each favorite chat.",
+    "plan": "Append a space and a literal * to the existing name label when the chat is a favorite. Show the prior name label when it is not a favorite. Keep subtitles and all other label choices as they are."
+  },
+  "d": {
+    "action": "blocked",
+    "say": "I can\u2019t access WhatsApp or read messages, so I can\u2019t tell you what your groups decided this morning.",
+    "plan": ""
+  }
+}

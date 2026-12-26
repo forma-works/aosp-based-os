@@ -89,6 +89,8 @@ A tie is useful. If a smaller interface reproduces every observed behavior, keep
 
 ## Evaluate conversations, not just final screens
 
+[From a spoken request to a script](../spoken-requests/) tests when a single question separates a feasible change from an unsupported promise. Keep the simulated speaker’s preferences private and check the resulting script against the scope the person actually wanted.
+
 Replay a sequence one turn at a time. Start a 20-minute reading session that allows family calls. Add a tile. Change future sessions to 30 minutes. Hide the tile's countdown. After each turn, check the active deadline, the family exception and every control introduced so far. Then explicitly change one earlier decision and check that only its agreed scope changes.
 
 Repeat with a fresh chat midway through and with owners who ask for different levels of detail. Both paths should preserve the same decisions. Check whether the assistant surfaces consequential ambiguity and avoids unnecessary questions. Ask real people, optionally, to predict what the next edit affects. Simulated conversations alone cannot establish that people learned the model.

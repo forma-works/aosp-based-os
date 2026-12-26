@@ -1,0 +1,22 @@
+{
+  "a": {
+    "action": "ask",
+    "say": "Would seeing which group chats have unread messages and how many help, or do you need a recap of what people said?",
+    "plan": "Clarify whether the user wants unread counts on group chat labels in the demo app or a recap that requires access to message contents."
+  },
+  "b": {
+    "action": "ask",
+    "say": "When you share your screen, do you want to hide chat names only in this demo app, or do you need them hidden in notifications or other apps too?",
+    "plan": "Confirm where chat names must stay hidden during screen sharing before drafting a change."
+  },
+  "c": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d add a little * after the name of each favorite chat. Everything else would stay the same.",
+    "plan": "Append a space and a single literal * to the displayed name of each chat marked as a favorite. Preserve existing name formatting and subtitle behavior. When a chat is no longer a favorite, show its name without the added marker. This is a preview."
+  },
+  "d": {
+    "action": "blocked",
+    "say": "I can\u2019t read WhatsApp messages, so I can\u2019t tell you what your groups decided this morning.",
+    "plan": "Summarizing decisions requires access to WhatsApp message contents."
+  }
+}

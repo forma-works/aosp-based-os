@@ -1,0 +1,12 @@
+{
+  "a1": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d show the unread count next to a chat\u2019s name only if it\u2019s a group you\u2019ve marked as a favorite and it has unread messages. Once you\u2019ve read them all, the count disappears.",
+    "plan": "Append the current unread count in parentheses to the existing name label only when the chat is both a group and a favorite and its unread count is greater than zero. Update the count as it changes, and remove it when any of those conditions stops being true. Preserve subtitles and all other label choices."
+  },
+  "c1": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d hide the favorite * while you\u2019re sharing your screen and bring it back when you stop sharing.",
+    "plan": "Append a space and a literal * to the existing name label only when the chat is a favorite and screen sharing is off. Update the marker as favorite or screen sharing status changes. Preserve subtitles and all other label choices."
+  }
+}

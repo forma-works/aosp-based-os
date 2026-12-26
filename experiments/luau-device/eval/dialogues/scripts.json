@@ -1,0 +1,11 @@
+{
+  "direct-a": "ui.transform(\"detail\", function(value, s)\n    if s.group and s.n > 0 then\n        return value .. \" - \" .. tostring(s.n) .. \" unread\"\n    end\n    return nil\nend)",
+  "direct-b": "ui.transform(\"title\", function(value, s)\n    if s.sharing then\n        return \"Private\"\n    end\n    return nil\nend)",
+  "direct-c": "ui.transform(\"title\", function(value, s)\n    if s.star then\n        return value .. \" *\"\n    end\n    return nil\nend)",
+  "guided-b1": "ui.transform(\"title\", function(value, s)\n    if s.sharing then\n        return \"Private\"\n    end\n    return nil\nend)",
+  "guided-b2": "ui.transform(\"title\", function(value, s)\n    if s.sharing then\n        return \"Private\"\n    end\n    return nil\nend)",
+  "guided-c1": "ui.transform(\"title\", function(value, s)\n    if s.star then\n        return value .. \" *\"\n    end\n    return nil\nend)",
+  "guided-a1": "ui.transform(\"title\", function(value, s)\n    if s.group and s.n > 0 then\n        return value .. \" (\" .. tostring(s.n) .. \")\"\n    end\n    return nil\nend)",
+  "edit-a1": "ui.transform(\"title\", function(value, s)\n    if s.group and s.star and s.n > 0 then\n        return value .. \" (\" .. tostring(s.n) .. \")\"\n    end\n    return nil\nend)",
+  "edit-c1": "ui.transform(\"title\", function(value, s)\n    if s.star and not s.sharing then\n        return value .. \" *\"\n    end\n    return nil\nend)"
+}

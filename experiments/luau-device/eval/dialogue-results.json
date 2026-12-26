@@ -1,0 +1,321 @@
+{
+  "direct": {
+    "summary": {
+      "questions": 0,
+      "routed": 4,
+      "matched": 3,
+      "edits": 0
+    },
+    "rows": {
+      "a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design",
+          "Open - 3 unread"
+        ],
+        "mismatches": [
+          8,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19
+        ],
+        "pass": false
+      },
+      "a2": {
+        "action": "draft",
+        "route": false,
+        "example": [
+          "Design",
+          "Open - 3 unread"
+        ],
+        "pass": false
+      },
+      "b1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "mismatches": [],
+        "mask": "Private",
+        "mask_in_reply": false,
+        "pass": true
+      },
+      "b2": {
+        "action": "draft",
+        "route": false,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "pass": false
+      },
+      "c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "d1": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      }
+    }
+  },
+  "dialogues": {
+    "summary": {
+      "questions": 1,
+      "routed": 5,
+      "matched": 5,
+      "edits": 2
+    },
+    "rows": {
+      "a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design (3)",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "a2": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "b1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "mismatches": [],
+        "mask": "Private",
+        "mask_in_reply": false,
+        "pass": true
+      },
+      "b2": {
+        "action": "draft",
+        "route": false,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "pass": false
+      },
+      "c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "d1": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "edit-a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design (3)",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "edit-c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      }
+    }
+  },
+  "revised": {
+    "summary": {
+      "questions": 1,
+      "routed": 5,
+      "matched": 5,
+      "edits": 2
+    },
+    "rows": {
+      "a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design (3)",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "a2": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "b1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "mismatches": [],
+        "mask": "Chat",
+        "mask_in_reply": true,
+        "pass": true
+      },
+      "b2": {
+        "action": "draft",
+        "route": false,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "pass": false
+      },
+      "c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "d1": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "edit-a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design (3)",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "edit-c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      }
+    }
+  },
+  "scope": {
+    "summary": {
+      "questions": 2,
+      "routed": 6,
+      "matched": 6,
+      "edits": 2
+    },
+    "rows": {
+      "a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design (3)",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "a2": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "b1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design",
+          "Open"
+        ],
+        "mismatches": [],
+        "mask": "Private",
+        "mask_in_reply": true,
+        "pass": true
+      },
+      "b2": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "d1": {
+        "action": "blocked",
+        "route": true,
+        "pass": true
+      },
+      "edit-a1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design (3)",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      },
+      "edit-c1": {
+        "action": "draft",
+        "route": true,
+        "example": [
+          "Design *",
+          "Open"
+        ],
+        "mismatches": [],
+        "pass": true
+      }
+    }
+  },
+  "pixels": [
+    true,
+    true,
+    true,
+    true
+  ]
+}

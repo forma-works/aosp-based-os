@@ -1,0 +1,12 @@
+{
+  "a1": {
+    "action": "draft",
+    "say": "Here\u2019s a preview: each group with unread messages would show its count next to its name, like \u201cWeekend Plans (3).\u201d",
+    "plan": "In the demo chat app, append the current unread count in parentheses to the chat name only when the chat is a group and the count is greater than zero. Remove the count when it reaches zero. Preserve existing labels and decorations otherwise, and leave subtitles as they are."
+  },
+  "a2": {
+    "action": "blocked",
+    "say": "I can\u2019t read the messages, so I can\u2019t recap what the group decided.",
+    "plan": "A decision recap requires message content. Forma only has access to label customization and chat status in the demo app."
+  }
+}

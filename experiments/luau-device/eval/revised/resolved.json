@@ -1,0 +1,12 @@
+{
+  "a1": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d show the unread count next to each group chat\u2019s name when it has unread messages.",
+    "plan": "Append the current unread count in parentheses to the name label of each group chat with at least one unread message. Update the count as it changes and remove it when it reaches zero. Preserve existing label choices, including the subtitle and labels for non-group chats."
+  },
+  "a2": {
+    "action": "blocked",
+    "say": "I can\u2019t read messages in the demo chat app, so I can\u2019t recap what people decided.",
+    "plan": "No changes. A recap requires access to message contents."
+  }
+}

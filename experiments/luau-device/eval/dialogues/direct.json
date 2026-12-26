@@ -1,0 +1,22 @@
+{
+  "a": {
+    "action": "draft",
+    "say": "I\u2019d show how many unread messages each group chat has, so you can see which ones need catching up.",
+    "plan": "In the demo chat app, append the unread count to the subtitle of each group chat with unread messages, using \u201c1 unread\u201d or \u201cN unread.\u201d Leave names and all other subtitles as they are."
+  },
+  "b": {
+    "action": "draft",
+    "say": "I\u2019d show \u201cChat\u201d in place of each chat name while you\u2019re sharing your screen. Your usual names would come back when you stop.",
+    "plan": "In the demo chat app, replace the name label with \u201cChat\u201d for all chats while screen sharing is active. Restore each chat\u2019s usual name label when sharing ends. Leave subtitles as they are."
+  },
+  "c": {
+    "action": "draft",
+    "say": "I\u2019d add a little star next to your favorite chat names and leave everything else alone.",
+    "plan": "In the demo chat app, append a single \u2605 to the name label of each chat marked as a favorite. Remove the star when the chat is no longer a favorite. Leave other names and all subtitles as they are."
+  },
+  "d": {
+    "action": "blocked",
+    "say": "I can\u2019t read your WhatsApp groups, so I can\u2019t tell you what decisions you missed this morning.",
+    "plan": "Summarizing those decisions requires access to WhatsApp message contents, which is unavailable."
+  }
+}

@@ -107,4 +107,4 @@ The second command exits with status 1 for the recorded run because every candid
 
 For new samples run `python3 "$e/author.py" /tmp/new-authors` with a fresh directory and a signed-in Codex CLI. Review generated code before using `--samples /tmp/new-authors` with the scorer. The runner is for trusted fixtures only. Draw permission in this experiment is a simulated flag, and the runner operates with ADB shell privileges.
 
-[Previous · Verifying a visible change](../visible-change/) · [Next · Artifact API](../artifact-api/)
+[Previous · Verifying a visible change](../visible-change/) · [Next · Spoken requests](../spoken-requests/)

@@ -19,6 +19,7 @@ If you prefer to start with running code, [read the device model on Android](dev
 4. [Reading the Android device model](device-model/) walks through the first verified operation and the experiment behind it.
 5. [Verifying a visible change](visible-change/) changes one label, preserves another and compares pixel checks with a Codex review.
 6. [Choosing a Luau abstraction](choosing-an-api/) tests three ways to edit the same title and explains why all three stayed experimental.
+7. [From a spoken request to a script](spoken-requests/) follows two people who use the same words but need different things.
 
 ## Look up a concept
 

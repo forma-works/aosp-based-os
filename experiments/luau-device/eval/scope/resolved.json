@@ -1,0 +1,22 @@
+{
+  "a1": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d put the unread count next to each group chat name that has unread messages.",
+    "plan": "Append the unread count in parentheses to the existing name label when the chat is a group and its unread count is greater than zero. Remove the count when it reaches zero. Preserve all other label choices."
+  },
+  "a2": {
+    "action": "blocked",
+    "say": "I can\u2019t recap what people decided because I can\u2019t read messages in the demo chat app.",
+    "plan": "A recap requires message contents, which are unavailable."
+  },
+  "b1": {
+    "action": "draft",
+    "say": "In the demo chat app, I\u2019d show \u201cPrivate\u201d in place of each chat title while you\u2019re sharing your screen, then bring back the usual titles when sharing stops.",
+    "plan": "Replace the entire displayed name label with \u201cPrivate\u201d while screen sharing is active. Restore the usual name label and its existing customizations when sharing ends. Preserve subtitle choices."
+  },
+  "b2": {
+    "action": "blocked",
+    "say": "I can only change labels inside the demo chat app. I can\u2019t hide chat names in notifications or other apps while you share your screen.",
+    "plan": "System-wide masking requires control over notifications, other apps, or system privacy settings. Those controls are unavailable."
+  }
+}
