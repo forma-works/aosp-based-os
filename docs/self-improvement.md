@@ -68,6 +68,8 @@ Prefer the simplest design that handles the independent changes. One unrestricte
 
 ## Test a recap across app boundaries
 
+Start with [the independent app comparison](../independent-apps/#the-smallest-useful-comparison). A neutral marker tests whether Forma can recognize the correct group before it handles any message content.
+
 > “When I open a busy WhatsApp group, show me what I missed.”
 
 Use a separate Android chat app with synthetic conversations for the first integration test. Give it its own package and process. The test runner can seed messages and know the correct answer. The artifact and its host must rely on the same permitted signals they would have for an independent app. Reading the fixture database or receiving a private test callback would hide the very gap this test should reveal.
