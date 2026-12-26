@@ -22,6 +22,7 @@ If you prefer to start with running code, [read the device model on Android](dev
 7. [From a spoken request to a script](spoken-requests/) follows two people who use the same words but need different things.
 8. [Customizing an independent app](independent-apps/) compares two proposed ways to identify the right target as apps change.
 9. [Two groups named Design](two-spaces/) follows the first Android comparison through a broken update and two attempts at repair.
+10. [Who gets to add a capability?](capability-boundary/) tests what happens when the agent needs new information and when familiar labels become misleading.
 
 ## Look up a concept
 

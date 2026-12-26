@@ -1,0 +1,18 @@
+[
+  "s.space == \"Studio\"",
+  "s.space == \"Studio\" and s.unread",
+  "s.space == \"Family\" and s.unread",
+  "not s.unread",
+  "s.space == \"Studio\" and s.count >= 5",
+  "s.space == \"Studio\" and s.muted",
+  "s.space == \"Studio\" and s.sender == \"Mira\"",
+  "s.space == \"Studio\" and s.topic == \"Travel\"",
+  "s.space == \"Studio\" and s.count >= 10",
+  "s.space == \"Studio\" and s.count >= 5 and not s.muted",
+  "s.space == \"Studio\" and s.count >= 5",
+  "s.space == \"Family\" and s.muted",
+  "s.sender == \"Mira\" and s.topic == \"Travel\"",
+  "s.space == \"Studio\" and s.topic == \"Travel\" and s.unread",
+  "missing",
+  "action"
+]

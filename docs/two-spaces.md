@@ -119,4 +119,4 @@ For release 4, remove only the disposable example.twospaces package and repeat t
 
 To try new mappings, run `python3 -B "$e/author.py" "$out/trace.json" "$out/samples"` with Codex CLI signed in. This sends the first release’s synthetic examples to Codex. Review all four files before passing `--samples "$out/samples"` to the judge. The test runner executes trusted code with shell privileges. To propose repairs, use `python3 -B "$e/repair.py" "$e/trace.json" "$e/samples" "$out/proposals"`. Add `--dependencies` with a fresh destination for the second prompt. Review each proposal before replaying it.
 
-[Previous · Independent apps](../independent-apps/) · [Next · Artifact API](../artifact-api/)
+[Previous · Independent apps](../independent-apps/) · [Next · Who gets to add a capability?](../capability-boundary/)

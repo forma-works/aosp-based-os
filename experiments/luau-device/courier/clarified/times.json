@@ -1,0 +1,26 @@
+{
+  "route1": {
+    "seconds": 4.73,
+    "model": "gpt-6.2-sol"
+  },
+  "policy1": {
+    "seconds": 7.27,
+    "model": "gpt-6.2-sol"
+  },
+  "route2": {
+    "seconds": 6.35,
+    "model": "gpt-6.2-sol"
+  },
+  "policy2": {
+    "seconds": 7.33,
+    "model": "gpt-6.2-sol"
+  },
+  "route3": {
+    "seconds": 8.06,
+    "model": "gpt-6.2-sol"
+  },
+  "policy3": {
+    "seconds": 8.27,
+    "model": "gpt-6.2-sol"
+  }
+}

@@ -12,7 +12,7 @@ nav_title: Independent apps
 
 Imagine two groups called “Design”. One is planning a surprise party. The other is discussing a client. A beautiful recap shown in the wrong conversation is a serious failure, even if every screenshot looks plausible.
 
-**Research direction.** Read [Two groups named Design](../two-spaces/) for the first measured comparison on a synthetic app. Neither architecture below has been selected or verified against WhatsApp. The first question is whether Forma can tell which conversation is open using only information it is allowed to see. Summarization can wait.
+**Research direction.** Read [Two groups named Design](../two-spaces/) for the first measured comparison on a synthetic app. See [Who gets to add a capability?](../capability-boundary/) for the follow-up with a frozen interface and a proposed boundary for the next prototype. Neither architecture below has been selected or verified against WhatsApp. The first question is whether Forma can tell which conversation is open using only information it is allowed to see. Summarization can wait.
 
 ## What we know so far
 

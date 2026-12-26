@@ -1,0 +1,26 @@
+{
+  "route": {
+    "seconds": 3.33,
+    "model": "gpt-6.2-sol"
+  },
+  "B1": {
+    "seconds": 23.13,
+    "model": "gpt-6.2-sol"
+  },
+  "A1": {
+    "seconds": 18.5,
+    "model": "gpt-6.2-sol"
+  },
+  "A2": {
+    "seconds": 17.96,
+    "model": "gpt-6.2-sol"
+  },
+  "B2": {
+    "seconds": 13.37,
+    "model": "gpt-6.2-sol"
+  },
+  "policy": {
+    "seconds": 7.61,
+    "model": "gpt-6.2-sol"
+  }
+}
