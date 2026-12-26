@@ -86,3 +86,5 @@ Replay a sequence one turn at a time. Start a 20-minute reading session that all
 Repeat with a fresh chat midway through and with owners who ask for different levels of detail. Both paths should preserve the same decisions. Check whether the assistant surfaces consequential ambiguity and avoids unnecessary questions. Ask real people, optionally, to predict what the next edit affects. Simulated conversations alone cannot establish that people learned the model.
 
 **Primary measure.** Of all held-out conversations attempted with a fixed API, how many pass every turn without a native change? Report blocked runs alongside failures. Compare versions using the same starting conditions and attempt budget. Track regressions, new concepts, privileges and latency separately. Reject permission violations or broken prior commitments regardless of the aggregate score.
+
+[Previous · Editing routines](../editing-routines/) · [Next · First verified operation](../device-model/)

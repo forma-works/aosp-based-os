@@ -1,6 +1,6 @@
 ---
 layout: guide
-title: Forma Developer Docs
+title: Luau and Android
 permalink: /luau/
 nav_order: 30
 nav_title: Luau and Android
@@ -10,7 +10,7 @@ nav_title: Luau and Android
 
 Forma aims to let people describe a change to their phone, try it, and keep editing it. Luau is the scripting language we’re evaluating for the interface and the rules behind it.
 
-**Current status.** The reviewed Android build exposes no verified Luau bindings. The examples below describe the design. [See what we checked.](#what-can-i-script-today)
+**Verified on Android.** [Read the device model](../device-model/) in a standalone Luau test host. The Settings and SystemUI examples below describe proposed behavior.
 
 ## From a request to a routine
 
@@ -71,7 +71,7 @@ Passing this test would establish that a screen can be edited and recovered. Cha
 
 ## What can I script today?
 
-**Zero verified Luau capabilities** in the source reviewed at product revision `1af605e` and Settings revision `32e820e`. We found no entry point for running user scripts. This was a source review. No Luau script was executed on Cuttlefish.
+**One verified operation in the test host.** [`device.model()`](../device-model/) returns the model of the running Android guest. The earlier product and Settings source review at revisions `1af605e` and `32e820e` found no built-in script entry point.
 
 **Settings home and Dark theme**
 
@@ -83,8 +83,10 @@ The reviewed configuration uses the stock Android framework. We found no Forma b
 
 **Device identity**
 
-The product configuration sets the model name at build time. We found no script access to it.
+The product chooses a model at build time. The standalone host reads the running image, so a stock Cuttlefish guest can report a different model from a Forma build.
 
 The reading, cycling, ideas, and arcade demos run in the browser. They illustrate the intended experience. This reference will list callable APIs as their implementations are verified.
 
 [Back to overview ↑](#how-forma-plans-to-use-luau)
+
+[Next · Editing routines](../editing-routines/)

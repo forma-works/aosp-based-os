@@ -95,3 +95,5 @@ expect:
 Replay the conversation with a fresh assistant context midway through. Try both a terse owner and one who asks for implementation details. Both paths should produce the same behavior given the same decisions. Check that the terse owner can finish without a lesson. Use voluntary feedback from real people to assess whether they can predict the next edit's effects. Passing device tests alone cannot establish understanding.
 
 Limit autonomous development to operations exposed to Luau. Test their effects across the whole phone. Record gaps that require runtime or permission model changes for separate review.
+
+[Previous · Luau and Android](../luau/) · [Next · Developing capabilities](../self-improvement/)

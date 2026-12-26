@@ -5,17 +5,23 @@ nav_order: 10
 nav_title: Overview
 ---
 
-# Forma developer docs
+# Forma developer guide
 
-## Start here
+Forma explores how people can change their phone by describing what they want. A small Luau script holds the behavior. Android decides which actions the script can take.
 
-[Forma OS workspace brief](project.html) explains the project’s goals, development environment, and how to resume work on the Android build.
+If you prefer to start with running code, [read the device model on Android](device-model/). The example takes one line of Luau. The chapter follows it through C++ and shows how to verify the result independently.
 
-## Design and engineering
+## Read in order
 
-- [Artifact API](artifact-api/) maps the proposed Luau interface across events, state, UI, actions, and Android hosts.
-- [Luau and Android](luau/) explains how user requests could become editable phone behavior and records what’s verified.
-- [Editing routines over time](editing-routines/) shows how Forma preserves earlier decisions as an owner changes a routine.
-- [How Forma develops its capabilities](self-improvement/) describes how to identify gaps in Luau operations, test changes on Android and measure feedback time.
-- [OS concept notes](concept-notes.html) cover the proposed interface, Android integration, app capabilities, and development roadmap.
-- [Build notes and verification history](build-notes.html) explain the Android build workflow and lessons from the first Cuttlefish builds.
+1. [Luau and Android](luau/) follows a request for quiet reading time from a gesture to a confirmed Android action.
+2. [Editing routines over time](editing-routines/) explains how a later change can preserve an earlier promise, such as letting family calls through.
+3. [Developing capabilities](self-improvement/) shows how to decide whether a failed request needs a new operation and how to measure the cost of a change.
+4. [Reading the Android device model](device-model/) walks through the first verified operation and the experiment behind it.
+
+## Look up a concept
+
+The [Artifact API](artifact-api/) explains the proposed building blocks. Start with [events](artifact-api/events.html), [state](artifact-api/state.html), [UI](artifact-api/ui.html), [actions](artifact-api/actions.html) or [hosts and runtime](artifact-api/hosts.html).
+
+## Work on the OS
+
+The [workspace brief](project.html) gives project context. Use the [build guide](https://github.com/forma-works/aosp-based-os#build-and-run-android) to set up a machine. The [concept notes](concept-notes.html) describe the longer-term direction, and the [build notes](build-notes.html) record earlier experiments.

@@ -11,6 +11,8 @@ The Artifact API is the proposed contract between a Luau customization and the A
 
 > **Design status.** These pages describe a proposed contract. For the source revisions checked and the current implementation status, see [What can I script today?](../luau/#what-can-i-script-today).
 
+For a verified example in a standalone Android process, see [Reading the device model](../device-model/). The UI and actions below remain proposals.
+
 ## Start with an interaction
 
 Imagine a person double-taps the status bar clock to open Reading, then taps a button for 20 minutes of quiet.
