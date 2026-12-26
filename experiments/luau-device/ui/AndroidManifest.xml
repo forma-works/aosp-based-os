@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="works.forma.fixture">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+    <application android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
+        <activity android:name=".Board" android:exported="true" android:launchMode="singleTop" />
+    </application>
+</manifest>

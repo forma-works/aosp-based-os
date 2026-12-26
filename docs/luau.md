@@ -10,7 +10,7 @@ nav_title: Luau and Android
 
 Forma aims to let people describe a change to their phone, try it, and keep editing it. Luau is the scripting language we’re evaluating for the interface and the rules behind it.
 
-**Verified on Android.** [Read the device model](../device-model/) in a standalone Luau test host. The Settings and SystemUI examples below describe proposed behavior.
+**Verified on Android.** [Read the device model](../device-model/) or [update a visible label](../visible-change/) in the standalone Luau experiments. The Settings and SystemUI examples below describe proposed behavior.
 
 ## From a request to a routine
 
@@ -71,7 +71,7 @@ Passing this test would establish that a screen can be edited and recovered. Cha
 
 ## What can I script today?
 
-**One verified operation in the test host.** [`device.model()`](../device-model/) returns the model of the running Android guest. The earlier product and Settings source review at revisions `1af605e` and `32e820e` found no built-in script entry point.
+**Two verified operations in test hosts.** [`device.model()`](../device-model/) returns the model of the running Android guest. The UI fixture adds [`ui.setText()`](../visible-change/) for two named regions in a test app. The earlier product and Settings source review at revisions `1af605e` and `32e820e` found no built-in script entry point.
 
 **Settings home and Dark theme**
 

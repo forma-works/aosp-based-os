@@ -9,6 +9,9 @@
 #include "luacode.h"
 
 void registerDevice(lua_State* L);
+#ifdef FORMA_UI_FIXTURE
+void registerUi(lua_State* L);
+#endif
 
 int main() {
     const std::string source(std::istreambuf_iterator<char>{std::cin}, {});
@@ -20,6 +23,9 @@ int main() {
     if (!L) return 2;
     luaL_openlibs(L);
     registerDevice(L);
+#ifdef FORMA_UI_FIXTURE
+    registerUi(L);
+#endif
     luaL_sandbox(L);
     luaL_sandboxthread(L);
     size_t size = 0;

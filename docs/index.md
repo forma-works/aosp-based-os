@@ -17,6 +17,7 @@ If you prefer to start with running code, [read the device model on Android](dev
 2. [Editing routines over time](editing-routines/) explains how a later change can preserve an earlier promise, such as letting family calls through.
 3. [Developing capabilities](self-improvement/) shows how to decide whether a failed request needs a new operation and how to measure the cost of a change.
 4. [Reading the Android device model](device-model/) walks through the first verified operation and the experiment behind it.
+5. [Verifying a visible change](visible-change/) changes one label, preserves another and compares pixel checks with a Codex review.
 
 ## Look up a concept
 

@@ -34,3 +34,8 @@ code { font-size: .92em; }
   .sections ul ul { display: flex; flex-wrap: wrap; }
   .sections li:has(ul) { flex-basis: 100%; }
 }
+
+.fixture-pair { display: flex; gap: 1rem; max-width: 34rem; margin: 1.5rem auto; }
+.fixture-pair figure { flex: 1; min-width: 0; margin: 0; text-align: center; }
+.fixture-pair img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.fixture-pair figcaption { margin-top: .5rem; font-size: .9rem; }

@@ -78,6 +78,6 @@ On December 26, 2026 we ran ten warm trials on Android 17 Cuttlefish, build 1717
 
 The native clock starts after writing the corrected source and ends after the assertion. Each total is timed per trial. The script-only row uses the installed executable and skips the build and push. Neither path rebuilds Android.
 
-The measurements exclude initial setup, the deliberate fault run, model inference, browser interaction and boot. They tell us how fast we can test a small operation inside Android. The next experiment is to [change a Settings button](../luau/#first-experiment-in-settings) and measure the time until a tap produces a verified visible change.
+The measurements exclude initial setup, the deliberate fault run, model inference, browser interaction and boot. They tell us how fast we can test a small operation inside Android. In the next chapter we change a label in a test app and check the screen. [Changing a Settings button](../luau/#first-experiment-in-settings) remains a separate experiment.
 
-[Previous · Developing capabilities](../self-improvement/) · [Next · Artifact API](../artifact-api/)
+[Previous · Developing capabilities](../self-improvement/) · [Next · Verifying a visible change](../visible-change/)
