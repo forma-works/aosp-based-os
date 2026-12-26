@@ -24,6 +24,7 @@ If you prefer to start with running code, [read the device model on Android](dev
 9. [Two groups named Design](two-spaces/) follows the first Android comparison through a broken update and two attempts at repair.
 10. [Who gets to add a capability?](capability-boundary/) tests what happens when the agent needs new information and when familiar labels become misleading.
 11. [Discovering when a reader is safe](discovering-invariants/) asks why nine proposals passed their own tests and seven still read the wrong chat.
+12. [Can Android tell when a chat is ready?](chat-readiness/) follows a tap through Android and tests what Forma can safely infer about a conversation.
 
 ## Look up a concept
 

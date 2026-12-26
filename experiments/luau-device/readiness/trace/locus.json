@@ -1,0 +1,58 @@
+[
+  {
+    "counts": [
+      6,
+      6,
+      6
+    ],
+    "events": [
+      1,
+      2,
+      2
+    ],
+    "earlyMs": 2401,
+    "lateMs": 6840
+  },
+  {
+    "counts": [
+      6,
+      6,
+      2
+    ],
+    "events": [
+      3,
+      4,
+      4
+    ],
+    "earlyMs": 2438,
+    "lateMs": 6838
+  },
+  {
+    "counts": [
+      6,
+      9,
+      9
+    ],
+    "events": [
+      5,
+      6,
+      6
+    ],
+    "earlyMs": 2387,
+    "lateMs": 6836
+  },
+  {
+    "counts": [
+      6,
+      9,
+      2
+    ],
+    "events": [
+      7,
+      8,
+      8
+    ],
+    "earlyMs": 2424,
+    "lateMs": 6840
+  }
+]

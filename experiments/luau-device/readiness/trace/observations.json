@@ -1,0 +1,540 @@
+{
+  "build": "generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys",
+  "Courier": [
+    {
+      "trial": 0,
+      "before": {
+        "ms": 284,
+        "window": 1,
+        "count": 5,
+        "pixels": 154454763,
+        "state": "null",
+        "contentEvents": 0,
+        "windowEvents": 1
+      },
+      "navigatedMs": 189,
+      "idleMs": 761,
+      "idle": {
+        "ms": 846,
+        "window": 1,
+        "count": 5,
+        "pixels": 154454763,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1562,
+        "window": 1,
+        "count": 5,
+        "pixels": 154454763,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 6341,
+        "window": 1,
+        "count": 4,
+        "pixels": 1658986609,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 1,
+      "before": {
+        "ms": 31,
+        "window": 1,
+        "count": 6,
+        "pixels": -1978971207,
+        "state": "null",
+        "contentEvents": 6,
+        "windowEvents": 0
+      },
+      "navigatedMs": 93,
+      "idleMs": 669,
+      "idle": {
+        "ms": 710,
+        "window": 1,
+        "count": 6,
+        "pixels": -1978971207,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1393,
+        "window": 1,
+        "count": 6,
+        "pixels": -1978971207,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 6329,
+        "window": 1,
+        "count": 1,
+        "pixels": 1958489612,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 2,
+      "before": {
+        "ms": 35,
+        "window": 1,
+        "count": 10,
+        "pixels": -596561137,
+        "state": "null",
+        "contentEvents": 6,
+        "windowEvents": 0
+      },
+      "navigatedMs": 92,
+      "idleMs": 665,
+      "idle": {
+        "ms": 692,
+        "window": 1,
+        "count": 10,
+        "pixels": -596561137,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1385,
+        "window": 1,
+        "count": 10,
+        "pixels": -596561137,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 6326,
+        "window": 1,
+        "count": 5,
+        "pixels": 154454763,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 3,
+      "before": {
+        "ms": 27,
+        "window": 1,
+        "count": 7,
+        "pixels": 2047507827,
+        "state": "null",
+        "contentEvents": 6,
+        "windowEvents": 0
+      },
+      "navigatedMs": 100,
+      "idleMs": 674,
+      "idle": {
+        "ms": 722,
+        "window": 1,
+        "count": 7,
+        "pixels": 2047507827,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1399,
+        "window": 1,
+        "count": 7,
+        "pixels": 2047507827,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 6327,
+        "window": 1,
+        "count": 1,
+        "pixels": 1958489612,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 4,
+      "before": {
+        "ms": 33,
+        "window": 1,
+        "count": 12,
+        "pixels": 574220746,
+        "state": "null",
+        "contentEvents": 6,
+        "windowEvents": 0
+      },
+      "navigatedMs": 110,
+      "idleMs": 684,
+      "idle": {
+        "ms": 712,
+        "window": 1,
+        "count": 12,
+        "pixels": 574220746,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1394,
+        "window": 1,
+        "count": 12,
+        "pixels": 574220746,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 6326,
+        "window": 1,
+        "count": 5,
+        "pixels": 154454763,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      }
+    }
+  ],
+  "Twins": [
+    {
+      "trial": 0,
+      "before": {
+        "ms": 127,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 0,
+        "windowEvents": 1
+      },
+      "navigatedMs": 147,
+      "idleMs": 634,
+      "idle": {
+        "ms": 664,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 1,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1339,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 1,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4826,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 1,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 1,
+      "before": {
+        "ms": 30,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "navigatedMs": 97,
+      "idleMs": 570,
+      "idle": {
+        "ms": 599,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 1,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1274,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 1,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4827,
+        "window": 13,
+        "count": 2,
+        "pixels": 560622850,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 2,
+      "before": {
+        "ms": 30,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      },
+      "navigatedMs": 95,
+      "idleMs": 570,
+      "idle": {
+        "ms": 599,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1274,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4826,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 3,
+      "before": {
+        "ms": 27,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      },
+      "navigatedMs": 100,
+      "idleMs": 574,
+      "idle": {
+        "ms": 604,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1282,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "null",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4827,
+        "window": 13,
+        "count": 2,
+        "pixels": 560622850,
+        "state": "null",
+        "contentEvents": 3,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 4,
+      "before": {
+        "ms": 28,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 5,
+        "windowEvents": 0
+      },
+      "navigatedMs": 97,
+      "idleMs": 672,
+      "idle": {
+        "ms": 703,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "Ready",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1380,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "Ready",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4826,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "Ready",
+        "contentEvents": 2,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 5,
+      "before": {
+        "ms": 29,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 4,
+        "windowEvents": 0
+      },
+      "navigatedMs": 99,
+      "idleMs": 678,
+      "idle": {
+        "ms": 709,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "Loading",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1386,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "Loading",
+        "contentEvents": 2,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4828,
+        "window": 13,
+        "count": 2,
+        "pixels": 560622850,
+        "state": "Ready",
+        "contentEvents": 4,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 6,
+      "before": {
+        "ms": 30,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 7,
+        "windowEvents": 0
+      },
+      "navigatedMs": 98,
+      "idleMs": 677,
+      "idle": {
+        "ms": 704,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "Ready",
+        "contentEvents": 3,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1383,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "Ready",
+        "contentEvents": 3,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4827,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "Ready",
+        "contentEvents": 3,
+        "windowEvents": 0
+      }
+    },
+    {
+      "trial": 7,
+      "before": {
+        "ms": 29,
+        "window": 13,
+        "count": 6,
+        "pixels": -1046442533,
+        "state": "null",
+        "contentEvents": 6,
+        "windowEvents": 0
+      },
+      "navigatedMs": 97,
+      "idleMs": 677,
+      "idle": {
+        "ms": 704,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "Loading",
+        "contentEvents": 3,
+        "windowEvents": 0
+      },
+      "second": {
+        "ms": 1379,
+        "window": 13,
+        "count": 9,
+        "pixels": 1591820902,
+        "state": "Loading",
+        "contentEvents": 3,
+        "windowEvents": 0
+      },
+      "late": {
+        "ms": 4826,
+        "window": 13,
+        "count": 2,
+        "pixels": 560622850,
+        "state": "Ready",
+        "contentEvents": 5,
+        "windowEvents": 0
+      }
+    }
+  ]
+}

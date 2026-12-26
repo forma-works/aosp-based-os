@@ -116,4 +116,4 @@ Read the [experiment guide and saved results](https://github.com/forma-works/aos
 
 This study used one synthetic app, three trials per stage and a restricted condition language. The tests scored facts and marker decisions. They did not display a recap, access WhatsApp or demonstrate production permissions. The failures establish limits of the observations we exposed, without ruling out other authorized signals.
 
-[Previous · Who gets to add a capability?](../capability-boundary/) · [Next · Artifact API](../artifact-api/)
+[Previous · Who gets to add a capability?](../capability-boundary/) · [Next · Chat readiness](../chat-readiness/)
