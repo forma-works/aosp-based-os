@@ -3,6 +3,10 @@
 - At the start of each new project task, read `docs/project.md` in the product repo (available on the VM as `~/project-notes/project.md`) and consult any other files in `~/project-notes/` relevant to the task. Reread the relevant notes if the user says they changed.
 - Use `~/project-notes/` for shared project context and decisions. For current build status, check the live VM logs and tmux sessions. Treat dated checkpoints as historical.
 
+## Developing Luau operations
+
+- Follow [the capability development loop](docs/self-improvement.md) when working on Luau operations. Reproduce the gap with a script, try composing existing operations and replay earlier user decisions after the change. Test broadly on Android. Refer runtime, permission and sandbox changes for separate review.
+
 ## Artifact API documentation
 
 - When changing the APIs exposed to Luau scripts, update the visual reference in `docs/luau.md` (published publicly from main) as part of the same work. Cover UI components, events, state, actions, and Android capabilities.
