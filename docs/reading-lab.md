@@ -23,7 +23,7 @@ javac --release 11 -d "$classes" "$lab/Reading.java" "$lab/ReadingTest.java"
 java -ea -cp "$classes" works.forma.reading.ReadingTest
 ~~~
 
-Expect `Reading state checks passed`. Omitting `-ea` fails the run because it would disable assertions.
+Expect `Passed 14400 ordered duration pairs` and `Reading state checks passed`. Each pair covers an original duration and its replacement, both from 1 through 120. The test edits a pending request, allows it, undoes the edit while active, checks the millisecond before expiry and the expiry instant, then cancels and delivers a stale reply. These are deterministic state transitions using a supplied clock. Omitting `-ea` fails the run because it would disable assertions.
 
 ## Run on a disposable phone
 
@@ -42,6 +42,16 @@ cat "$out/run/trace.txt"
 
 The script checks the guest and the uploaded Luau binary, installs a temporary APK and removes both at the end. Screenshots include the whole display. Never use a personal device. A run succeeds only when the trace ends with `PASS`. Keep the fingerprint, hashes and PNGs together. The [automated test](https://github.com/forma-works/aosp-based-os/actions/workflows/reading.yml) uses an Android 15 emulator and retains its evidence for seven days.
 
+### Check rotation and capture a demo
+
+On a clean, unlocked phone emulator with rotation initially free, add `--rotate` to check landscape and portrait. Add `--record` to save a silent `reading.mp4` of the first session sequence. The recorder needs Android screen recording support at 720 × 1600. It records the whole screen. Use an isolated guest with synthetic data. Both options are independent.
+
+~~~sh
+python3 -B "$lab/check.py" --serial "$ANDROID_SERIAL" --rotate --record --evidence "$out/demo"
+~~~
+
+The checker reads the foreground window and rotation before comparing the screen and state. If the requested orientation never appears, inspect `waiting` entries and the screenshot for a lock screen, overlay or unsupported rotation. A wrong value on the visible screen fails immediately. Taps use the current button bounds.
+
 ## Follow an edit
 
 1. **Compute the proposal.** The existing standalone runner executes `twenty.luau` on Android. The script returns a decimal string. The Python harness checks it and passes the value to the test activity through an intent. Only the two reviewed scripts run under ADB shell.
@@ -49,6 +59,7 @@ The script checks the guest and the uploaded Luau binary, installs a temporary A
 3. **Request a session.** A tap on Start snapshots the default and assigns a request number. Repeated starts while pending or active do nothing. Allow returns a deadline on Android's elapsed clock. Deny returns zero.
 4. **Edit while active.** `thirty.luau` changes the default. The APK stays installed. Compare `active.png` and `edited.png` with the trace. Each tuple contains the latest request number, pending minutes, deadline in elapsed milliseconds and saved minutes. Only the fourth field should change.
 5. **Try to break recovery.** An invalid 121-minute edit must leave both values intact. Cancel request 2, start request 3 and deliver the late reply for 2. Request 3 must stay pending until denied. After a force-stop, the default should still be 30. Undo restores 20.
+6. **Exercise the limits.** After undo, test ten durations from 1 to 120 and reject `0`, `001`, `1200` and `ten`. These inputs go directly to the activity. Only the two reviewed scripts run as Luau. Request 120 minutes, change the next default to 20, and approve the pending request. It should still start for 120 minutes. Kill the process and reopen. Expect idle with a 20-minute default.
 
 ## Extend the test
 
@@ -58,4 +69,4 @@ If a check fails, compare the state trace with the view hierarchy and screenshot
 
 ## What remains open
 
-This experiment tests a native screen and local revision handling. The script runs when the harness loads a revision. The Android button runs native code. There is no model request, Settings integration, clock gesture or real notification service. The activity owns pending and active state for its lifetime. Only the defaults survive recreation. A production host must reconcile with the actual service after restart and preserve manual overrides. See [Port Reading](../port-a-demo/) for the full acceptance test.
+This experiment tests a native screen and local revision handling. The script runs when the harness loads a revision. The Android button runs native code. There is no model request, Settings integration, clock gesture or real notification service. Android retains a small session object across configuration changes. It contains the timer state and the last cancelled request number and holds no reference to the old activity. After process death, only the saved default and its undo value survive. A production host must reconcile with the actual service after restart and preserve manual overrides. See [Port Reading](../port-a-demo/) for the full acceptance test.

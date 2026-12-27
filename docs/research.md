@@ -42,6 +42,12 @@ google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-key
 generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys
 ~~~
 
+### Editing and rotating the screen
+
+The [expanded Android 15 run](https://github.com/forma-works/aosp-based-os/actions/runs/52117375363) exercised the [retained session implementation](https://github.com/forma-works/aosp-based-os/tree/2568a8e0a1ec533e0b25c7f01d54370cbe3f3039/experiments/luau-device/reading). All 33 screen and state comparisons passed. The deadline was 1,313,235 ms at approval, after changing the default, in landscape, back in portrait and after rejecting 121 minutes. A separate 120-minute request kept its full duration while the next default changed to 20. A cold launch returned to idle with 20 saved.
+
+Run the [state tests](../reading-lab/#run-without-android) to cover the 14,400 ordered pairs of allowed durations. The emulator exercises selected inputs through Android and the full range runs in the Java state model. The earlier Android 17 result covers the original 13 checks only. The Android lab uses simulated approvals throughout.
+
 ## Device binding measurements
 
 On December 26, 2026 we ran ten warm trials on Android 17 Cuttlefish, build 17174557, with the x86_64 userdebug image and an N2 host with 16 vCPUs. The test used the Android NDK r27d compiler. Removing unused symbol information at link time reduced the median native cycle from 418 ms to 323 ms in two consecutive batches.
