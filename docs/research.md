@@ -25,7 +25,14 @@ Use these experiments to check a design assumption. Each result applies to its f
 
 See [how to run the Home lab](../home-lab/#run-the-android-checks). Compare the layout and the progress separately. The goal belongs to the layout. Taps belong to the person using it.
 
-The [Android 15 launcher job](https://github.com/forma-works/aosp-based-os/actions/runs/52152037472/job/161264977871) exercised the [native launcher](https://github.com/forma-works/aosp-based-os/tree/f838377e8d332420d6d33876c6dc403d6b964b43/experiments/luau-device/home) with synthetic data. Its 18 captured states include the app drawer, a return from Settings using the system Home button, discard, preview, recovery and a second study dashboard. The screenshots in the guide come from this job. The Android 17 job in that run failed during emulator setup.
+Run the [same Home revision](https://github.com/forma-works/aosp-based-os/tree/847aa7e2da351cbbbdd983a62add21d05bdef7ee/experiments/luau-device/home) on a fresh x86_64 emulator. The December 27, 2026 checks covered the app drawer, a return from Settings using the system Home button, discard, preview, recovery and a second study dashboard. Each job also ran eight host bridge tests and the Java storage and progress checks.
+
+| Android emulator | Captured states passed | Card orders passed | Invalid edit sets rejected | Original Home restored |
+| --- | ---: | ---: | ---: | --- |
+| [15, build 12960925](https://github.com/forma-works/aosp-based-os/actions/runs/52153675266/job/161270247830) | 18 | 24 | 9 | Yes |
+| [17, build 16571990](https://github.com/forma-works/aosp-based-os/actions/runs/52153675266/job/161270247510) | 18 | 24 | 9 | Yes |
+
+Both jobs produced the following sequence. The screenshots in the guide come from an [earlier Android 15 job](https://github.com/forma-works/aosp-based-os/actions/runs/52152037472/job/161264977871) with the same native launcher.
 
 | Action | Water | Passport | Clocks |
 | --- | --- | --- | --- |

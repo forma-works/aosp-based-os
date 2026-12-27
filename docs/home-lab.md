@@ -146,6 +146,14 @@ For a new component, first define its state, ownership and failure cases in `SCE
 
 ## Diagnose a mismatch
 
+### Check the emulator first
+
+If Android repeatedly reopens the launcher before Forma is installed, check `adb shell pidof surfaceflinger` twice while the device is idle. Inspect `adb logcat -b crash -d` if the PID changes. A [failed run](https://github.com/forma-works/aosp-based-os/actions/runs/52153049965/job/161268221844) reported a `RegionSampling` crash involving `hasReadColorBufferDma` after boot completed.
+
+For the API 37.0 test image, create a fresh AVD using Android Command-line Tools 22.0. Confirm its INI contains `target=android-37.0` and the stock launcher responds. The [runner issue](https://github.com/actions/runner-images/issues/14484) describes the tool version mismatch. The [CI setup](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/start-emulator.sh) checks the target before boot and waits for the Android services and launcher. It is intended for disposable GitHub runners.
+
+### Check the app
+
 - **Home opens the wrong app.** Wait for the default launcher to finish setup before testing. Compare the initial and final Home role in the trace. If interrupted while testing on a reusable guest, select the previous launcher in Android’s default app settings and uninstall the lab.
 - **No reply.** Check the selected serial, interactive install, host sign-in and the bridge terminal. The phone expires a pending request after four minutes when active. Cancelling prevents a late result from applying. A model call already in progress may still complete.
 - **Rejected layout.** Compare the ID and kind, check for duplicate edits, verify the guest time zone and ensure every argument is a string. A rejected proposal should leave the saved bytes unchanged.
