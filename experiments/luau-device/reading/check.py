@@ -57,15 +57,18 @@ def exercise(serial, evidence, work):
         record(f"{name} {actual}")
         require(all(a == e if e is not None else a > 0 for a, e in zip(actual, expected)),
                 f"{name} expected {expected}, got {actual}")
-        xml = shell("uiautomator", "dump", "/dev/tty")
-        root = ElementTree.fromstring(xml[xml.index("<hierarchy"):xml.index("</hierarchy>") + 12])
+        # ADB -T has no controlling terminal. Never reuse an earlier UI tree.
+        path = remote + ".xml"
+        shell("rm", "-f", path)
+        shell("uiautomator", "dump", path)
+        root = ElementTree.fromstring(shell("cat", path))
         nodes = {n.get("text"): n for n in root.iter("node") if n.get("package") == PACKAGE}
         (evidence / (name + ".png")).write_bytes(run(*adb, "exec-out", "screencap", "-p").stdout)
         for label in (*labels, f"Next: {actual[3]} min"):
             require(label in nodes, f"{name} missing {label}, saw {list(nodes)}")
         return actual, nodes
 
-    def tap(name):
+    def tap(controls, name):
         node = controls[name]
         require(node.get("enabled") == "true", name + " disabled")
         x, y, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
@@ -93,34 +96,34 @@ def exercise(serial, evidence, work):
         installed = True
         edit("twenty.luau", "20")
         _, controls = snapshot("initial", (0, 0, 0, 20), "Idle", "Saved")
-        tap("Start")
+        tap(controls, "Start")
         _, controls = snapshot("pending", (1, 20, 0, 20), "Pending: 20 min")
-        tap("Allow")
+        tap(controls, "Allow")
         active, controls = snapshot("active", (1, 0, None, 20), "Active: 20 min")
         edit("thirty.luau", "30")
         _, controls = snapshot("edited", (1, 0, active[2], 30), "Active: 20 min", "Saved")
         launch("--es", "minutes", "121")
         _, controls = snapshot("invalid", (1, 0, active[2], 30), "Invalid edit")
-        tap("Stop")
+        tap(controls, "Stop")
         _, controls = snapshot("stopped", (1, 0, 0, 30), "Idle")
-        tap("Start")
+        tap(controls, "Start")
         _, controls = snapshot("second", (2, 30, 0, 30), "Pending: 30 min")
-        tap("Stop")
+        tap(controls, "Stop")
         _, controls = snapshot("cancelled", (2, 0, 0, 30), "Idle")
-        tap("Start")
+        tap(controls, "Start")
         _, controls = snapshot("third", (3, 30, 0, 30), "Pending: 30 min")
-        tap("Late reply")
+        tap(controls, "Late reply")
         _, controls = snapshot("late", (3, 30, 0, 30), "Pending: 30 min")
-        tap("Deny")
-        _, controls = snapshot("denied", (3, 0, 0, 30), "Idle")
+        tap(controls, "Deny")
+        _, controls = snapshot("denied", (3, 0, 0, 30), "Idle", "Request denied")
         shell("am", "force-stop", PACKAGE)
         launch()
         _, controls = snapshot("restored", (0, 0, 0, 30), "Idle")
-        tap("Undo edit")
+        tap(controls, "Undo edit")
         snapshot("undo", (0, 0, 0, 20), "Idle", "Restored")
         record("PASS")
     finally:
-        run(*adb, "shell", "rm", "-f", remote, check=False)
+        run(*adb, "shell", "rm", "-f", remote, remote + ".xml", check=False)
         if installed:
             run(*adb, "uninstall", PACKAGE)
 

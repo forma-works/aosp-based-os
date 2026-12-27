@@ -49,6 +49,7 @@ public final class Board extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         prefs = getPreferences(MODE_PRIVATE);
         state = new Reading(prefs.getInt("minutes", 20), prefs.getInt("previous", 20));
         LinearLayout layout = new LinearLayout(this);
@@ -59,7 +60,10 @@ public final class Board extends Activity {
         next = label(layout, "");
         status = label(layout, "");
         feedback = label(layout, "Local preview");
-        start = button(layout, "Start", state::start);
+        start = button(layout, "Start", () -> {
+            state.start();
+            feedback.setText("Local preview");
+        });
         button(layout, "Stop", () -> {
             if (state.pending() != 0) lastCancelled = state.sequence();
             state.stop();
@@ -73,7 +77,12 @@ public final class Board extends Activity {
             long now = SystemClock.elapsedRealtime();
             state.reply(state.sequence(), now + state.pending() * 60000L, now);
         });
-        button(layout, "Deny", () -> state.reply(state.sequence(), 0, SystemClock.elapsedRealtime()));
+        button(layout, "Deny", () -> {
+            if (state.pending() > 0) {
+                state.reply(state.sequence(), 0, SystemClock.elapsedRealtime());
+                feedback.setText("Request denied");
+            }
+        });
         button(layout, "Late reply", () -> {
             long now = SystemClock.elapsedRealtime();
             state.reply(lastCancelled, now + 60000, now);
