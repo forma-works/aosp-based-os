@@ -1,0 +1,50 @@
+name: Reading on Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reading.yml'
+      - 'experiments/luau-device/reading/**'
+      - 'experiments/luau-device/eval/guest.py'
+      - 'experiments/luau-device/verify.py'
+      - 'experiments/luau-device/*.cpp'
+permissions:
+  contents: read
+
+jobs:
+  reading:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run state tests and compile the Android host
+        run: |
+          bash experiments/luau-device/reading/build.sh "$RUNNER_TEMP/lab"
+          python3 -B experiments/luau-device/readiness/audit.py
+          python3 -B experiments/luau-device/readiness/locus.py
+      - name: Start an isolated Android 15 phone
+        run: |
+          image="system-images;android-35;google_apis;x86_64"
+          sdkmanager "$image" >/dev/null
+          echo no | avdmanager create avd --name reading --package "$image" --device pixel_6
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd reading -port 5554 -no-window -no-audio \
+            -no-snapshot -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/boot.log" 2>&1 &
+          timeout 150 adb -s emulator-5554 wait-for-device || { tail "$RUNNER_TEMP/boot.log"; exit 1; }
+          timeout 150 bash -c 'until adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb -s emulator-5554 shell input keyevent 82
+      - name: Replay revision, denial and recovery on device
+        run: |
+          python3 -B experiments/luau-device/reading/check.py --serial emulator-5554 \
+            --evidence "$RUNNER_TEMP/evidence"
+      - name: Save synthetic screenshots and the session trace
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reading-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7
+          if-no-files-found: ignore
