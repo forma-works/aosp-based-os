@@ -218,6 +218,7 @@ def exercise(args):
     d = Device(args.serial, args.evidence)
     require(not d.shell("pm", "path", PACKAGE, check=False).strip(), "Select a clean guest")
     original = d.launcher() if args.as_home else None
+    require(original != "com.google.android.googlesdksetup", "Finish Android setup before testing HOME")
     d.log(d.shell("getprop", "ro.build.fingerprint").decode().strip())
     d.log("APK " + hashlib.sha256(args.apk.read_bytes()).hexdigest())
     cache = Path.home() / ".cache/forma-luau-device"

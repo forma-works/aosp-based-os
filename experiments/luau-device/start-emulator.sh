@@ -15,16 +15,45 @@ if [ ! -f "$ANDROID_AVD_HOME/forma_lab.ini" ]; then
 fi
 "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx forma_lab
 sudo chown "$USER" /dev/kvm
+# First boot of a Google APIs image also provisions Play services. Reserve
+# space for that work, the fixture runner, screenshots and a screen recording.
+df -h "$RUNNER_TEMP"
+config="$ANDROID_AVD_HOME/forma_lab.avd/config.ini"
+sed -i '/^disk.dataPartition.size[[:space:]]*=/d' "$config"
+echo 'disk.dataPartition.size=4G' >> "$config"
 adb start-server
 "$ANDROID_HOME/emulator/emulator" -avd forma_lab -port 5554 -no-window -no-audio \
-  -no-snapshot -no-boot-anim -gpu swiftshader > "$RUNNER_TEMP/boot.log" 2>&1 &
+  -partition-size 4096 -no-snapshot -no-boot-anim -gpu swiftshader > "$RUNNER_TEMP/boot.log" 2>&1 &
 pid=$!
 trap 'tail -60 "$RUNNER_TEMP/boot.log"' ERR
 for i in {1..120}; do
   kill -0 "$pid"
   if adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then
-    adb -s emulator-5554 shell input keyevent 82
-    exit 0
+    phone=(adb -s emulator-5554 shell)
+    "${phone[@]}" settings put system screen_off_timeout 1800000
+    "${phone[@]}" svc power stayon true
+    "${phone[@]}" input keyevent KEYCODE_WAKEUP
+    "${phone[@]}" wm dismiss-keyguard
+    "${phone[@]}" df -h /data
+    # sys.boot_completed can precede SDK setup handing HOME to the stock
+    # launcher. Require a responsive, focused launcher before changing roles.
+    for attempt in {1..45}; do
+      holder=$("${phone[@]}" cmd role get-role-holders --user 0 android.app.role.HOME)
+      case "$holder" in
+        com.google.android.apps.nexuslauncher|com.android.launcher3)
+          if "${phone[@]}" dumpsys window | grep 'mCurrentFocus=' | grep -F "$holder/" &&
+             "${phone[@]}" uiautomator dump /data/local/tmp/boot.xml &&
+             "${phone[@]}" cat /data/local/tmp/boot.xml | grep -F "package=\"$holder\"" >/dev/null; then
+            "${phone[@]}" rm -f /data/local/tmp/boot.xml
+            echo "Ready: $holder"
+            exit 0
+          fi ;;
+      esac
+      sleep 2
+    done
+    echo "Stock launcher not ready: $holder"
+    "${phone[@]}" dumpsys window | grep 'mCurrentFocus=' || true
+    exit 1
   fi
   sleep 2
 done
