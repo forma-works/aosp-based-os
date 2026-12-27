@@ -20,7 +20,6 @@ public final class Session extends Application {
     private final Handler main = new Handler(Looper.getMainLooper());
     private Journal journal;
     private AtomicFile saved, request;
-    private File reply;
     private String pending;
     private long expires;
     private Home screen;
@@ -32,9 +31,10 @@ public final class Session extends Application {
         super.onCreate();
         saved = new AtomicFile(new File(getFilesDir(), "home"));
         request = new AtomicFile(new File(getFilesDir(), "ask"));
-        reply = new File(getFilesDir(), "reply");
         submit(() -> {
             clearRequest();
+            File[] stale = getFilesDir().listFiles((dir, name) -> name.startsWith("reply-"));
+            if (stale != null) for (File file : stale) file.delete();
             String snapshot = saved.getBaseFile().exists() ? read(saved) : Layout.DEFAULT;
             journal = new Journal(this::persist, snapshot);
             return "";
@@ -116,9 +116,9 @@ public final class Session extends Application {
     }
 
     private void clearRequest() {
-        pending = null;
         request.delete();
-        reply.delete();
+        if (pending != null) new File(getFilesDir(), "reply-" + pending).delete();
+        pending = null;
     }
 
     private String receive() throws IOException {
@@ -127,6 +127,7 @@ public final class Session extends Application {
             clearRequest();
             return "No reply. Your home is unchanged.";
         }
+        File reply = new File(getFilesDir(), "reply-" + pending);
         if (!reply.exists()) return null;
         String text;
         try {

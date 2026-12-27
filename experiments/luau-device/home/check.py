@@ -16,13 +16,13 @@ from bridge import Guest, HERE, PACKAGE, program
 sys.path.insert(0, str(HERE.parent / "eval"))
 from guest import deploy
 
-FIRST = "Make a mint travel screen with Buenos Aires time and track six cups of water"
+FIRST = "Mint trip with Buenos Aires time and six cups"
 TRAVEL = [["title", "Viaje"], ["theme", "mint"],
           ["add", "clock", "ba", "Buenos Aires", "America/Argentina/Buenos_Aires"],
           ["add", "count", "water", "Water", "6"]]
 PACK = "Add a passport checklist item"
 PASSPORT = [["add", "check", "passport", "Passport", "-"]]
-EDIT = "Change the goal to eight and add Rome time in night mode"
+EDIT = "Eight cups and Rome time in night mode"
 NIGHT = [["theme", "night"], ["update", "count", "water", "Water", "8"],
          ["add", "clock", "rome", "Rome", "Europe/Rome"]]
 
@@ -92,11 +92,11 @@ class Device(Guest):
         self.tap("Ask Forma")
         self.tap("android.widget.EditText")
         self.shell("input", "text", prompt.replace(" ", "%s"))
-        controls = self.screen(prompt, "Request preview")
+        controls = self.screen("Request preview")
         self.tap("Request preview", controls)
         self.screen("Cancel request")
         ticket, actual, base = self.request()
-        require(actual == prompt, "Incorrect request")
+        require(actual == prompt, f"Input mismatch: {actual!r} vs {prompt!r}")
         return ticket, base
 
     def propose(self, prompt, edits):
@@ -110,12 +110,11 @@ class Device(Guest):
         return self.shell("run-as", PACKAGE, "cat", "files/home").decode()
 
     def launcher(self):
-        text = self.shell("cmd", "package", "resolve-activity", "--brief", "-a",
-                          "android.intent.action.MAIN", "-c", "android.intent.category.HOME")
-        component = text.decode().strip().splitlines()[-1]
-        require(re.fullmatch(r"[a-zA-Z0-9_.]+/[a-zA-Z0-9_.]+", component) and
-                not component.startswith("android/"), "Guest needs a single existing default launcher")
-        return component
+        # resolve-activity can return a transient setup screen instead of the role holder.
+        holder = self.shell("cmd", "role", "get-role-holders", "--user", "0",
+                            "android.app.role.HOME").decode().strip()
+        require(not holder or re.fullmatch(r"[a-zA-Z0-9_.]+", holder), "Ambiguous HOME role")
+        return holder
 
     @contextmanager
     def capture(self, enabled):
@@ -193,7 +192,7 @@ def recovery(d):
     d.propose("Call my friends", [])
     d.screen("No supported change. Your home is unchanged.", "3 / 6", capture="declined")
     require(before == d.saved(), "Failed proposals wrote to disk")
-    d.propose("Make a plum study board with chapter count and a note to review",
+    d.propose("Plum study board with chapters and review note",
               [["title", "Study"], ["theme", "plum"], ["remove", "ba"], ["remove", "passport"],
                ["remove", "water"], ["add", "note", "memo", "Review today's notes", "-"],
                ["add", "count", "chapters", "Chapters", "12"], ["first", "chapters"]])
@@ -220,9 +219,10 @@ def exercise(args):
         installed = True
         d.launch()
         d.screen("Ask Forma", "My day", capture="initial")
-        if original:
+        if args.as_home:
+            d.log("Initial HOME holder " + (original or "(none)"))
             d.shell("cmd", "package", "set-home-activity", PACKAGE + "/.Home")
-            require(d.launcher().startswith(PACKAGE + "/"), "Home not assigned")
+            require(d.launcher() == PACKAGE, "Home not assigned")
             d.tap("Settings")
             d.screen(package="com.android.settings")
             d.shell("input", "keyevent", "KEYCODE_HOME")
@@ -232,15 +232,19 @@ def exercise(args):
         recovery(d)
     finally:
         try:
-            if original and installed:
-                d.shell("cmd", "package", "set-home-activity", original)
+            if args.as_home and installed and d.launcher() == PACKAGE:
+                if original:
+                    d.shell("cmd", "role", "add-role-holder", "--user", "0", "android.app.role.HOME", original)
+                else:
+                    d.shell("cmd", "role", "remove-role-holder", "--user", "0", "android.app.role.HOME", PACKAGE)
         finally:
             d.shell("rm", "-f", d.remote, d.remote + ".xml", check=False)
             if installed:
                 subprocess.run([*d.adb, "uninstall", PACKAGE], check=True, timeout=30)
-        if original:
-            require(d.launcher() == original, "Original launcher not restored")
-            d.log("Restored " + original)
+        if args.as_home:
+            holder = d.launcher()
+            require(holder != PACKAGE and (not original or original == holder), "Original launcher not restored")
+            d.log("Final HOME holder " + (holder or "(none)"))
     d.log("PASS")
 
 

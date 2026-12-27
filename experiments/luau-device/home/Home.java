@@ -144,13 +144,18 @@ public final class Home extends Activity {
 
     private void ask() {
         EditText input = new EditText(this);
-        input.setSingleLine(true);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setMaxLines(4);
+        input.setPadding(dp(24), dp(12), dp(24), dp(12));
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(240)});
         input.setHint("Add a clock for Buenos Aires");
         new AlertDialog.Builder(this).setTitle("Shape your home")
                 .setMessage("The connected author can share this request and your layout with AI. Counts and tick marks stay here. Use sample data.")
                 .setView(input).setNegativeButton("Cancel", null)
-                .setPositiveButton("Request preview", (d, w) -> session.ask(input.getText().toString().trim()))
+                .setPositiveButton("Request preview", (d, w) -> session.ask(input.getText().toString()
+                        .replace('\n', ' ').replace('\r', ' ').trim()))
                 .show();
     }
 

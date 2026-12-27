@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 
 HERE = Path(__file__).resolve().parent
@@ -88,18 +89,26 @@ class Guest:
     def request(self):
         return parse_request(self.shell("run-as", PACKAGE, "cat", "files/ask"))
 
+    def pending(self):
+        raw = self.shell("run-as", PACKAGE, "cat", "files/ask", check=False)
+        return parse_request(raw) if raw else None
+
     def deliver(self, ticket, result):
+        if str(uuid.UUID(ticket)) != ticket:
+            raise ValueError("Invalid request ID")
         # Atomic rename on the guest. The app independently checks the pending UUID.
         temporary = "files/" + uuid.uuid4().hex
         app = ("run-as", PACKAGE)
         try:
             self.shell(*app, "tee", temporary, data=ticket.encode() + b"\n" + result)
-            self.shell(*app, "mv", temporary, "files/reply")
+            self.shell(*app, "mv", temporary, "files/reply-" + ticket)
         finally:
             self.shell(*app, "rm", "-f", temporary, check=False)
 
-    def respond(self, runner, author):
-        ticket, prompt, base = self.request()
+    def respond(self, runner, author, request=None):
+        ticket, prompt, base = request or self.request()
+        if request is not None and self.pending() != request:
+            raise ValueError("Request changed before authoring")
         try:
             edits = author(prompt, base)
             if edits == []:
@@ -113,15 +122,33 @@ class Guest:
         return result
 
 
+def listen(guest, remote, author):
+    # The phone keeps the request in place until the reply is consumed.
+    # Never infer twice on a delayed acknowledgement or retry a failed model call.
+    last = None
+    while True:
+        request = guest.pending()
+        if request and request[0] != last:
+            last = request[0]
+            try:
+                guest.respond(remote, author, request)
+            except (ValueError, RecursionError, subprocess.SubprocessError) as error:
+                print("No edit delivered:", type(error).__name__, file=sys.stderr)
+        time.sleep(1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True)
+    parser.add_argument("--listen", action="store_true", help="Stay connected for further approved lab prompts")
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--codex", action="store_true", help="Send the pending synthetic request and layout to Codex")
     choice.add_argument("--edits", type=Path, help="Local JSON edit list instead of a model call")
     args = parser.parse_args()
+    if args.listen and not args.codex:
+        parser.error("--listen requires --codex")
     guest = Guest(args.serial)
-    guest.request()  # Fail before any build if the user has not asked for a preview.
+    requested = None if args.listen else guest.request()
     sys.path.insert(0, str(HERE.parent / "eval"))
     from guest import deploy
     cache = Path.home() / ".cache/forma-luau-device"
@@ -131,8 +158,12 @@ def main():
         try:
             deploy(cache, Path(work), guest.adb, remote)
             author = codex if args.codex else lambda prompt, base: json.loads(args.edits.read_text())
-            guest.respond(remote, author)
-            print("Reply delivered. Review the result on the guest.")
+            if args.listen:
+                print("Connected. Each submitted request and layout goes to Codex. Ctrl+C to stop.", flush=True)
+                listen(guest, remote, author)
+            else:
+                guest.respond(remote, author, requested)
+                print("Reply delivered. Review the result on the guest.")
         finally:
             guest.shell("rm", "-f", remote, check=False)
 

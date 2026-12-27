@@ -1,6 +1,6 @@
 import subprocess
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import bridge
 
 
@@ -29,6 +29,33 @@ class AuthorTest(unittest.TestCase):
         for raw in [data[1:], b'', data.replace(b'Add tea', b'')]:
             with self.assertRaises(ValueError):
                 bridge.parse_request(raw)
+
+    def test_cancel_before_inference(self):
+        guest = object.__new__(bridge.Guest)
+        guest.pending = lambda: None
+        author = Mock()
+        with self.assertRaises(ValueError):
+            guest.respond("unused", author, ("old", "cancelled", []))
+        author.assert_not_called()
+
+    def test_delayed_acknowledgement(self):
+        guest = Mock()
+        first = ("a", "One", [])
+        second = ("b", "Two", [])
+        guest.pending.side_effect = [None, first, first, None, second, second, KeyboardInterrupt]
+        with patch.object(bridge.time, "sleep"), self.assertRaises(KeyboardInterrupt):
+            bridge.listen(guest, "runner", None)
+        self.assertEqual([call.args[-1] for call in guest.respond.call_args_list], [first, second])
+
+    def test_invalid_author_output_is_never_run(self):
+        guest = object.__new__(bridge.Guest)
+        guest.request = lambda: ("id", "invalid", [["v1", "blue", "Home"]])
+        guest.deliver = Mock()
+        guest.shell = Mock()
+        with self.assertRaises(ValueError):
+            guest.respond("runner", lambda *_: [["title", "hello\nworld"]])
+        guest.shell.assert_not_called()
+        guest.deliver.assert_called_once_with("id", b"declined")
 
     def test_manual_adapter_without_inference(self):
         def answer(args, **kw):
