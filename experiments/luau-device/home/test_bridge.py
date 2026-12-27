@@ -88,6 +88,28 @@ class IntentTest(unittest.TestCase):
     base = [["v1", "blue", "Home"], ["clock", "rome", "Rome", "Europe/Rome"]]
     report = base + [["ledger", "id", "Trip", "ARS|category|meal:Food,bus:Transit"]]
 
+    def test_example_contract(self):
+        actions = {template["properties"]["action"]["enum"][0]
+                   for template in local_model.SCHEMA["oneOf"]}
+        self.assertEqual({reply["action"] for _, reply in local_model.EXAMPLES}, actions)
+        self.assertEqual({reply["kind"] for _, reply in local_model.EXAMPLES
+                          if reply["action"] == "create"}, {"clock", "count", "check", "note"})
+        layout = [["v1", "blue", "Home"], ["clock", "tokyo", "Tokyo", "Asia/Tokyo"],
+                  ["count", "books", "Books", "4"],
+                  ["ledger", "shop", "Costs", "ARS|category|market:Groceries"]]
+        for request, reply in local_model.EXAMPLES:
+            with self.subTest(example=request):
+                action = reply["action"]
+                base = layout[:1] if action == "create" else layout
+                if action == "expenses":
+                    base = layout[:3] + [["ledger", "shop", "Costs", "ARS|day|gear:Equipment"]]
+                edits = local_model.compile_intent(reply, base)
+                self.assertEqual(len(edits), 0 if action == "decline" else 1)
+                if action == "expenses":
+                    self.assertIn("gear:Equipment", edits[0][-1])
+                    for label in reply["add"]:
+                        self.assertIn(":" + label, edits[0][-1])
+
     def test_expense_projection(self):
         reply = dict(action="expenses", currency="EUR", group="payment", add=["Lodging"])
         self.assertEqual(local_model.compile_intent(reply, self.report),
