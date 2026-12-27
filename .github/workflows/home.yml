@@ -37,6 +37,12 @@ jobs:
           python3 -B experiments/luau-device/home/check.py --serial emulator-5554 \
             --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --as-home \
             ${{ matrix.api == '35' && '--record' || '' }}
+      - name: Diagnose the disposable guest on failure
+        if: failure()
+        run: |
+          adb -s emulator-5554 shell df -h /data || true
+          adb -s emulator-5554 shell logcat -d -b crash -t 45 || true
+          adb -s emulator-5554 shell logcat -d -t 4000 | grep -Ei 'works.forma.home|No space left|system_server.*died' | tail -40 || true
       - name: Save synthetic screenshots and the session trace
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

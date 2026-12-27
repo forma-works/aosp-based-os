@@ -46,7 +46,19 @@ class Device(Guest):
             print(message, file=f)
 
     def launch(self):
-        self.shell("am", "start", "-W", "-n", PACKAGE + "/.Home")
+        self.shell("am", "start", "-W", "--user", "0", "-n", PACKAGE + "/.Home")
+
+    def wait_for_install(self):
+        # Installation success alone does not guarantee the activity is resolvable.
+        deadline = time.monotonic() + 20
+        while True:
+            result = self.shell("cmd", "package", "resolve-activity", "--brief", "--user", "0",
+                                "-n", PACKAGE + "/.Home", check=False).decode().strip()
+            if result.endswith((PACKAGE + "/.Home", PACKAGE + "/" + PACKAGE + ".Home")):
+                return
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"Launcher unavailable after install: {result}")
+            time.sleep(.5)
 
     def snapshot(self, name):
         data = subprocess.run([*self.adb, "exec-out", "screencap", "-p"],
@@ -217,6 +229,7 @@ def recovery(d):
 def exercise(args):
     d = Device(args.serial, args.evidence)
     require(not d.shell("pm", "path", PACKAGE, check=False).strip(), "Select a clean guest")
+    require(d.shell("am", "get-current-user").strip() == b"0", "Select an owner-user guest")
     original = d.launcher() if args.as_home else None
     require(original != "com.google.android.googlesdksetup", "Finish Android setup before testing HOME")
     d.log(d.shell("getprop", "ro.build.fingerprint").decode().strip())
@@ -227,8 +240,10 @@ def exercise(args):
     try:
         with tempfile.TemporaryDirectory() as work:
             deploy(cache, Path(work), d.adb, d.remote)
-        subprocess.run([*d.adb, "install", args.apk], timeout=45, check=True)
+        subprocess.run([*d.adb, "install", "--no-incremental", "--user", "0", args.apk],
+                       timeout=60, check=True)
         installed = True
+        d.wait_for_install()
         d.launch()
         d.screen("Ask Forma", "My day", capture="initial")
         if args.as_home:
