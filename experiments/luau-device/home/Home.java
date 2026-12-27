@@ -1,0 +1,213 @@
+package works.forma.home;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.text.InputFilter;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextClock;
+import android.widget.TextView;
+
+/** Lab launcher. Chrome, review and recovery are always owned by the host. */
+public final class Home extends Activity {
+    private Session session;
+    private LinearLayout panel, cards;
+    private ScrollView scroll;
+    private int accent, ink, card;
+    private boolean waiting;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        session = (Session) getApplication();
+        panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setOnApplyWindowInsetsListener((v, insets) -> {
+            android.graphics.Insets edges = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(edges.left + dp(20), edges.top + dp(12), edges.right + dp(20), edges.bottom + dp(12));
+            return insets;
+        });
+        setContentView(panel);
+    }
+
+    @Override public void onResume() { super.onResume(); session.attach(this); }
+    @Override public void onPause() { session.detach(this); super.onPause(); }
+
+    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+
+    private GradientDrawable rounded(int fill, int radius) {
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(fill);
+        background.setCornerRadius(dp(radius));
+        return background;
+    }
+
+    private LinearLayout row(LinearLayout parent) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        parent.addView(row, -1, -2);
+        return row;
+    }
+
+    private TextView text(LinearLayout parent, String value, int size, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value);
+        t.setTextColor(ink);
+        t.setTextSize(size);
+        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setPadding(0, dp(4), 0, dp(4));
+        if (parent.getOrientation() == LinearLayout.HORIZONTAL)
+            parent.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        else parent.addView(t, -1, -2);
+        return t;
+    }
+
+    private Button action(LinearLayout parent, String name, boolean primary, Runnable fn) {
+        Button b = new Button(this);
+        b.setAllCaps(false);
+        b.setText(name);
+        b.setTextSize(16);
+        b.setTextColor(primary ? 0xffffffff : ink);
+        b.setBackground(rounded(primary ? accent : card, 24));
+        b.setMinWidth(dp(48));
+        b.setMinimumWidth(dp(48));
+        b.setMinHeight(dp(48));
+        b.setPadding(dp(12), dp(6), dp(12), dp(6));
+        b.setOnClickListener(v -> fn.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+        params.setMarginStart(dp(5));
+        parent.addView(b, params);
+        return b;
+    }
+
+    private void renderCard(Layout.Card c, boolean editable) {
+        LinearLayout box = row(cards);
+        ((LinearLayout.LayoutParams) box.getLayoutParams()).bottomMargin = dp(12);
+        box.setBackground(rounded(card, 22));
+        box.setPadding(dp(16), dp(12), dp(12), dp(12));
+        switch (c.kind) {
+            case "note":
+                text(box, c.label, 18, false);
+                break;
+            case "clock":
+                LinearLayout place = new LinearLayout(this);
+                place.setOrientation(LinearLayout.VERTICAL);
+                box.addView(place, new LinearLayout.LayoutParams(0, -2, 1));
+                text(place, c.label, 19, true);
+                text(place, c.arg.replace('_', ' '), 12, false);
+                TextClock clock = new TextClock(this);
+                clock.setTimeZone(c.arg);
+                clock.setFormat12Hour("HH:mm");
+                clock.setFormat24Hour("HH:mm");
+                clock.setTextColor(ink);
+                clock.setTextSize(28);
+                box.addView(clock);
+                break;
+            case "check":
+                CheckBox check = new CheckBox(this);
+                check.setText(c.label);
+                check.setTextSize(18);
+                check.setTextColor(ink);
+                check.setButtonTintList(android.content.res.ColorStateList.valueOf(ink));
+                check.setChecked(c.value == 1);
+                check.setEnabled(editable);
+                check.setMinHeight(dp(48));
+                check.setOnClickListener(v -> session.tap(c.id, 0));
+                box.addView(check, -1, -2);
+                break;
+            case "count":
+                LinearLayout values = new LinearLayout(this);
+                values.setOrientation(LinearLayout.VERTICAL);
+                box.addView(values, new LinearLayout.LayoutParams(0, -2, 1));
+                text(values, c.label, 17, false);
+                text(values, c.value + " / " + c.arg, 28, true);
+                for (int delta : new int[]{-1, 1}) {
+                    Button step = action(box, delta > 0 ? "+" : "−", delta > 0, () -> session.tap(c.id, delta));
+                    step.setContentDescription((delta > 0 ? "Add " : "Subtract ") + c.label);
+                    step.setEnabled(editable && (delta == 1 ? c.value < 999 : c.value > 0));
+                    if (!step.isEnabled()) step.setAlpha(.45f);
+                }
+                break;
+        }
+    }
+
+    private void ask() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(240)});
+        input.setHint("Add a clock for Buenos Aires");
+        new AlertDialog.Builder(this).setTitle("Shape your home")
+                .setMessage("The connected author can share this request and your layout with AI. Counts and tick marks stay here. Use sample data.")
+                .setView(input).setNegativeButton("Cancel", null)
+                .setPositiveButton("Request preview", (d, w) -> session.ask(input.getText().toString().trim()))
+                .show();
+    }
+
+    void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken) {
+        if (waiting && busy) return;
+        waiting = busy;
+        int offset = scroll == null ? 0 : scroll.getScrollY();
+        panel.removeAllViews();
+        boolean dark = layout.theme.equals("night");
+        int paper = dark ? 0xff121927 : 0xffeef3ff;
+        accent = 0xff2754dc;
+        if (layout.theme.equals("mint")) { paper = 0xffdef5e9; accent = 0xff00684d; }
+        if (layout.theme.equals("plum")) { paper = 0xfff6eafa; accent = 0xff783794; }
+        ink = dark ? 0xfff8fbff : 0xff172236;
+        card = dark ? 0xff25354c : 0xffffffff;
+        panel.setBackgroundColor(paper);
+        getWindow().getInsetsController().setSystemBarsAppearance(dark ? 0 : android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS, android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+        LinearLayout top = row(panel);
+        text(top, preview ? "PREVIEW" : "forma", preview ? 16 : 24, true);
+        action(top, "Settings", false, () -> startActivity(new Intent(Settings.ACTION_SETTINGS)));
+        TextView status = text(panel, broken ? "Could not read the saved layout." : message, 14, false);
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        scroll = new ScrollView(this);
+        cards = new LinearLayout(this);
+        cards.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(cards);
+        panel.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        TextClock today = new TextClock(this);
+        today.setFormat12Hour("EEEE, MMMM d");
+        today.setFormat24Hour("EEEE, MMMM d");
+        today.setTextColor(ink);
+        today.setTextSize(16);
+        today.setPadding(0, dp(12), 0, dp(4));
+        cards.addView(today);
+        text(cards, layout.title, 33, true).setPadding(0, 0, 0, dp(22));
+        if (layout.cards.isEmpty()) {
+            TextClock now = new TextClock(this);
+            now.setTextSize(50);
+            now.setTextColor(ink);
+            cards.addView(now);
+            text(cards, "Ask for a clock, a counter, a checklist or a note.", 18, false);
+        }
+        for (Layout.Card c : layout.cards) renderCard(c, !preview && !busy);
+        LinearLayout bar = row(panel);
+        bar.setGravity(Gravity.CENTER);
+        if (broken) {
+            action(bar, "Reset storage", false, () -> new AlertDialog.Builder(this)
+                    .setMessage("Erase this damaged layout and its progress?")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Reset", (d,w) -> session.reset()).show());
+        } else if (preview || busy) {
+            action(bar, preview ? "Discard" : "Cancel request", false, session::cancel);
+            if (preview) action(bar, "Save layout", true, session::save);
+        } else {
+            if (undo) action(bar, "Undo layout", false, session::undo);
+            action(bar, "Ask Forma", true, this::ask);
+        }
+        if (!preview && message.isEmpty()) scroll.post(() -> scroll.scrollTo(0, offset));
+    }
+}

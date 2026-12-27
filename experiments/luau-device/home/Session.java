@@ -1,0 +1,175 @@
+package works.forma.home;
+
+import android.app.Application;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.AtomicFile;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/** Only the worker touches the journal or files. The UI sees immutable snapshots. */
+public final class Session extends Application {
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private Journal journal;
+    private AtomicFile saved, request;
+    private File reply;
+    private String pending;
+    private long expires;
+    private Home screen;
+    private final Runnable poll = () -> submit(this::receive);
+
+    interface Command { String run() throws IOException; }
+
+    @Override public void onCreate() {
+        super.onCreate();
+        saved = new AtomicFile(new File(getFilesDir(), "home"));
+        request = new AtomicFile(new File(getFilesDir(), "ask"));
+        reply = new File(getFilesDir(), "reply");
+        submit(() -> {
+            clearRequest();
+            String snapshot = saved.getBaseFile().exists() ? read(saved) : Layout.DEFAULT;
+            journal = new Journal(this::persist, snapshot);
+            return "";
+        });
+    }
+
+    private static String read(AtomicFile file) throws IOException {
+        if (file.getBaseFile().length() > 32768) throw new IOException("Oversized record");
+        return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(file.readFully())).toString();
+    }
+
+    private static void write(AtomicFile file, String text) throws IOException {
+        FileOutputStream out = file.startWrite();
+        try {
+            out.write(text.getBytes(StandardCharsets.UTF_8));
+            file.finishWrite(out);
+        } catch (IOException e) {
+            file.failWrite(out);
+            throw e;
+        }
+        if (!text.equals(read(file))) throw new IOException("Storage mismatch");
+    }
+
+    private void persist(String text) throws IOException { write(saved, text); }
+
+    void attach(Home view) {
+        screen = view;
+        submit(() -> null);
+    }
+
+    void detach(Home view) {
+        if (view == screen) {
+            screen = null;
+            main.removeCallbacks(poll);
+        }
+    }
+
+    private String status = "";
+
+    private void submit(Command command) {
+        main.removeCallbacks(poll);
+        worker.execute(() -> {
+            String result;
+            try {
+                result = command.run();
+            } catch (IllegalArgumentException e) {
+                result = "This change is unsupported. Your home is unchanged.";
+            } catch (IOException e) {
+                result = "Storage unavailable. Please try again.";
+            }
+            if (result != null) status = result;
+            String message = status;
+            boolean broken = journal == null;
+            Layout layout = broken ? Layout.parse(Layout.DEFAULT) : journal.visible();
+            boolean review = !broken && journal.reviewing();
+            boolean undo = !broken && journal.canUndo();
+            boolean waiting = pending != null;
+            main.post(() -> {
+                if (screen == null) return;
+                main.removeCallbacks(poll);
+                screen.show(layout, message, review, undo, waiting, broken);
+                if (waiting) main.postDelayed(poll, 500);
+            });
+        });
+    }
+
+    void ask(String prompt) {
+        submit(() -> {
+            Layout.require(journal != null && pending == null && !journal.reviewing()
+                    && !prompt.isEmpty() && prompt.length() <= 240
+                    && !prompt.contains("\n") && !prompt.contains("\r"));
+            String id = UUID.randomUUID().toString();
+            clearRequest();
+            write(request, id + "\n" + prompt + "\n" + journal.context());
+            pending = id;
+            expires = SystemClock.elapsedRealtime() + 240000;
+            return "Waiting for the connected author…";
+        });
+    }
+
+    private void clearRequest() {
+        pending = null;
+        request.delete();
+        reply.delete();
+    }
+
+    private String receive() throws IOException {
+        if (pending == null) return null;
+        if (SystemClock.elapsedRealtime() >= expires) {
+            clearRequest();
+            return "No reply. Your home is unchanged.";
+        }
+        if (!reply.exists()) return null;
+        String text;
+        try {
+            text = read(new AtomicFile(reply));
+        } catch (IOException error) {
+            clearRequest();
+            throw error;
+        }
+        if (!text.startsWith(pending + "\n")) return null;
+        String body = text.substring(pending.length() + 1);
+        clearRequest();
+        if (body.equals("declined")) return "No supported change. Your home is unchanged.";
+        journal.propose(body);
+        return "Review this layout before saving.";
+    }
+
+    void cancel() {
+        submit(() -> {
+            clearRequest();
+            if (journal != null) journal.discard();
+            return "Discarded";
+        });
+    }
+
+    void save() { submit(() -> { journal.save(); return "Saved on this device"; }); }
+    void undo() { submit(() -> {
+        Layout.require(pending == null);
+        journal.undo();
+        return "Previous layout restored";
+    }); }
+    void tap(String id, int delta) {
+        submit(() -> {
+            Layout.require(pending == null);
+            journal.tap(id, delta);
+            return "";
+        });
+    }
+    void reset() {
+        submit(() -> {
+            Layout.require(journal == null);
+            persist(Layout.DEFAULT);
+            journal = new Journal(this::persist, Layout.DEFAULT);
+            return "Original home restored";
+        });
+    }
+}

@@ -1,0 +1,42 @@
+name: Home on Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/home.yml'
+      - 'experiments/luau-device/home/**'
+      - 'experiments/luau-device/eval/guest.py'
+      - 'experiments/luau-device/verify.py'
+      - 'experiments/luau-device/*.cpp'
+      - 'experiments/luau-device/build-lab.sh'
+      - 'experiments/luau-device/start-emulator.sh'
+permissions:
+  contents: read
+
+jobs:
+  home:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the bridge and build the native launcher
+        run: |
+          python3 -B experiments/luau-device/home/test_bridge.py
+          bash experiments/luau-device/home/build.sh "$RUNNER_TEMP/lab"
+      - name: Start an isolated Android 15 phone
+        run: bash experiments/luau-device/start-emulator.sh
+      - name: Verify the launcher and its saved revisions
+        run: |
+          python3 -B experiments/luau-device/home/check.py --serial emulator-5554 \
+            --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --as-home --record
+      - name: Save synthetic screenshots and the session trace
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: home-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 7
+          if-no-files-found: ignore
