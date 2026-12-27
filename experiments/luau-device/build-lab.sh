@@ -24,9 +24,10 @@ case "$lab" in
         sources=(Board.java Reading.java)
         ;;
     home)
-        javac --release 11 -d "$work/check" Layout.java Journal.java JournalTest.java
+        javac --release 11 -d "$work/check" Layout.java Journal.java Ledger.java JournalTest.java LedgerTest.java
         java -ea -cp "$work/check" works.forma.home.JournalTest
-        sources=(Apps.java Home.java Session.java Layout.java Journal.java)
+        java -ea -cp "$work/check" works.forma.home.LedgerTest
+        sources=(Apps.java Home.java Session.java Layout.java Journal.java Ledger.java ExpenseView.java)
         ;;
     *) echo "Unknown lab" >&2; exit 2 ;;
 esac

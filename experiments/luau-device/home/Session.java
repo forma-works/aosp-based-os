@@ -19,7 +19,8 @@ public final class Session extends Application {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private Journal journal;
-    private AtomicFile saved, request;
+    private AtomicFile saved, request, expenses;
+    private Ledger ledger;
     private String pending;
     private long expires;
     private Home screen;
@@ -30,8 +31,15 @@ public final class Session extends Application {
     @Override public void onCreate() {
         super.onCreate();
         saved = new AtomicFile(new File(getFilesDir(), "home"));
+        expenses = new AtomicFile(new File(getFilesDir(), "expenses"));
         request = new AtomicFile(new File(getFilesDir(), "ask"));
         submit(() -> {
+            try {
+                ledger = expenses.getBaseFile().exists() ? Ledger.read(read(expenses)) : new Ledger();
+            } catch (IOException | IllegalArgumentException badRecord) {
+                // Keep a damaged book untouched. Home and normal recovery remain available.
+                ledger = null;
+            }
             clearRequest();
             File[] stale = getFilesDir().listFiles((dir, name) -> name.startsWith("reply-"));
             if (stale != null) for (File file : stale) file.delete();
@@ -89,13 +97,14 @@ public final class Session extends Application {
             String message = status;
             boolean broken = journal == null;
             Layout layout = broken ? Layout.parse(Layout.DEFAULT) : journal.visible();
+            Ledger book = ledger;
             boolean review = !broken && journal.reviewing();
             boolean undo = !broken && journal.canUndo();
             boolean waiting = pending != null;
             main.post(() -> {
                 if (screen == null) return;
                 main.removeCallbacks(poll);
-                screen.show(layout, message, review, undo, waiting, broken);
+                screen.show(layout, message, review, undo, waiting, broken, book);
                 if (waiting) main.postDelayed(poll, 500);
             });
         });
@@ -165,6 +174,20 @@ public final class Session extends Application {
             return "";
         });
     }
+    interface Change { Ledger apply(Ledger book, Ledger.ViewSpec view); }
+
+    void edit(Ledger observed, Layout.Card card, Change change) {
+        submit(() -> {
+            Layout.require(pending == null && journal != null && !journal.reviewing()
+                    && ledger != null && ledger == observed && card.kind.equals("ledger")
+                    && journal.visible().find(card.id) == card);
+            Ledger next = change.apply(ledger, new Ledger.ViewSpec(card.arg));
+            write(expenses, next.encode());
+            ledger = next;
+            return "Saved on this device";
+        });
+    }
+
     void reset() {
         submit(() -> {
             Layout.require(journal == null);

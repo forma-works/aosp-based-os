@@ -1,4 +1,4 @@
-"""Exercise the actual Android Home lab using synthetic, offline author replies."""
+"""Exercise the actual Android Home lab using synthetic data and offline replies or opt-in local inference."""
 import argparse
 from contextlib import contextmanager
 import hashlib
@@ -130,7 +130,7 @@ class Device(Guest):
         return holder
 
     @contextmanager
-    def capture(self, enabled):
+    def capture(self, enabled, name="home"):
         if not enabled:
             yield
             return
@@ -147,7 +147,7 @@ class Device(Guest):
                                                         check=False).strip() == b"screenrecord":
                         self.shell("kill", "-2", number, check=False)
                 recorder.wait(timeout=20)
-                subprocess.run([*self.adb, "pull", mp4, self.out / "home.mp4"], timeout=20, check=True)
+                subprocess.run([*self.adb, "pull", mp4, self.out / (name + ".mp4")], timeout=20, check=True)
             finally:
                 if recorder.poll() is None:
                     recorder.kill()
@@ -257,10 +257,16 @@ def exercise(args):
             d.screen(package="com.android.settings")
             d.shell("input", "keyevent", "KEYCODE_HOME")
             d.screen("My day", "Ask Forma", capture="system-home")
-        with d.capture(args.record):
-            journey(d)
-        recovery(d)
-        check_recipe(d)
+        import spending
+        if not args.live:
+            with d.capture(args.record):
+                journey(d)
+            recovery(d)
+            check_recipe(d)
+        with d.capture(args.record, "expenses"):
+            spending.journey(d, args.live)
+        if not args.live:
+            spending.recovery(d)
     finally:
         try:
             if args.as_home and installed and d.launcher() == PACKAGE:
@@ -285,6 +291,7 @@ if __name__ == "__main__":
     parser.add_argument("--apk", required=True, type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--as-home", action="store_true", help="Temporarily assign HOME on a disposable guest")
+    parser.add_argument("--live", action="store_true", help="Run only spending using the local llama.cpp server")
     parser.add_argument("--record", action="store_true", help="Capture the full synthetic screen")
     try:
         exercise(parser.parse_args())

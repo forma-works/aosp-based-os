@@ -19,3 +19,24 @@ Do not add bindings, permissions or a new interpreter.
    Try local actions without the author and verify the host recovery controls.
 5. On a disposable emulator only, verify the system Home button opens the
    app and restore the original launcher afterwards.
+
+## Local spending
+
+Try two purchases with the original vocabulary first. A count of two cannot
+answer "how much did I pay in cash?" A note is public to the author and
+cannot preserve a typed amount. Keep the existing Luau composition script.
+Add a configurable view of one private, guest-owned list.
+
+1. Ask for expenses in pesos with Food and Transit and a category chart.
+   Preview is read-only. Save and enter 1800 pesos for Food in cash and
+   2700 for Transit by card. Expect ARS 4500.00 and bars in a 2:3 ratio.
+2. Enter a sample rate of 1500 ARS per EUR locally. Ask to group by
+   payment, display euros and add a category. Expect EUR 3.00 split into
+   EUR 1.20 and EUR 1.80. The model receives only the view definition.
+3. Add a third expense, restart Android's launcher and undo the layout.
+   Preserve the three entries and the rate. Undo the last purchase separately.
+   Confirm that hiding and restoring the view never deletes the list.
+4. Reject unsupported currencies, duplicate categories, malformed amounts,
+   invalid rates and extra private fields. Simulate storage failure, a
+   truncated ledger, an invalid proposal and a late response. Keep ordinary
+   Home controls available. No payment, bank, network or system permissions.

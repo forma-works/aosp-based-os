@@ -46,6 +46,10 @@ final class Layout {
                 case "clock": require(value == 0 && ZONES.contains(arg)); break;
                 case "count": require(arg.matches("[1-9][0-9]{0,2}") && value >= 0 && value <= 999); break;
                 case "check": require(arg.equals("-") && (value == 0 || value == 1)); break;
+                case "ledger":
+                    require(value == 0);
+                    new Ledger.ViewSpec(arg);
+                    break;
                 case "note": require(arg.equals("-") && value == 0); break;
                 default: throw new IllegalArgumentException("Unsupported card");
             }
@@ -72,6 +76,7 @@ final class Layout {
         require(header.length == 3 && header[0].equals("v1"));
         List<Card> cards = new ArrayList<>();
         Set<String> ids = new HashSet<>();
+        int ledgers = 0;
         for (int i = 1; i < lines.length; i++) {
             String[] fields = lines[i].split("\t", -1);
             require(fields.length == (fromDisk ? 5 : 4));
@@ -82,6 +87,7 @@ final class Layout {
             }
             Card card = new Card(Arrays.copyOf(fields, 4), value);
             require(ids.add(card.id));
+            if (card.kind.equals("ledger")) require(++ledgers == 1);
             cards.add(card);
         }
         return new Layout(header[1], header[2], cards);

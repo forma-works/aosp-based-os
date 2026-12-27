@@ -61,7 +61,7 @@ public final class Home extends Activity {
     @Override public void onResume() { super.onResume(); session.attach(this); }
     @Override public void onPause() { session.detach(this); super.onPause(); }
 
-    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+    int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 
     private GradientDrawable rounded(int fill, int radius) {
         GradientDrawable background = new GradientDrawable();
@@ -77,7 +77,7 @@ public final class Home extends Activity {
         return row;
     }
 
-    private TextView text(LinearLayout parent, String value, int size, boolean bold) {
+    TextView text(LinearLayout parent, String value, int size, boolean bold) {
         TextView t = new TextView(this);
         t.setText(value);
         t.setTextColor(ink);
@@ -90,7 +90,7 @@ public final class Home extends Activity {
         return t;
     }
 
-    private Button action(LinearLayout parent, String name, boolean primary, Runnable fn) {
+    Button action(LinearLayout parent, String name, boolean primary, Runnable fn) {
         Button b = new Button(this);
         b.setAllCaps(false);
         b.setText(name);
@@ -108,12 +108,16 @@ public final class Home extends Activity {
         return b;
     }
 
-    private void renderCard(Layout.Card c, boolean editable) {
+    private void renderCard(Layout.Card c, boolean editable, Ledger book) {
         LinearLayout box = row(cards);
         ((LinearLayout.LayoutParams) box.getLayoutParams()).bottomMargin = dp(12);
         box.setBackground(rounded(card, 22));
         box.setPadding(dp(16), dp(12), dp(12), dp(12));
         switch (c.kind) {
+            case "ledger":
+                box.setOrientation(LinearLayout.VERTICAL);
+                new ExpenseView(this, session, book, c, accent, ink).show(box, editable);
+                break;
             case "note":
                 text(box, c.label, 18, false);
                 break;
@@ -170,7 +174,7 @@ public final class Home extends Activity {
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(240)});
         input.setHint("Add a clock for Buenos Aires");
         editor = new AlertDialog.Builder(this).setTitle("Shape your home")
-                .setMessage("The connected author can share this request and your layout with AI. Counts and tick marks stay here. Use sample data.")
+                .setMessage("The connected author can share this request and your layout with AI. Expense entries, rates, counts and ticks stay here. Use sample data.")
                 .setView(input).setNegativeButton("Cancel", null)
                 .setPositiveButton("Request preview", (d, w) -> session.ask(input.getText().toString()
                         .replace('\n', ' ').replace('\r', ' ').trim()))
@@ -183,7 +187,7 @@ public final class Home extends Activity {
         });
     }
 
-    void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken) {
+    void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken, Ledger book) {
         if (waiting && busy) return;
         waiting = busy;
         int offset = scroll == null ? 0 : scroll.getScrollY();
@@ -222,9 +226,9 @@ public final class Home extends Activity {
             now.setTextSize(50);
             now.setTextColor(ink);
             cards.addView(now);
-            text(cards, "Ask for a clock, a counter, a checklist or a note.", 18, false);
+            text(cards, "Ask for a clock, a counter, a checklist, a note or an expense tracker.", 18, false);
         }
-        for (Layout.Card c : layout.cards) renderCard(c, !preview && !busy);
+        for (Layout.Card c : layout.cards) renderCard(c, !preview && !busy, book);
         LinearLayout bar = row(panel);
         bar.setGravity(Gravity.CENTER);
         if (broken) {

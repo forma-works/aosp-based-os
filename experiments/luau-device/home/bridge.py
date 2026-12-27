@@ -20,6 +20,18 @@ card of the same kind. Supply all fields and reuse the exact id. ["first",id] mo
 ["remove",id] removes only that card. Each card can be changed once plus moved.
 Kinds: clock takes an IANA zone such as Europe/Rome. count takes a goal string 1 through 999.
 check is a single checkbox and note is static text, both take "-" as arg.
+For expense tracking, add one ledger card. Example:
+["add","ledger","trip","Spending","ARS|category|food:Food,ride:Transport"].
+A ledger is a view of one local expense list. Its arg must be exactly
+DISPLAY|GROUP|id:Label,id:Label with 1 to 5 comma-separated categories, max 100 characters total.
+DISPLAY is ARS or EUR (default ARS). GROUP is category, payment or day (default category).
+The chart always shows the selected grouping. Amounts are entered manually in pesos.
+Cash and card are built in. EUR uses the owner's local rate. Never set rates or add purchases.
+Use food:Food,ride:Transport,other:Other if unspecified, translating labels as needed.
+Category IDs are unique lowercase ASCII letters, max 10. Labels are unique letters or spaces,
+max 16. Keep category IDs stable when renaming. Preserve all categories unless explicitly
+asked to change them. Update the existing ledger in place. No second list, live rates,
+bank data, payments, totals or reading individual transactions. Do not invent unsupported features.
 Max 8 cards. IDs start with a lowercase ASCII letter, then lowercase letters, digits or
 underscores, max 24. Titles and labels 1 to 36 characters, note text up to 100. No controls,
 tabs or newlines. Write in the user's language. No apps, alerts, data access, progress edits,
@@ -34,7 +46,7 @@ def parse_request(data):
     # a well-formed saved card has a fifth field containing its live value.
     layout = [line.split("\t") for line in source.split("\n")]
     if (len(layout) > 9 or len(layout[0]) != 3 or layout[0][0] != "v1"
-            or any(len(card) != 4 or card[0] not in ("check", "note", "clock", "count")
+            or any(len(card) != 4 or card[0] not in ("check", "note", "clock", "count", "ledger")
                    for card in layout[1:])):
         raise ValueError("Expected a single public layout without progress")
     return ticket, prompt, layout
@@ -150,10 +162,11 @@ def main():
     parser.add_argument("--listen", action="store_true", help="Stay connected for further approved lab prompts")
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--codex", action="store_true", help="Send the pending synthetic request and layout to Codex")
+    choice.add_argument("--local", action="store_true", help="Use llama.cpp on loopback port 18085")
     choice.add_argument("--edits", type=Path, help="Local JSON edit list instead of a model call")
     args = parser.parse_args()
-    if args.listen and not args.codex:
-        parser.error("--listen requires --codex")
+    if args.listen and args.edits:
+        parser.error("--listen requires --local or --codex")
     guest = Guest(args.serial)
     requested = None if args.listen else guest.request()
     sys.path.insert(0, str(HERE.parent / "eval"))
@@ -164,9 +177,15 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         try:
             deploy(cache, Path(work), guest.adb, remote)
-            author = codex if args.codex else lambda prompt, base: json.loads(args.edits.read_text())
+            if args.local:
+                from local_model import infer as author
+            elif args.codex:
+                author = codex
+            else:
+                author = lambda prompt, base: json.loads(args.edits.read_text())
             if args.listen:
-                print("Connected. Each submitted request and layout goes to Codex. Ctrl+C to stop.", flush=True)
+                target = "local llama.cpp" if args.local else "Codex"
+                print(f"Connected. Requests and layouts go to {target}. Ctrl+C to stop.", flush=True)
                 listen(guest, remote, author)
             else:
                 guest.respond(remote, author, requested)
