@@ -13,12 +13,32 @@ Use these experiments to check a design assumption. Each result applies to its f
 
 | Design decision | Relevant evidence |
 | --- | --- |
+| Can a layout change without losing taps? | [Home lab](../home-lab/) and [device evidence](#home-screen-checks) |
 | Can a saved edit move an active deadline? | [Reading lab](../reading-lab/) and [device evidence](#reading-session-checks) |
 | Bind a value or transform existing text? | [Compare three Luau APIs](../choosing-an-api/) |
 | Ask for clarification or use a default? | [Replay spoken requests](../spoken-requests/) |
 | Identify a panel across app updates | [Independent apps](../independent-apps/) and [duplicate group names](../two-spaces/) |
 | Change the script or expand host authority? | [Capability boundaries](../capability-boundary/) |
 | Trust a label or wait for fresh data? | [Reader invariants](../discovering-invariants/) and [chat readiness](../chat-readiness/) |
+
+## Home screen checks
+
+See [how to run the Home lab](../home-lab/#run-the-android-checks). Compare the layout and the progress separately. The goal belongs to the layout. Taps belong to the person using it.
+
+The [Android 15 launcher job](https://github.com/forma-works/aosp-based-os/actions/runs/52152037472/job/161264977871) exercised the [native launcher](https://github.com/forma-works/aosp-based-os/tree/f838377e8d332420d6d33876c6dc403d6b964b43/experiments/luau-device/home) with synthetic data. Its 18 captured states include the app drawer, a return from Settings using the system Home button, discard, preview, recovery and a second study dashboard. The screenshots in the guide come from this job. The Android 17 job in that run failed during emulator setup.
+
+| Action | Water | Passport | Clocks |
+| --- | --- | --- | --- |
+| Save travel layout, pack passport, count twice | 2 / 6 | Checked | Buenos Aires |
+| Preview higher goal and night theme | 2 / 8 | Checked | Buenos Aires and Rome |
+| Save, count once, stop the app and reopen it | 3 / 8 | Checked | Buenos Aires and Rome |
+| Undo the layout | 3 / 6 | Checked | Buenos Aires |
+
+**Failure cases.** A cancelled reply arrived while the next request was pending. The launcher ignored it. Unsupported and declined changes left the saved bytes unchanged. Replacing the record with invalid data opened the recovery screen. Cancel preserved the damaged record and an explicit reset restored the default layout. After teardown, the original launcher held the Home role again.
+
+**Reproduce the composition checks.** Run the same checker and look for `Recipe: 24 permutations` and `Rejected 9 invalid edit sets` in the trace. The [probes](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/home/probes.py) permute four card types, then reorder, edit and delete cards. For each permutation, the test compares the exact UTF-8 output with an independently assembled layout. Negative cases include a duplicate ID, a type change, a command to launch Settings and a ninth card.
+
+The checker supplies the edit lists. These results cover native behavior and composition. They cannot establish how often a model correctly interprets a request, whether a physical device will keep the launcher responsive, or how the production sandbox should work.
 
 ## Reading session checks
 

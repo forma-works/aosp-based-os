@@ -73,6 +73,8 @@ Passing this test would establish that a screen can be edited and recovered. Cha
 
 ## What can I script today?
 
+**Home layouts.** In the [Home lab](../home-lab/), the existing runner evaluates a reviewed composition script. Its two local inputs are the current layout and a list of edits. It returns one versioned string describing up to eight clocks, counters, checks and notes. [Card arguments and constraints](../artifact-api/ui.html#home-lab) are checked by Android. The script receives no live progress, app inventory or authority to launch apps. Saving and subsequent taps are native. This adds no global Luau binding.
+
 **Experimental composition.** [Compare three ways to update a title](../choosing-an-api/). In the Android replay fixture, `ui.onDraw` receives synthetic chat state. A handler can read the current composed label with `ui.read(key)` and write with `ui.setText(key, text)`. A `ui.bind(key, fn)` callback receives state. A `ui.transform(key, fn)` callback receives current text and state. Each returns text or nil to leave the label alone. The fixture accepts only title and detail. These Luau experiments grant no additional access to Android or other apps.
 
 **Two verified operations in test hosts.** [`device.model()`](../device-model/) returns the model of the running Android guest. The UI fixture adds [`ui.setText()`](../visible-change/) for two named regions in a test app. The earlier product and Settings source review at revisions `1af605e` and `32e820e` found no built-in script entry point.

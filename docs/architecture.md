@@ -98,6 +98,12 @@ The [UI fixture](../visible-change/) adds another boundary. A call to `ui.setTex
 
 These hosts run trusted fixtures with ADB shell privileges. They do not provide a production sandbox, a persistent artifact store or a system-wide scripting interface.
 
+## Separate a layout from its progress
+
+The [Home lab](../home-lab/) implements a small version of the edit loop. An author proposes data edits. A trusted Luau recipe combines them with the current layout on the guest. Android checks the result, previews it and stores the approved screen. Android handles taps without an author connection.
+
+A counter has an ID, a label, a goal and a live value. A goal edit carries the same ID. Only Android can attach the current count to it. Undo restores the previous goal and keeps intervening taps. This separation also keeps checkbox values out of the model context. Apps, Settings, review and recovery are host controls outside the editable layout.
+
 ## Where to make a change
 
 | If the requirement changes… | Start in… | Verify… |

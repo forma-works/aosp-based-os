@@ -31,6 +31,7 @@ A successful exit means the recorded observations satisfy the audit. Open `exper
 
 | I want to… | Start here | Check the result |
 | --- | --- | --- |
+| Build a customizable home screen | [Home lab](home-lab/) | Check preview, local taps, restart and undo |
 | Run a Luau script on Android | [Read a device value](device-model/) | Compare raw bytes with Android |
 | Change text on a real screen | [Edit a label](visible-change/) | Match the new title and unchanged detail, then reset |
 | Add a native operation | [Extend the host](extend/) | Test valid input, rejection and a deliberately broken implementation |
@@ -41,7 +42,7 @@ A successful exit means the recorded observations satisfy the audit. Open `exper
 
 ## Choose the right interface
 
-**Available in test hosts.** `device.model()` reads one Android property. The UI fixture also supports `ui.setText` on two labels owned by its test activity. Only run trusted fixtures with synthetic data.
+**Available in test hosts.** `device.model()` reads one Android property. The UI fixture also supports `ui.setText` on two labels owned by its test activity. The [Home lab](home-lab/) uses a reviewed Luau script to combine edits and a native launcher to handle taps locally. Only run trusted fixtures with synthetic data.
 
 **Under design.** The [Artifact API](artifact-api/) describes how persistent routines could receive events, request actions and recover from failures. [Host boundaries](luau/) explains where to put new logic. Browser demonstrations simulate product behavior and have no Android authority.
 

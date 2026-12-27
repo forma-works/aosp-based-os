@@ -13,6 +13,23 @@ The first planned Settings experiment needs a title and one button. The artifact
 
 A host decides which layouts and controls it offers and preserves the interactions it owns. For Settings, that includes search, existing destinations, and access to recovery controls. If a description is invalid or a script stalls, a built-in screen should remain available.
 
+## Home lab
+
+The [experimental launcher](../home-lab/) accepts an ordered list of string arrays. Its reviewed Luau recipe composes a complete layout for Android to validate. These operations apply only to this lab.
+
+| Operation | Fields and behavior |
+| --- | --- |
+| `title` | One title of up to 36 UTF-16 units |
+| `theme` | One of `blue`, `mint`, `plum` or `night` |
+| `add` | Kind, new ID, label and argument. Append a card. |
+| `update` | Kind, existing ID, label and argument. Preserve kind and progress. |
+| `first` | Move an existing ID to the top. |
+| `remove` | Remove one existing ID. Undo can restore the card. |
+
+Cards use `clock` with a time zone recognized by the guest, `count` with a decimal goal from 1 to 999, or `check` and `note` with a literal `-` argument. IDs match `[a-z][a-z0-9_]{0,23}`. Labels allow 36 UTF-16 units, notes allow 100. Control characters and embedded line breaks are rejected. At most eight cards can be displayed. A model reply can contain up to 20 operations subject to the 16 KiB runner input budget.
+
+The wire format starts with `v1`, theme and title, followed by one line per card. Fields are separated by tabs. Only the private disk record adds the value of each card. See [state ownership](state.html) for the distinction between an edit and a live action.
+
 **Open design questions.** Define the component schema, how labels and focus work, how screen updates preserve ongoing interactions, and how invalid descriptions are reported.
 
 See [hosts and runtime](hosts.html) and [state](state.html).

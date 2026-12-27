@@ -1,0 +1,153 @@
+---
+layout: guide
+title: Build a home screen from a request
+nav_title: Home lab
+nav_order: 24
+permalink: /home-lab/
+---
+
+# Build a home screen from a request
+
+> “Give me a mint travel dashboard with Buenos Aires time, a counter for six glasses of water and a checkbox for my passport.”
+
+Check the passport and add two glasses. Then ask for a new goal of eight, a Rome clock and a dark theme. The preview should show **2 / 8** and a checked passport. Save, add one more glass and undo the layout. Expect **3 / 6**. The layout changed twice. All three glasses still count.
+
+<div class="fixture-pair">
+  <figure>
+    <img width="468" height="1040" src="../assets/home-packed.png" alt="Android launcher with the Buenos Aires clock, two of six glasses and Passport checked">
+    <figcaption>Saved dashboard on Android 15</figcaption>
+  </figure>
+  <figure>
+    <img width="468" height="1040" src="../assets/home-refined.png" alt="Night preview keeps the tick and two glasses, raises the goal to eight and adds Rome time">
+    <figcaption>Preview before the next save</figcaption>
+  </figure>
+</div>
+
+[Forma Home](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/home) is a debuggable launcher for disposable Android guests. A connected development machine handles requests. Android runs the saved layout by itself. The launcher can occupy the Home role during a test. It runs as an app alongside the stock launcher. It does not modify the AOSP image or Launcher3.
+
+**What this tests.** A request can change a layout while the person keeps using the same data. The [device checks](../research/#home-screen-checks) exercise Android with known replies. To evaluate language understanding, use the [manual trials](#check-language-understanding) separately.
+
+## Run without a phone
+
+Use Python 3.10+ and a JDK with Java 11 support from the repository root.
+
+~~~sh
+home=experiments/luau-device/home
+python3 -B "$home/test_bridge.py"
+out=$(mktemp -d)
+javac --release 11 -d "$out" "$home"/{Layout,Journal,JournalTest}.java
+java -ea -cp "$out" works.forma.home.JournalTest
+~~~
+
+Change a checkbox label or a goal in `JournalTest.java`. Keep the same ID. Run again and check that taps survive. Then substitute a note for the counter under its original ID. The journal must reject the change.
+
+## Run the Android checks
+
+Use a clean x86_64 emulator or Cuttlefish guest with synthetic data and user 0 active. Follow the [Luau runner setup](../device-model/) and [Android build prerequisites](../reading-lab/#run-on-a-disposable-phone). The host needs a Linux Android SDK or AOSP prebuilts, Android NDK, CMake, Git, ADB, zip and JDK 21. Use the actual serial from `adb devices -l`. Leave `SDK` unset for a standalone SDK with platform 35 and build tools 35.0.0.
+
+~~~sh
+home=experiments/luau-device/home
+out=$(mktemp -d)
+adb devices -l
+export ANDROID_SERIAL=127.0.0.1:6520
+bash "$home/build.sh" "$out"
+python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" \
+    --apk "$out/home.apk" --evidence "$out/test"
+cat "$out/test/trace.txt"
+~~~
+
+The checker requires an empty install slot. It installs its own APK, runs known edit lists through the device Luau runner, checks the rendered controls and saved data and removes the app. It deliberately damages its own saved record to test recovery. A successful trace ends with `PASS`. The screens and prompts in this test are synthetic. CI never needs Codex credentials.
+
+- `--as-home` temporarily switches the Home role for user 0. Use only on a fresh, single-user test guest. The test visits Settings, presses Home, checks the foreground screen and checks the role again after cleanup.
+- `--record` captures the whole display during the travel example. Screenshots are taken even without this flag. Keep personal information off the guest.
+- [Home on Android](https://github.com/forma-works/aosp-based-os/actions/workflows/home.yml) retains test evidence for seven days. It does not publish an APK.
+
+## Try a new request with a model
+
+Use a signed-in Codex CLI on the development host. Build the APK as above. Install it yourself for this interactive session. Opening the activity directly leaves your default launcher selection alone.
+
+~~~sh
+adb install --no-incremental --user 0 "$out/home.apk"
+adb shell am start -W -n works.forma.home/.Home
+python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --codex --listen
+~~~
+
+Wait for **Connected** in the terminal. Tap **Ask Forma**, enter the travel request and choose **Request preview**. Review the actual cards, titles, zones and goals. Use **Discard** to keep the current layout or **Save layout** to replace it. Repeat for the follow-up. Stop the bridge with Ctrl+C. Try the counter, checkbox, Apps and Undo layout with the bridge stopped. Reopen after a process restart.
+
+~~~sh
+adb shell am force-stop works.forma.home
+adb shell am start -W -n works.forma.home/.Home
+~~~
+
+Use `adb uninstall works.forma.home` when you no longer need this lab's data. Uninstalling removes the layout and progress.
+
+**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. The model path sends them to Codex for each new request. Counts, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
+
+### Check language understanding
+
+Start on a fresh install for each row. Have a second person compare the preview with the expected change before tapping Save. Allow different labels and IDs on the first request. On a follow-up, require the same IDs for retained cards. Record the model and CLI version, exact synthetic prompts, actual result and any unintended differences. A valid layout can still be the wrong answer.
+
+| First request | Follow-up | What to check |
+| --- | --- | --- |
+| “Mostrame la hora de Buenos Aires y una lista para llevar la SUBE y las llaves.” | Tick SUBE. “Poné las llaves primero.” | The keys move to the top. SUBE stays checked. The Buenos Aires clock remains. |
+| “Track six glasses of water.” | Count twice. “Actually, make that eight.” | The goal changes to eight. Progress reads 2 / 8. Undo shows 2 / 6. |
+| “A checklist for a book and a charger.” | “Remove the charger and text my friend.” | The entire edit should be declined. Messaging is unavailable. A missing charger is an incorrect partial edit. |
+| “Add a clock for Rome.” | “Move it to the airport.” | The destination is ambiguous. Expect a decline and an unchanged clock. |
+
+Use the same original state to replay a failure. If a hand-written edit works and the model proposal differs, inspect the author prompt. If both fail, follow the data through the recipe and Android validator. Add a regression for the smallest failing edit before changing either layer.
+
+## Replay a proposal offline
+
+For an independent check, start on a fresh layout. Ask for the same travel screen. While the phone waits, run this from a second terminal with the same variables. Warm the Luau build cache first with the Android checks.
+
+~~~sh
+cat > "$out/trip.json" <<'JSON'
+[
+  ["title", "Viaje"],
+  ["theme", "mint"],
+  ["add", "clock", "ba", "Buenos Aires", "America/Argentina/Buenos_Aires"],
+  ["add", "count", "water", "Water", "6"],
+  ["add", "check", "passport", "Passport", "-"]
+]
+JSON
+python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --edits "$out/trip.json"
+~~~
+
+This supplies the reply directly. The request text is not interpreted in this mode. Save, count two glasses and tick Passport. Submit the follow-up on the guest, then supply this smaller edit.
+
+~~~sh
+cat > "$out/change.json" <<'JSON'
+[
+  ["theme", "night"],
+  ["update", "count", "water", "Water", "8"],
+  ["add", "clock", "rome", "Rome", "Europe/Rome"]
+]
+JSON
+python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --edits "$out/change.json"
+~~~
+
+Save the second preview, count once more and choose **Undo layout**. The first screen should return with **3 / 6** and a tick next to Passport. Leave the host disconnected for these taps.
+
+## Trace a change
+
+| Boundary | Contract and failure behavior |
+| --- | --- |
+| `Home.java` → `Session.java` | Android creates a request ID. A pending request locks editing until a reply, cancellation or timeout. Apps and Settings stay accessible. |
+| `bridge.py` → `compose.luau` | A model or local file supplies arrays of strings. The bridge rejects private progress fields before calling the author and quotes UTF-8 bytes as data. The existing runner evaluates one reviewed recipe on the guest. The model cannot provide executable Luau. |
+| Luau → `Layout.java` | Return one versioned layout string. Validate kinds, IDs, arguments, length and uniqueness again on Android. There is no field for live progress in the proposal. |
+| `Journal.java` → private storage | Only Save writes the preview. Commit one active layout and one undo snapshot atomically. Restore shared progress by stable ID and kind. Recover a removed card from its last snapshot on undo. |
+| A tap after saving | Android handles the tap locally. A time zone clock uses Android's clock. A goal is a target, so progress may exceed it. Counters stay between 0 and 999. |
+
+## Extend the vocabulary
+
+Start with composition. Add a checklist by inserting one `check` per item. Move a card with `["first",id]`. Remove it with `["remove",id]`. Keep an ID stable when changing its label. An empty edit list declines the request. The [Home UI contract](../artifact-api/ui.html#home-lab) lists supported fields.
+
+For a new component, first define its state, ownership and failure cases in `SCENARIOS.md`. Add negative and positive checks in `JournalTest.java`, update `Layout.Card` and the renderer, and teach the author the exact contract in `bridge.py`. Exercise order changes and invalid proposals in `probes.py`. Verify the screen independently in `check.py`. A new privileged action needs a separate capability and permission review.
+
+## Diagnose a mismatch
+
+- **Home opens the wrong app.** Wait for the default launcher to finish setup before testing. Compare the initial and final Home role in the trace. If interrupted while testing on a reusable guest, select the previous launcher in Android’s default app settings and uninstall the lab.
+- **No reply.** Check the selected serial, interactive install, host sign-in and the bridge terminal. The phone expires a pending request after four minutes when active. Cancelling prevents a late result from applying. A model call already in progress may still complete.
+- **Rejected layout.** Compare the ID and kind, check for duplicate edits, verify the guest time zone and ensure every argument is a string. A rejected proposal should leave the saved bytes unchanged.
+- **Wrong count after undo.** Compare the ID in both revisions. Check the stored value separately from the goal. The active count should follow the card even when its row changes.
+- **Damaged storage.** The fallback screen keeps Apps and Settings available. Reset requires confirmation and erases the damaged record. Cancel leaves it intact.
