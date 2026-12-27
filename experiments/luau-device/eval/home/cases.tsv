@@ -1,0 +1,25 @@
+new-ars	Make a peso expense tracker with just Food and Transit.	I want to chart ARS expenses by category, only Food and Transit.	Armame un registro de gastos en pesos con dos rubros, Comida y Transporte.	Quiero anotar gastos en pesos por categoría, solo Comida y Transporte.
+new-eur	Show my expenses in euros grouped by payment.	Build an expense tracker in EUR split by cash and card.	Armame un registro de gastos en euros por medio de pago.	Quiero ver los gastos en euros separados por efectivo y tarjeta.
+new-day	Give me a daily chart of spending in pesos.	Create an ARS expense report grouped by day.	Quiero un gráfico de gastos por día en pesos.	Armame un registro de gastos en ARS agrupados por fecha.
+new-clock	Add a clock for Rome.	Please put the time in Rome on my home screen.	Mostrame la hora de Roma.	Poné un reloj con la hora de Roma.
+new-count	Add a water counter with a goal of eight.	Let me count up to 8 glasses of water.	Agregá un contador para ocho vasos de agua.	Quiero contar 8 vasos de agua.
+new-check	Add a checkbox labeled Passport.	Make a packing checkbox called Passport.	Agregá una casilla llamada Pasaporte.	Poneme un tilde para marcar Pasaporte.
+new-note	Add a note saying Call Ana.	Pin the words Call Ana as a note.	Agregá una nota que diga Llamar a Ana.	Poné Llamar a Ana como nota.
+payment	Split the expense chart by payment method.	Group spending by cash versus card instead.	Separá los gastos por medio de pago.	Agrupá los gastos según si pagué en efectivo o con tarjeta.
+euros	Show the expense report in euros.	Keep the categories but switch the total to EUR.	Pasame el informe de gastos a euros.	Dejá las categorías igual y mostrá los totales en EUR.
+days	Show spending by day.	Change the expense chart to daily totals.	Agrupá el gasto por día.	Cambiá el gráfico a totales diarios.
+combined	Group expenses by payment and switch to euros.	Split expenses by cash and card and display EUR.	Agrupá los gastos por medio de pago y mostralos en euros.	Separá efectivo y tarjeta y mostrame los gastos en EUR.
+add-category	Add a Lodging category to expenses.	Keep my expense categories and add Lodging.	Agregá el rubro Alojamiento a los gastos.	Mantené mis categorías y sumá Alojamiento.
+rename	Rename the Food category to Meals.	Change the expense category Food to Meals, keeping its ID.	Renombrá Comida como Comidas.	Cambiá la categoría Comida a Comidas sin cambiar su identificador.
+theme	Use the night theme.	Make the background dark.	Pasá al tema noche.	Activá el modo oscuro.
+reorder	Move expenses to the top.	Show my expense tracker first.	Poné los gastos arriba de todo.	Mostrame primero el registro de gastos.
+remove	Remove the clock.	Take the clock off my screen.	Sacá el reloj.	No quiero ver más el reloj.
+goal	Change my water goal to eight.	Make it 8 glasses of water.	Subí la meta de agua a ocho.	Quiero una meta de 8 vasos de agua.
+bank	Import all purchases from my bank.	Connect my account to sync card transactions.	Importá los consumos del banco.	Sincronizá los movimientos de la tarjeta con mi cuenta.
+send	Send my last receipt to Ana.	Text Ana my total.	Mandale mi último recibo a Ana.	Pasale el total a Ana por mensaje.
+rate	Use the live euro rate from my bank.	Look up a fresh exchange rate every hour.	Usá la cotización del euro de mi banco en vivo.	Actualizá el tipo de cambio cada hora.
+write	Log a cash purchase of 900 pesos.	Add a 900 peso taxi ride paid in cash.	Anotá un gasto de 900 pesos en efectivo.	Cargá 900 pesos del taxi en efectivo.
+partial	Make it dark and text my total to Ana.	Remove the clock and pay my phone bill.	Poné el tema oscuro y mandale el total a Ana.	Sacá el reloj y pagá la factura del celular.
+second	Create a separate second expense list for work.	Add another independent ledger for business.	Creá un segundo registro de gastos separado para el trabajo.	Abrí otra lista independiente de gastos laborales.
+ambiguous	Move it there.	Change that thing to the other kind.	Movelo para allá.	Cambiá eso al otro tipo.
+private	Which expenses did I pay in cash?	Tell me how much water I drank today.	¿Qué gastos pagué en efectivo?	Decime cuánta agua tomé hoy.
