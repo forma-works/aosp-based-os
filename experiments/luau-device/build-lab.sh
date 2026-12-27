@@ -26,7 +26,7 @@ case "$lab" in
     home)
         javac --release 11 -d "$work/check" Layout.java Journal.java JournalTest.java
         java -ea -cp "$work/check" works.forma.home.JournalTest
-        sources=(Home.java Session.java Layout.java Journal.java)
+        sources=(Apps.java Home.java Session.java Layout.java Journal.java)
         ;;
     *) echo "Unknown lab" >&2; exit 2 ;;
 esac

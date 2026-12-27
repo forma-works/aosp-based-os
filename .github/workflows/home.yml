@@ -16,6 +16,10 @@ permissions:
 
 jobs:
   home:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35', '37.0']
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -26,17 +30,18 @@ jobs:
         run: |
           python3 -B experiments/luau-device/home/test_bridge.py
           bash experiments/luau-device/home/build.sh "$RUNNER_TEMP/lab"
-      - name: Start an isolated Android 15 phone
-        run: bash experiments/luau-device/start-emulator.sh
+      - name: Start an isolated Android phone
+        run: bash experiments/luau-device/start-emulator.sh "${{ matrix.api }}"
       - name: Verify the launcher and its saved revisions
         run: |
           python3 -B experiments/luau-device/home/check.py --serial emulator-5554 \
-            --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --as-home --record
+            --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --as-home \
+            ${{ matrix.api == '35' && '--record' || '' }}
       - name: Save synthetic screenshots and the session trace
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: home-${{ github.sha }}
+          name: home-api-${{ matrix.api }}-${{ github.sha }}
           path: ${{ runner.temp }}/evidence
           retention-days: 7
           if-no-files-found: ignore

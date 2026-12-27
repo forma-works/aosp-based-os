@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.text.InputFilter;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsetsController;
 import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -26,6 +27,8 @@ public final class Home extends Activity {
     private ScrollView scroll;
     private int accent, ink, card;
     private boolean waiting;
+    private AlertDialog editor;
+    private EditText draft;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -39,6 +42,20 @@ public final class Home extends Activity {
             return insets;
         });
         setContentView(panel);
+        if (getLastNonConfigurationInstance() instanceof String) {
+            ask();
+            draft.setText((String) getLastNonConfigurationInstance());
+            draft.setSelection(draft.length());
+        }
+    }
+
+    @Override public Object onRetainNonConfigurationInstance() {
+        return editor != null && editor.isShowing() ? draft.getText().toString() : null;
+    }
+
+    @Override public void onDestroy() {
+        if (editor != null) editor.dismiss();
+        super.onDestroy();
     }
 
     @Override public void onResume() { super.onResume(); session.attach(this); }
@@ -144,6 +161,7 @@ public final class Home extends Activity {
 
     private void ask() {
         EditText input = new EditText(this);
+        draft = input;
         input.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                 | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -151,12 +169,18 @@ public final class Home extends Activity {
         input.setPadding(dp(24), dp(12), dp(24), dp(12));
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(240)});
         input.setHint("Add a clock for Buenos Aires");
-        new AlertDialog.Builder(this).setTitle("Shape your home")
+        editor = new AlertDialog.Builder(this).setTitle("Shape your home")
                 .setMessage("The connected author can share this request and your layout with AI. Counts and tick marks stay here. Use sample data.")
                 .setView(input).setNegativeButton("Cancel", null)
                 .setPositiveButton("Request preview", (d, w) -> session.ask(input.getText().toString()
                         .replace('\n', ' ').replace('\r', ' ').trim()))
                 .show();
+        editor.setOnDismissListener(d -> {
+            if (editor == d) {
+                editor = null;
+                draft = null;
+            }
+        });
     }
 
     void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken) {
@@ -172,9 +196,11 @@ public final class Home extends Activity {
         ink = dark ? 0xfff8fbff : 0xff172236;
         card = dark ? 0xff25354c : 0xffffffff;
         panel.setBackgroundColor(paper);
-        getWindow().getInsetsController().setSystemBarsAppearance(dark ? 0 : android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS, android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+        int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
+        getWindow().getInsetsController().setSystemBarsAppearance(dark ? 0 : light, light);
         LinearLayout top = row(panel);
         text(top, preview ? "PREVIEW" : "forma", preview ? 16 : 24, true);
+        action(top, "Apps", false, () -> startActivity(new Intent(this, Apps.class)));
         action(top, "Settings", false, () -> startActivity(new Intent(Settings.ACTION_SETTINGS)));
         TextView status = text(panel, broken ? "Could not read the saved layout." : message, 14, false);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);

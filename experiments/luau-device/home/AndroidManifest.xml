@@ -3,6 +3,7 @@
     <!-- Disposable lab only. The ADB author uses run-as to reach the private mailbox. -->
     <application android:name=".Session" android:theme="@android:style/Theme.Material.Light.NoActionBar"
             android:allowBackup="false" android:debuggable="true" android:label="Forma Home lab">
+        <activity android:name=".Apps" android:exported="false" />
         <activity android:name=".Home" android:exported="true" android:launchMode="singleTask"
                 android:windowSoftInputMode="adjustResize">
             <intent-filter>

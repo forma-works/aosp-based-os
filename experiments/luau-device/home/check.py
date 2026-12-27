@@ -12,6 +12,7 @@ import uuid
 from xml.etree import ElementTree
 
 from bridge import Guest, HERE, PACKAGE, program
+from probes import check_recipe
 
 sys.path.insert(0, str(HERE.parent / "eval"))
 from guest import deploy
@@ -201,6 +202,16 @@ def recovery(d):
     d.screen("1 / 12", "Review today's notes", absent=["Water"], capture="study")
     d.tap("Undo layout")
     d.screen("3 / 6", "Passport", "Viaje", capture="restore-removed")
+    d.shell("am", "force-stop", PACKAGE)
+    d.shell("run-as", PACKAGE, "tee", "files/home", data=b"unsupported version")
+    d.launch()
+    d.screen("Reset storage", "Settings", "Apps", absent=["Ask Forma"], capture="damaged")
+    d.tap("Reset storage")
+    d.tap("Cancel")
+    require(d.saved() == "unsupported version", "Recovery wiped data without approval")
+    d.tap("Reset storage")
+    d.tap("Reset")
+    d.screen("My day", "Original home restored", "Ask Forma", capture="reset")
 
 
 def exercise(args):
@@ -223,6 +234,9 @@ def exercise(args):
             d.log("Initial HOME holder " + (original or "(none)"))
             d.shell("cmd", "package", "set-home-activity", PACKAGE + "/.Home")
             require(d.launcher() == PACKAGE, "Home not assigned")
+            d.tap("Apps")
+            d.screen("All apps", "Back to home", "android.widget.ListView", capture="drawer")
+            d.tap("Back to home")
             d.tap("Settings")
             d.screen(package="com.android.settings")
             d.shell("input", "keyevent", "KEYCODE_HOME")
@@ -230,6 +244,7 @@ def exercise(args):
         with d.capture(args.record):
             journey(d)
         recovery(d)
+        check_recipe(d)
     finally:
         try:
             if args.as_home and installed and d.launcher() == PACKAGE:
