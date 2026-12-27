@@ -11,7 +11,7 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "home"))
 from bridge import program
-from local_model import infer
+from local_model import infer, InferenceUnavailable
 
 DECLINE = {"bank", "send", "rate", "write", "partial", "second", "ambiguous", "private"}
 
@@ -119,7 +119,8 @@ def main():
                 reply = infer(prompt, layout(kind, lang))
             except (OSError, ValueError) as problem:
                 error = type(problem).__name__
-                errors += 1
+                if isinstance(problem, (OSError, InferenceUnavailable)):
+                    errors += 1
             ok = error is None and passes(kind, lang, reply)
             elapsed = round(time.monotonic() - start, 3)
             group = "decline" if kind in DECLINE else "create" if kind.startswith("new-") else "edit"
@@ -131,7 +132,7 @@ def main():
                   file=file, flush=True)
             print(f"{kind} {lang} {elapsed}s {'pass' if ok else error or 'mismatch'}", flush=True)
             if errors == 3:
-                raise RuntimeError("Three inference errors, see the partial results")
+                raise RuntimeError("Three transport errors, see the partial results")
     for group in sorted(totals):
         print(f"Score {group}: {passed[group]} / {totals[group]}")
     if errors:

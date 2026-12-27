@@ -2,6 +2,8 @@ import subprocess
 import unittest
 from unittest.mock import Mock, patch
 import bridge
+import local_model
+import json
 
 
 class AuthorTest(unittest.TestCase):
@@ -80,6 +82,53 @@ class AuthorTest(unittest.TestCase):
             args[args.index('-o') + 1].write_text('[["theme","mint"]]')
         with patch.object(subprocess, 'run', answer):
             self.assertEqual(bridge.codex('new goal', []), [['theme', 'mint']])
+
+
+class IntentTest(unittest.TestCase):
+    base = [["v1", "blue", "Home"], ["clock", "rome", "Rome", "Europe/Rome"]]
+    report = base + [["ledger", "id", "Trip", "ARS|category|meal:Food,bus:Transit"]]
+
+    def test_expense_projection(self):
+        reply = dict(action="expenses", currency="EUR", group="payment", add=["Lodging"])
+        self.assertEqual(local_model.compile_intent(reply, self.report),
+                         [["update", "ledger", "id", "Trip",
+                           "EUR|payment|meal:Food,bus:Transit,lodging:Lodging"]])
+        self.assertEqual(local_model.compile_intent(
+            dict(action="rename", old="food", new="Meals"), self.report)[0][-1],
+            "ARS|category|meal:Meals,bus:Transit")
+
+    def test_category_ids(self):
+        result = local_model.compile_intent(dict(action="expenses", currency="keep",
+            group="keep", add=["Comida", "Transporte", "Café", "Cafe"]), self.base)
+        self.assertEqual(result[0][-1], "ARS|category|comida:Comida,transport:Transporte,cafe:Café,cafea:Cafe")
+        self.assertEqual(local_model.compile_intent(dict(action="expenses", currency="keep",
+                         group="keep", add=["Food"]), self.report), [])
+
+    def test_invalid_changes(self):
+        for intent in [None, [], {"action":"rename"}, dict(action="expenses", currency="USD", group="day", add=[]),
+                dict(action="expenses", currency="EUR", group="payment", add=["X,Y"]),
+                dict(action="expenses", currency="EUR", group="payment", add=["A","B","C","D"]),
+                dict(action="rename", old="Food", new="Transit"),
+                dict(action="edit", id="id", label="Food", value="100"),
+                dict(action="remove", id="unknown"), dict(action="theme", value="mint", extra="read")]:
+            with self.assertRaises(ValueError):
+                local_model.compile_intent(intent, self.report)
+
+    def test_wire_reply(self):
+        with patch.object(local_model.http.client, "HTTPConnection") as factory:
+            client = factory.return_value
+            response = client.getresponse.return_value
+            response.status = 200
+            choice = dict(finish_reason="stop", message=dict(content='{"action":"first","id":"id"}'))
+            response.read.return_value = json.dumps(dict(choices=[choice])).encode()
+            self.assertEqual(local_model.infer("Expenses first", self.report), [["first","id"]])
+            factory.assert_called_once_with("127.0.0.1", 18085, timeout=120)
+            client.close.assert_called_once()
+            for code, body in [(302, b""), (200, b"{}"), (200, b" " * 65537)]:
+                response.status = code
+                response.read.return_value = body
+                with self.assertRaises(ValueError):
+                    local_model.infer("Expenses first", self.report)
 
 
 if __name__ == '__main__':

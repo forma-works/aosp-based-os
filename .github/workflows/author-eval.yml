@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/author-eval.yml'
       - 'experiments/luau-device/eval/home/**'
+      - 'experiments/luau-device/home/local_model.py'
 permissions:
   contents: read
 jobs:
