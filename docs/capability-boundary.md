@@ -2,7 +2,8 @@
 layout: guide
 title: Who gets to add a capability?
 permalink: /capability-boundary/
-nav_order: 39.95
+nav_order: 75
+nav_parent: research
 nav_title: Who adds a capability?
 ---
 
@@ -119,4 +120,4 @@ python3 -B "$e/audit.py"
 
 For guest replay use the [device prerequisites](../device-model/#try-it-on-cuttlefish) and a disposable x86_64 Cuttlefish guest. Review generated scripts first. This runner uses shell privileges. Read the [experiment instructions](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/courier/README.md) before interpreting the exit codes. The original runs deliberately retain failing candidates.
 
-[Previous · Two groups named Design](../two-spaces/) · [Next · Discovering invariants](../discovering-invariants/)
+[Research index](../research/)

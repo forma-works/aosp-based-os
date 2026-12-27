@@ -2,7 +2,8 @@
 layout: guide
 title: Customizing an independent app
 permalink: /independent-apps/
-nav_order: 39.8
+nav_order: 73
+nav_parent: research
 nav_title: Independent apps
 ---
 
@@ -87,4 +88,4 @@ Test app updates alone, owner edits alone, then interleave them. Replay a recap 
 
 Could discovery be most useful while **building** a maintained integration? Once A and B have independent baselines, try promoting a verified adapter into B. Compare the cost of discovery, review and subsequent updates with both originals. Keep repairs within the existing authorization and contract. Escalate changes to access, intended targets or user-visible promises for explicit review. No automatic promotion or shared distribution is part of this proposal.
 
-[Previous · Spoken requests](../spoken-requests/) · [Next · Two groups named Design](../two-spaces/)
+[Research index](../research/)

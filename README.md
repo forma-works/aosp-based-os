@@ -1,23 +1,41 @@
-# AOSP-based OS
+# Forma Android development
 
-This project is a way to learn how Android works by building it and changing
-it. It uses the Android Open Source Project (AOSP) as its base and runs on
-Cuttlefish, a virtual Android phone you can use in a browser. Today our build
-uses the standard Cuttlefish phone setup and changes the model name to
-**AOSP OS Cuttlefish**.
+Forma uses AOSP as its Android base and Cuttlefish as its virtual test device. This repository contains the product configuration, development tools and standalone Luau experiments.
 
-## What's in this repo
+## Architecture
 
-- [Developer docs](https://forma-works.github.io/aosp-based-os/) explain the Luau design and verified capabilities. Edit [docs/luau.md](docs/luau.md) to update the guide.
+The proposed design separates authoring from execution. A model helps the owner create an editable **artifact** containing an interface, state and event handlers. Luau runs the saved behavior locally. A native Android **host** owns the screen and validates requests before a service or app acts. Android remains the source of truth for permissions and active system state.
 
-- [AndroidProducts.mk](AndroidProducts.mk) registers our Android build target.
-  [aosp_os_cf.mk](aosp_os_cf.mk) defines what goes into that build.
-- [default.xml](default.xml) and [manifests/aosp-stock.xml](manifests/aosp-stock.xml)
-  tell Android's `repo` tool which Git projects to download. The Android 17
-  projects are pinned to specific commits. Our project follows `main`.
-- [scripts/](scripts/) contains host setup, build, and test scripts.
-  [apparmor/](apparmor/) contains Ubuntu profiles used by the build tools and
-  virtual phone.
+[Read the architecture guide](docs/architecture.md) to trace a reading routine through these components, understand how edits affect active sessions and identify which parts exist in the test hosts today.
+
+## Choose a development task
+
+| Task | Entry point | Verification |
+| --- | --- | --- |
+| Check a reader offline | [Recorded Android observations](docs/testing.md) | Compare unsafe and missed decisions |
+| Run a script on a guest | [Luau runner](docs/device-model.md) | Match Android's model value |
+| Add a host function | [Binding tutorial](docs/extend.md) | Compare with an independent Android read and reject invalid calls |
+| Change a visible label | [UI fixture](docs/visible-change.md) | Check both labels and reset |
+| Move a demo to Android | [Port Reading](docs/port-a-demo.md) | Separate presentation, input, authority and recovery |
+| Edit the OS | [Platform workflow](docs/platform.md) | Preview a resource or deploy the affected module |
+| Design a persistent routine | [Artifact API proposal](docs/artifact-api/index.md) | Define events, authority, failure and recovery before implementation |
+
+## First check without a phone
+
+Run from the root with Python 3. Both commands use synthetic traces and need no ADB connection, model key or Android build.
+
+~~~sh
+python3 -B experiments/luau-device/readiness/audit.py
+python3 -B experiments/luau-device/readiness/locus.py
+~~~
+
+Expect five Courier switches and eight Twins switches. A passing audit reproduces the failure of stable labels to establish freshness. The second check verifies four announcements by the first observation. Change the evaluator only when you can explain the expected decisions independently of the reader.
+
+## Source layout
+
+- `experiments/luau-device/` contains standalone experiments. Start in `main.cpp` for VM lifetime, `device.cpp` for the read-only device table and `ui/` for the test activity. Only run reviewed fixtures on disposable guests. These tools run with shell privileges.
+- `docs/` is the source for the [developer site](https://forma-works.github.io/aosp-based-os/). Edit the task guide alongside the implementation. Keep example commands relative to the repository root, preserve permalinks and distinguish proposed APIs from callable bindings. Put results and timings in the [research section](docs/research.md).
+- `AndroidProducts.mk` registers the product. `aosp_os_cf.mk` inherits the stock phone. `default.xml` selects the component projects and Settings revision. `manifests/aosp-stock.xml` pins the upstream Android sources.
 
 The setup below creates two folders on the Linux machine. The first,
 `~/aosp-based-os`, is a clone of this repo so you can run the setup scripts.
@@ -139,11 +157,6 @@ with the same target. To preview another compatible package, run
 `./scripts/preview-ui.py --help` for the package, resource directory, APK,
 signing key, and overlayable group options.
 
-On the reference VM, a theme edit appeared in 2.7 seconds, a Quick Settings
-label in 6.6 seconds, and a Launcher layout edit in 9.7 seconds. These
-measurements include reopening the surface where needed. Framework resource
-resolution was verified separately from on-screen rendering.
-
 ### Build and deploy source changes
 
 Stop the relevant watcher before deploying a build. Use the build workflow
@@ -167,10 +180,6 @@ If it reports that an APK previously installed with adb would take
 precedence over the bundled APK, use the app command to update that package
 or test the bundled copy on a clean guest. The image command stops and
 relaunches Cuttlefish and reuses the existing build output.
-
-On the reference VM, a warm app build with no changes took about 14 seconds
-and APK installation took about 4 seconds. Compiling changes and restarting
-system processes can take longer. Use `atest` for a focused behavior check.
 
 When you want a record of a tested build, save its exact source revisions
 with `repo manifest -r -o "$HOME/aosp-custom-revisions.xml"` and its build
@@ -210,16 +219,6 @@ and a way to distribute updates. LineageOS maintains a separate Updater
 app for that release workflow.
 [LineageOS Updater](https://github.com/LineageOS/android_packages_apps_Updater)
 
-## How the project will grow
+## Review a change
 
-The longer-term idea is a phone people can shape themselves. They could
-change the home screen and theme, put actions from different apps on one
-screen, or save a prompt for a task they repeat. Android would continue to
-provide the foundation for ordinary Android apps and device features.
-[Read the concept notes](docs/concept-notes.html).
-
-- Add our own code and tests here as we build it. Keep the screens and themes
-  together. Put the code that gives those screens and prompts permission-checked
-  access to Android and app features in its own module.
-
-[The workspace brief](docs/project.md) records the original VM setup and verification history.
+Include a working case, a failing control and a reset or rollback check. Record the commands, relevant revisions and observed outputs. For new capabilities describe the host, permitted inputs, data lifetime and behavior after denial. Never promote a synthetic app test to a claim about a third-party app. Keep real conversations and credentials out of evidence.

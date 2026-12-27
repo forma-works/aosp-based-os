@@ -2,7 +2,8 @@
 layout: guide
 title: Can Android tell when a chat is ready?
 permalink: /chat-readiness/
-nav_order: 39.97
+nav_order: 77
+nav_parent: research
 nav_title: Chat readiness
 ---
 
@@ -101,4 +102,4 @@ If the identity is absent, shared or late on a path, exclude that path from auto
 
 [Inspect the runner, observations and offline checks](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/readiness)
 
-[Previous · Discovering invariants](../discovering-invariants/) · [Next · Artifact API](../artifact-api/)
+[Research index](../research/)

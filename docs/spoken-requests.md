@@ -2,7 +2,8 @@
 layout: guide
 title: From a spoken request to a script
 permalink: /spoken-requests/
-nav_order: 39.7
+nav_order: 72
+nav_parent: research
 nav_title: Spoken requests
 ---
 
@@ -82,4 +83,4 @@ python3 "$e/dialogue_check.py" --serial "$ANDROID_SERIAL" --screen --out /tmp/fo
 
 Read the [first questions](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/scope/first.json), [speaker replies](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/scope/speakers.json), [resolutions](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/scope/resolved.json), [edits](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/scope/edits.json) and [full results](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/dialogue-results.json). To generate another sample, run `python3 "$e/dialogue.py" /tmp/new-dialogue --scope` with a signed-in Codex CLI and an empty directory. Review new drafts before using them on a guest. The checker reads the committed sets by default.
 
-[Previous · Choosing an API](../choosing-an-api/) · [Next · Independent apps](../independent-apps/)
+[Research index](../research/)

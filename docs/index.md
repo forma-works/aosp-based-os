@@ -1,35 +1,48 @@
 ---
 layout: guide
-title: Forma Developer Docs
+title: Forma developer guide
 nav_order: 10
-nav_title: Overview
+nav_title: Start here
 ---
 
-# Forma developer guide
+# Develop Forma
 
-Forma explores how people can change their phone by describing what they want. A small Luau script holds the behavior. Android decides which actions the script can take.
+Forma aims to let people change how their phone works by describing what they want. A saved customization can combine a screen, a gesture and an Android action. This guide shows where to implement each part and how to verify its effects.
 
-If you prefer to start with running code, [read the device model on Android](device-model/). The example takes one line of Luau. The chapter follows it through C++ and shows how to verify the result independently.
+## Architecture
 
-## Read in order
+Forma separates authoring from execution. The model helps create or revise an **artifact**, a saved interface and its behavior. When someone uses it, Luau handles events locally. An Android **host** renders the interface, checks permissions and asks the relevant service to act.
 
-1. [Luau and Android](luau/) follows a request for quiet reading time from a gesture to a confirmed Android action.
-2. [Editing routines over time](editing-routines/) explains how a later change can preserve an earlier promise, such as letting family calls through.
-3. [Developing capabilities](self-improvement/) shows how to decide whether a failed request needs a new operation and how to measure the cost of a change.
-4. [Reading the Android device model](device-model/) walks through the first verified operation and the experiment behind it.
-5. [Verifying a visible change](visible-change/) changes one label, preserves another and compares pixel checks with a Codex review.
-6. [Choosing a Luau abstraction](choosing-an-api/) tests three ways to edit the same title and explains why all three stayed experimental.
-7. [From a spoken request to a script](spoken-requests/) follows two people who use the same words but need different things.
-8. [Customizing an independent app](independent-apps/) compares two proposed ways to identify the right target as apps change.
-9. [Two groups named Design](two-spaces/) follows the first Android comparison through a broken update and two attempts at repair.
-10. [Who gets to add a capability?](capability-boundary/) tests what happens when the agent needs new information and when familiar labels become misleading.
-11. [Discovering when a reader is safe](discovering-invariants/) asks why nine proposals passed their own tests and seven still read the wrong chat.
-12. [Can Android tell when a chat is ready?](chat-readiness/) follows a tap through Android and tests what Forma can safely infer about a conversation.
+[Explore the architecture](architecture/) by following a reading timer from a double-tap to a confirmed Android policy change. The chapter distinguishes the proposed system from the standalone Luau experiments you can run today.
 
-## Look up a concept
+## Run your first check
 
-The [Artifact API](artifact-api/) explains the proposed building blocks. Start with [events](artifact-api/events.html), [state](artifact-api/state.html), [UI](artifact-api/ui.html), [actions](artifact-api/actions.html) or [hosts and runtime](artifact-api/hosts.html).
+With Git and Python 3, run the following in a terminal. If you already have the repository, start at its root and skip the first two commands.
 
-## Work on the OS
+~~~sh
+git clone https://github.com/forma-works/aosp-based-os.git
+cd aosp-based-os
+python3 -B experiments/luau-device/readiness/audit.py
+~~~
 
-The [workspace brief](project.html) gives project context. Use the [build guide](https://github.com/forma-works/aosp-based-os#build-and-run-android) to set up a machine. The [concept notes](concept-notes.html) describe the longer-term direction, and the [build notes](build-notes.html) record earlier experiments.
+A successful exit means the recorded observations satisfy the audit. Open `experiments/luau-device/readiness/trace/observations.json` and compare Twins trials 2 and 3. Both show nine early. Only the second falls to two. A stable label can still be stale. This check uses saved data and needs neither a phone nor a model key.
+
+## Choose a change
+
+| I want to… | Start here | Check the result |
+| --- | --- | --- |
+| Run a Luau script on Android | [Read a device value](device-model/) | Compare raw bytes with Android |
+| Change text on a real screen | [Edit a label](visible-change/) | Match the new title and unchanged detail, then reset |
+| Add a native operation | [Extend the host](extend/) | Test valid input, rejection and a deliberately broken implementation |
+| Turn a browser demo into a platform feature | [Port Reading](port-a-demo/) | Verify the trigger, policy, refinement and recovery independently |
+| Change Settings or SystemUI | [Work on AOSP](platform/) | Preview a resource or deploy the module and reopen it |
+| Change how a routine handles a new request | [Design an edit](editing-routines/) | Preserve earlier choices through undo and replay |
+| Decide whether an app signal is sufficient | [Test a reader](testing/) | Reject stale or ambiguous targets |
+
+## Choose the right interface
+
+**Available in test hosts.** `device.model()` reads one Android property. The UI fixture also supports `ui.setText` on two labels owned by its test activity. Only run trusted fixtures with synthetic data.
+
+**Under design.** The [Artifact API](artifact-api/) describes how persistent routines could receive events, request actions and recover from failures. [Host boundaries](luau/) explains where to put new logic. Browser demonstrations simulate product behavior and have no Android authority.
+
+Use the [research index](research/) to find comparisons, timings and limitations behind a design decision.

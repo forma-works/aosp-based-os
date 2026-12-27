@@ -12,7 +12,7 @@ nav_title: Developing capabilities
 
 If both displays disappear, what broke? The script may have stopped the timer. The host may have ignored a visibility change. Or the only operation available to Luau may hide every view of the timer at once. Only the last case suggests a missing capability.
 
-**Proposed workflow.** The first milestone is one reproducible, timed change that a Luau script can exercise on Android. See [what has been verified](../luau/#what-can-i-script-today) before assuming a binding exists. The examples below are test designs.
+**Proposed workflow.** Start with one reproducible, timed change that a Luau script can exercise on Android. See [what has been verified](../luau/#what-can-i-script-today) before assuming a binding exists. The examples below are test designs.
 
 ## Two loops, one shared interface
 
@@ -99,4 +99,4 @@ Repeat with a fresh chat midway through and with owners who ask for different le
 
 **Primary measure.** Of all held-out conversations attempted with a fixed API, how many pass every turn without a native change? Report blocked runs alongside failures. Compare versions using the same starting conditions and attempt budget. Track regressions, new concepts, privileges and latency separately. Reject permission violations or broken prior commitments regardless of the aggregate score.
 
-[Previous · Editing routines](../editing-routines/) · [Next · First verified operation](../device-model/)
+[Previous · Editing routines](../editing-routines/) · [Next · Add a binding](../extend/)

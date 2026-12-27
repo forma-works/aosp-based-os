@@ -6,9 +6,9 @@ nav_order: 30
 nav_title: Luau and Android
 ---
 
-# How Forma plans to use Luau
+# Choose an Android host
 
-Forma aims to let people describe a change to their phone, try it, and keep editing it. Luau is the scripting language we’re evaluating for the interface and the rules behind it.
+Put pure formatting and event decisions in Luau. Put access checks, Android operations and recovery in the host. Identify which parts of a request can run in a test fixture before adding a new binding.
 
 **Verified on Android.** [Read the device model](../device-model/) or [update a visible label](../visible-change/) in the standalone Luau experiments. The Settings and SystemUI examples below describe proposed behavior.
 
@@ -77,7 +77,7 @@ Passing this test would establish that a screen can be edited and recovered. Cha
 
 **Settings home and Dark theme**
 
-Android layouts and resources define the interface. With scheduling disabled, both theme states use the English label “No schedule.” Changing that label requires rebuilding Settings. The edit only changes the text.
+Android layouts and resources define the interface. With scheduling disabled, both theme states use the English label “No schedule.” Use a resource overlay to preview a replacement or rebuild Settings to package it. The edit only changes the text.
 
 **SystemUI**
 
@@ -87,8 +87,8 @@ The reviewed configuration uses the stock Android framework. We found no Forma b
 
 The product chooses a model at build time. The standalone host reads the running image, so a stock Cuttlefish guest can report a different model from a Forma build.
 
-The reading, cycling, ideas, and arcade demos run in the browser. They illustrate the intended experience. This reference will list callable APIs as their implementations are verified.
+The product demos run in the browser. They illustrate the intended experience.
 
-[Back to overview ↑](#how-forma-plans-to-use-luau)
+[Back to overview ↑](#choose-an-android-host)
 
 [Next · Editing routines](../editing-routines/)

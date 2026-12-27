@@ -2,7 +2,8 @@
 layout: guide
 title: Choosing a Luau abstraction
 permalink: /choosing-an-api/
-nav_order: 39.5
+nav_order: 71
+nav_parent: research
 nav_title: Choosing an API
 ---
 
@@ -107,4 +108,4 @@ The second command exits with status 1 for the recorded run because every candid
 
 For new samples run `python3 "$e/author.py" /tmp/new-authors` with a fresh directory and a signed-in Codex CLI. Review generated code before using `--samples /tmp/new-authors` with the scorer. The runner is for trusted fixtures only. Draw permission in this experiment is a simulated flag, and the runner operates with ADB shell privileges.
 
-[Previous · Verifying a visible change](../visible-change/) · [Next · Spoken requests](../spoken-requests/)
+[Research index](../research/)

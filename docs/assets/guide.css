@@ -43,3 +43,36 @@ code { font-size: .92em; }
 .api-example { max-width: 18rem; margin: 1.5rem auto; text-align: center; }
 .api-example img { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .api-example figcaption { margin-top: .5rem; font-size: .9rem; }
+
+.site-header { align-items: center; padding: 1.5rem 0; }
+.site-header a:first-child { font-size: 1.15rem; letter-spacing: -.04em; }
+.sections ul[hidden] { display: none; }
+.sections a { padding-block: .45rem; }
+.sections [aria-current="page"] { color: #174bbd; background: #edf3ff; }
+h1, h2 { letter-spacing: -.04em; }
+main > h1 + p { font-size: 1.16rem; color: #46505e; }
+pre { background: #151d30; color: #eff5ff; padding: 1.1rem; border-radius: .7rem; }
+:not(pre) > code { background: #eef2f8; padding: .08rem .22rem; border-radius: .2rem; }
+th { background: #f5f7fa; }
+footer { margin-top: 3rem; padding: 1.25rem 0; font-size: .9rem; border-top: 1px solid #d8dee4; }
+
+.architecture-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.architecture-flow figcaption { grid-column: 1 / -1; font-weight: 650; }
+.architecture-path {
+  --accent: #174bbd;
+  background: #edf3ff;
+  border-radius: .9rem;
+  padding: 1.15rem;
+}
+.architecture-path:last-child { --accent: #0a6a55; background: #eaf7f1; }
+.architecture-path strong { color: var(--accent); }
+.architecture-path ol { margin: 1rem 0 0; padding-left: 1.45rem; }
+.architecture-path li { padding-left: .25rem; font-size: .94rem; line-height: 1.5; }
+.architecture-path li + li { margin-top: .9rem; }
+.architecture-path li::marker { color: var(--accent); font-weight: 650; }
+.architecture-path span { display: block; margin-top: .15rem; }
