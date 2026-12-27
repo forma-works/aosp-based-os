@@ -49,7 +49,25 @@ def exercise(serial, evidence, work, capture=False, rotate=False):
     def launch(*extra):
         shell("am", "start", "-W", "-n", ACTIVITY, *extra)
 
-    def snapshot(name, expected, *labels):
+    def snapshot(name, expected, *labels, rotation=None):
+        # Wait only for our foreground window and requested orientation. Once visible,
+        # a wrong value or missing control is a failure, even if a retry would pass.
+        path = remote + ".xml"
+        until = time.monotonic() + 20
+        while True:
+            shell("rm", "-f", path)
+            shell("uiautomator", "dump", path, check=False)
+            raw = shell("cat", path, check=False)
+            root = ElementTree.fromstring(raw) if raw else ElementTree.Element("empty")
+            nodes = {n.get("text"): n for n in root.iter("node") if n.get("package") == PACKAGE}
+            if nodes and (rotation is None or root.get("rotation") == rotation):
+                break
+            packages = sorted(set(n.get("package", "") for n in root.iter("node")))
+            record(f"waiting {name} visible={packages} rotation={root.get('rotation')}")
+            if time.monotonic() >= until:
+                (evidence / (name + ".png")).write_bytes(run(*adb, "exec-out", "screencap", "-p").stdout)
+                raise RuntimeError(f"No foreground Reading screen for {name}")
+        (evidence / (name + ".png")).write_bytes(run(*adb, "exec-out", "screencap", "-p").stdout)
         dump = shell("dumpsys", "activity", "top")
         match = re.search(r"ReadingState (\d+) (\d+) (\d+) (\d+)", dump)
         require(match, "Missing Android state for " + name)
@@ -57,13 +75,6 @@ def exercise(serial, evidence, work, capture=False, rotate=False):
         record(f"{name} {actual}")
         require(all(a == e if e is not None else a > 0 for a, e in zip(actual, expected)),
                 f"{name} expected {expected}, got {actual}")
-        # ADB -T has no controlling terminal. Never reuse an earlier UI tree.
-        path = remote + ".xml"
-        shell("rm", "-f", path)
-        shell("uiautomator", "dump", path)
-        root = ElementTree.fromstring(shell("cat", path))
-        nodes = {n.get("text"): n for n in root.iter("node") if n.get("package") == PACKAGE}
-        (evidence / (name + ".png")).write_bytes(run(*adb, "exec-out", "screencap", "-p").stdout)
         for label in (*labels, f"Next: {actual[3]} min"):
             require(label in nodes, f"{name} missing {label}, saw {list(nodes)}")
         return actual, nodes
@@ -99,8 +110,14 @@ def exercise(serial, evidence, work, capture=False, rotate=False):
             pid = shell("cat", remote + ".pid")
             require(pid.isdecimal(), "Missing recorder process ID")
             run(*adb, "shell", "kill", "-2", pid, check=False)
-        _, errors = recorder.communicate(timeout=20)
-        recorder = None
+        try:
+            _, errors = recorder.communicate(timeout=20)
+        except subprocess.TimeoutExpired:
+            recorder.kill()
+            recorder.wait()
+            raise
+        finally:
+            recorder = None
         if errors:
             print(errors.decode(errors="replace")[-500:])
         run(*adb, "pull", recording, evidence / "reading.mp4")
@@ -112,12 +129,13 @@ def exercise(serial, evidence, work, capture=False, rotate=False):
         run(*adb, "install", apk)
         installed = True
         edit("twenty.luau", "20")
+        _, controls = snapshot("initial", (0, 0, 0, 20), "Idle", "Saved")
         if capture:
             recorder = subprocess.Popen(
                 [*adb, "shell", "-T", f"echo $$ > {remote}.pid; exec screenrecord "
                  f"--size 720x1600 --bit-rate 4000000 --time-limit 150 {recording}"],
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        _, controls = snapshot("initial", (0, 0, 0, 20), "Idle", "Saved")
+            time.sleep(2)  # Leave a lead-in for the recording only.
         tap(controls, "Start")
         _, controls = snapshot("pending", (1, 20, 0, 20), "Pending: 20 min")
         tap(controls, "Allow")
@@ -130,14 +148,8 @@ def exercise(serial, evidence, work, capture=False, rotate=False):
             try:
                 for orientation in ("1", "0"):
                     shell("wm", "user-rotation", "lock", orientation)
-                    time.sleep(1)
-                    _, controls = snapshot("rotate" + orientation, (1, 0, active[2], 30), "Active: 20 min")
-                    bounds = controls["Start"].get("bounds")
-                    record("rotation " + orientation + " Start " + bounds)
-                    if orientation == "1":
-                        sideways = bounds
-                    else:
-                        require(sideways != bounds, "No rotation observed")
+                    _, controls = snapshot("rotate" + orientation, (1, 0, active[2], 30),
+                                           "Active: 20 min", rotation=orientation)
             finally:
                 shell("wm", "user-rotation", "free")
         launch("--es", "minutes", "121")
