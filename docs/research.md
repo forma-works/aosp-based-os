@@ -13,11 +13,34 @@ Use these experiments to check a design assumption. Each result applies to its f
 
 | Design decision | Relevant evidence |
 | --- | --- |
+| Can a saved edit move an active deadline? | [Reading lab](../reading-lab/) and [device evidence](#reading-session-checks) |
 | Bind a value or transform existing text? | [Compare three Luau APIs](../choosing-an-api/) |
 | Ask for clarification or use a default? | [Replay spoken requests](../spoken-requests/) |
 | Identify a panel across app updates | [Independent apps](../independent-apps/) and [duplicate group names](../two-spaces/) |
 | Change the script or expand host authority? | [Capability boundaries](../capability-boundary/) |
 | Trust a label or wait for fresh data? | [Reader invariants](../discovering-invariants/) and [chat readiness](../chat-readiness/) |
+
+## Reading session checks
+
+One run per guest on December 27, 2026 exercised the same [Reading lab revision](https://github.com/forma-works/aosp-based-os/tree/364e85576a56b13b54000cf6d421b138859f72bc/experiments/luau-device/reading). Both runs passed 13 state and screen checks. The values below are deadlines in milliseconds since guest boot. Compare them only within one row.
+
+| Android guest | Before edit | After edit to 30 | After rejected edit to 121 |
+| --- | ---: | ---: | ---: |
+| [Android 15 emulator](https://github.com/forma-works/aosp-based-os/actions/runs/52111683575) | 1285614 | 1285614 | 1285614 |
+| Android 17 Cuttlefish | 1280166 | 1280166 | 1280166 |
+
+The active session kept its original deadline. A subsequent start requested 30 minutes. After cancellation the old response left request 3 pending. Denial returned the screen to idle. The saved 30-minute default survived process restart. Undo restored 20.
+
+**Negative control.** In a disposable copy on Android 17, the Late reply button sent the current request number instead of the cancelled one. The unchanged test failed at `late`. It expected request 3 to be pending for 30 minutes with no deadline. The faulty activity had already started a timer. This is why the callback must carry the identifier captured when the request was made. Looking up the current identifier on arrival defeats the check.
+
+Both guests ran the same standalone Luau runner. The lab passes a validated duration from the runner to a native test activity. A simulated response supplies the deadline. The result establishes how the lab handles edits. It leaves notification policy, caller exceptions and service reconciliation after restart untested.
+
+Reproduce with the [guest instructions](../reading-lab/#run-on-a-disposable-phone). The following fingerprints identify the tested Android images.
+
+~~~text
+google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys
+~~~
 
 ## Device binding measurements
 

@@ -107,4 +107,6 @@ These hosts run trusted fixtures with ADB shell privileges. They do not provide 
 | Recognize a new gesture or add a native control | [The Android host](../luau/) and [platform workflow](../platform/) | Check gesture conflicts, lock state and recovery. |
 | Read information from another app | [Reader tests](../testing/) | Establish authorization, identity and freshness before displaying private data. |
 
+Run the [Reading lab](../reading-lab/) to see the difference between an edited default and a confirmed deadline. Its test service can deliver a cancelled request’s response while another request is pending.
+
 To implement the example in stages, follow [Port Reading to Android](../port-a-demo/). Start with a visible change in a disposable activity. Add gesture routing and notification policy separately so each failure has a clear owner.

@@ -10,6 +10,8 @@ nav_title: Port a demo
 
 Use Reading as a worked design exercise. The browser can show a warm reading screen. A real feature also needs to recognize the gesture, change notification policy, respect exceptions and recover after an edit. Implement those responsibilities independently.
 
+Try the [Reading lab](../reading-lab/) first. The standalone Android activity exercises edits, denial and recovery with a simulated service.
+
 ## Write the acceptance test first
 
 Take a saved request and one follow-up. Make the trigger, input, visible effect and protected behavior observable.

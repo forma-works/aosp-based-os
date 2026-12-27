@@ -59,6 +59,8 @@ The design calls for an isolated worker with time and memory limits. The host va
 
 For a timed change, the system needs to know when to end it and what to do if the owner changes the setting manually. A preview should explain those effects. A broken or stalled script should leave a built-in screen available so the owner can recover.
 
+The [Reading lab](../reading-lab/) exercises the duration and session lifecycle in a standalone activity. The existing runner evaluates a revision and a test driver passes its value to Android. The button handler is native.
+
 ## First experiment in Settings
 
 The first planned test is deliberately small. Can a developer change a button and its behavior without rebuilding Settings?
