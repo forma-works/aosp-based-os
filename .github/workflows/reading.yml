@@ -28,11 +28,13 @@ jobs:
       - name: Start an isolated Android 15 phone
         run: |
           image="system-images;android-35;google_apis;x86_64"
-          sdkmanager "$image" >/dev/null
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          sdkmanager "emulator" "$image" >/dev/null
           echo no | avdmanager create avd --name reading --package "$image" --device pixel_6
-          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          sudo chown "$USER" /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -avd reading -port 5554 -no-window -no-audio \
-            -no-snapshot -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/boot.log" 2>&1 &
+            -no-snapshot -no-boot-anim -gpu swiftshader > "$RUNNER_TEMP/boot.log" 2>&1 &
           timeout 150 adb -s emulator-5554 wait-for-device || { tail "$RUNNER_TEMP/boot.log"; exit 1; }
           timeout 150 bash -c 'until adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
           adb -s emulator-5554 shell input keyevent 82
@@ -42,7 +44,7 @@ jobs:
             --evidence "$RUNNER_TEMP/evidence"
       - name: Save synthetic screenshots and the session trace
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: reading-${{ github.sha }}
           path: ${{ runner.temp }}/evidence
