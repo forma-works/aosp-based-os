@@ -23,7 +23,7 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def exercise(serial, evidence, work):
+def exercise(serial, evidence, work, capture=False, rotate=False):
     adb = ["adb", "-s", serial]
     remote = "/data/local/tmp/reading-" + uuid.uuid4().hex
 
@@ -89,12 +89,34 @@ def exercise(serial, evidence, work):
     cache = Path.home() / ".cache/forma-luau-device"
     cache.mkdir(parents=True, exist_ok=True)
     installed = False
+    recorder = None
+    recording = remote + ".mp4"
+    def finish_recording():
+        nonlocal recorder
+        if recorder is None:
+            return
+        if recorder.poll() is None:
+            pid = shell("cat", remote + ".pid")
+            require(pid.isdecimal(), "Missing recorder process ID")
+            run(*adb, "shell", "kill", "-2", pid, check=False)
+        _, errors = recorder.communicate(timeout=20)
+        recorder = None
+        if errors:
+            print(errors.decode(errors="replace")[-500:])
+        run(*adb, "pull", recording, evidence / "reading.mp4")
+        require((evidence / "reading.mp4").stat().st_size > 10000, "Empty screen recording")
+
     try:
         deploy(cache, work, adb, remote)
         record("Runner " + sha256((work / "runner").read_bytes()).hexdigest())
         run(*adb, "install", apk)
         installed = True
         edit("twenty.luau", "20")
+        if capture:
+            recorder = subprocess.Popen(
+                [*adb, "shell", "-T", f"echo $$ > {remote}.pid; exec screenrecord "
+                 f"--size 720x1600 --bit-rate 4000000 --time-limit 150 {recording}"],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         _, controls = snapshot("initial", (0, 0, 0, 20), "Idle", "Saved")
         tap(controls, "Start")
         _, controls = snapshot("pending", (1, 20, 0, 20), "Pending: 20 min")
@@ -102,6 +124,22 @@ def exercise(serial, evidence, work):
         active, controls = snapshot("active", (1, 0, None, 20), "Active: 20 min")
         edit("thirty.luau", "30")
         _, controls = snapshot("edited", (1, 0, active[2], 30), "Active: 20 min", "Saved")
+        if rotate:
+            # Exercise Activity recreation on a disposable emulator with rotation initially unlocked.
+            require(shell("wm", "user-rotation").startswith("free"), "Expected free device rotation")
+            try:
+                for orientation in ("1", "0"):
+                    shell("wm", "user-rotation", "lock", orientation)
+                    time.sleep(1)
+                    _, controls = snapshot("rotate" + orientation, (1, 0, active[2], 30), "Active: 20 min")
+                    bounds = controls["Start"].get("bounds")
+                    record("rotation " + orientation + " Start " + bounds)
+                    if orientation == "1":
+                        sideways = bounds
+                    else:
+                        require(sideways != bounds, "No rotation observed")
+            finally:
+                shell("wm", "user-rotation", "free")
         launch("--es", "minutes", "121")
         _, controls = snapshot("invalid", (1, 0, active[2], 30), "Invalid edit")
         tap(controls, "Stop")
@@ -121,9 +159,33 @@ def exercise(serial, evidence, work):
         _, controls = snapshot("restored", (0, 0, 0, 30), "Idle")
         tap(controls, "Undo edit")
         snapshot("undo", (0, 0, 0, 20), "Idle", "Restored")
+        if capture:
+            time.sleep(1)
+            finish_recording()
+        # Sweep boundaries and realistic short and long reading sessions on the same APK.
+        for minutes in (1, 5, 10, 15, 25, 45, 60, 90, 119, 120):
+            launch("--es", "minutes", str(minutes))
+            _, controls = snapshot("duration-" + str(minutes), (0, 0, 0, minutes), "Idle", "Saved")
+        for value in ("0", "001", "1200", "ten"):
+            launch("--es", "minutes", value)
+            _, controls = snapshot("reject-" + value, (0, 0, 0, 120), "Idle", "Invalid edit")
+        tap(controls, "Start")
+        _, controls = snapshot("limit", (1, 120, 0, 120), "Pending: 120 min")
+        edit("twenty.luau", "20")
+        _, controls = snapshot("pending-edit", (1, 120, 0, 20), "Pending: 120 min", "Saved")
+        tap(controls, "Allow")
+        snapshot("pending-confirmed", (1, 0, None, 20), "Active: 120 min")
+        shell("am", "force-stop", PACKAGE)
+        launch()
+        snapshot("cold", (0, 0, 0, 20), "Idle")
         record("PASS")
     finally:
-        run(*adb, "shell", "rm", "-f", remote, remote + ".xml", check=False)
+        if recorder is not None:
+            try:
+                finish_recording()
+            except Exception as error:
+                print("Recording cleanup:", error, file=sys.stderr)
+        run(*adb, "shell", "rm", "-f", remote, remote + ".xml", recording, remote + ".pid", check=False)
         if installed:
             run(*adb, "uninstall", PACKAGE)
 
@@ -132,10 +194,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True)
     parser.add_argument("--evidence", required=True, type=Path)
+    parser.add_argument("--record", action="store_true", help="Record this synthetic screen only on a clean emulator")
+    parser.add_argument("--rotate", action="store_true", help="Check configuration changes on a disposable emulator")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         try:
-            exercise(args.serial, args.evidence, Path(work))
+            exercise(args.serial, args.evidence, Path(work), args.record, args.rotate)
         except subprocess.CalledProcessError as error:
             print(error.stdout, error.stderr, file=sys.stderr)
             raise

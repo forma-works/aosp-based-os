@@ -58,7 +58,9 @@ jobs:
           exit 1
       - name: Replay revision, denial and recovery on device
         run: |
-          python3 -B experiments/luau-device/reading/check.py --serial emulator-5554 \
+          adb -s emulator-5554 shell settings put system show_touches 1
+          adb -s emulator-5554 shell wm user-rotation free
+          python3 -B experiments/luau-device/reading/check.py --record --rotate --serial emulator-5554 \
             --evidence "$RUNNER_TEMP/evidence"
       - name: Save synthetic screenshots and the session trace
         if: always()

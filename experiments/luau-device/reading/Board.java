@@ -9,6 +9,7 @@ import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.ScrollView;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 
@@ -18,7 +19,13 @@ public final class Board extends Activity {
     private SharedPreferences prefs;
     private TextView next, status, feedback;
     private Button start;
-    private long lastCancelled;
+    // A configuration change keeps this local session. A process restart starts idle.
+    private static final class Session {
+        final Reading state;
+        long cancelled;
+        Session(Reading state) { this.state = state; }
+    }
+    private Session session;
     private final Runnable clock = this::refresh;
 
     private void refresh() {
@@ -51,28 +58,37 @@ public final class Board extends Activity {
         super.onCreate(saved);
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         prefs = getPreferences(MODE_PRIVATE);
-        state = new Reading(prefs.getInt("minutes", 20), prefs.getInt("previous", 20));
+        session = (Session) getLastNonConfigurationInstance();
+        if (session == null)
+            session = new Session(new Reading(prefs.getInt("minutes", 20), prefs.getInt("previous", 20)));
+        state = session.state;
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setGravity(Gravity.CENTER);
         layout.setPadding(48, 0, 48, 0);
-        label(layout, "Reading lab · Notifications unchanged");
+        TextView heading = label(layout, "Reading lab");
+        heading.setTextSize(34);
+        heading.setTextColor(0xff133c69);
+        label(layout, "Notifications unchanged").setTextSize(15);
         next = label(layout, "");
         status = label(layout, "");
+        status.setTextSize(26);
+        status.setTextColor(0xff165abc);
         feedback = label(layout, "Local preview");
+        feedback.setTextSize(15);
         start = button(layout, "Start", () -> {
             state.start();
             feedback.setText("Local preview");
         });
         button(layout, "Stop", () -> {
-            if (state.pending() != 0) lastCancelled = state.sequence();
+            if (state.pending() != 0) session.cancelled = state.sequence();
             state.stop();
         });
         button(layout, "Undo edit", () -> {
             state.undo();
             save("Restored");
         });
-        label(layout, "Simulated service");
+        label(layout, "Simulated service").setTextSize(15);
         button(layout, "Allow", () -> {
             long now = SystemClock.elapsedRealtime();
             state.reply(state.sequence(), now + state.pending() * 60000L, now);
@@ -85,11 +101,16 @@ public final class Board extends Activity {
         });
         button(layout, "Late reply", () -> {
             long now = SystemClock.elapsedRealtime();
-            state.reply(lastCancelled, now + 60000, now);
+            state.reply(session.cancelled, now + 60000, now);
         });
-        setContentView(layout);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.addView(layout);
+        setContentView(scroll);
         if (saved == null) applyEdit(getIntent());
     }
+
+    @Override public Object onRetainNonConfigurationInstance() { return session; }
 
     @Override public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
@@ -115,12 +136,14 @@ public final class Board extends Activity {
     private void render() {
         long now = SystemClock.elapsedRealtime();
         state.tick(now);
-        next.setText("Next: " + state.minutes() + " min");
+        String value = "Next: " + state.minutes() + " min";
+        if (!value.contentEquals(next.getText())) next.setText(value);
         start.setEnabled(state.pending() == 0 && state.deadline() == 0);
-        if (state.pending() > 0) status.setText("Pending: " + state.pending() + " min");
+        String text = "Idle";
+        if (state.pending() > 0) text = "Pending: " + state.pending() + " min";
         else if (state.deadline() > 0)
-            status.setText("Active: " + ((state.deadline() - now + 59999) / 60000) + " min");
-        else status.setText("Idle");
+            text = "Active: " + ((state.deadline() - now + 59999) / 60000) + " min";
+        if (!text.contentEquals(status.getText())) status.setText(text);
     }
 
     @Override public void dump(String prefix, FileDescriptor fd, PrintWriter writer, String[] args) {
