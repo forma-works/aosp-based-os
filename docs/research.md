@@ -13,6 +13,7 @@ Use these experiments to check a design assumption. Each result applies to its f
 
 | Design decision | Relevant evidence |
 | --- | --- |
+| Can the model change a chart without reading the purchases? | [Expense tracker](../spending/) and [language and device checks](#expense-tracker-checks) |
 | Can a layout change without losing taps? | [Home lab](../home-lab/) and [device evidence](#home-screen-checks) |
 | Can a saved edit move an active deadline? | [Reading lab](../reading-lab/) and [device evidence](#reading-session-checks) |
 | Bind a value or transform existing text? | [Compare three Luau APIs](../choosing-an-api/) |
@@ -20,6 +21,53 @@ Use these experiments to check a design assumption. Each result applies to its f
 | Identify a panel across app updates | [Independent apps](../independent-apps/) and [duplicate group names](../two-spaces/) |
 | Change the script or expand host authority? | [Capability boundaries](../capability-boundary/) |
 | Trust a label or wait for fresh data? | [Reader invariants](../discovering-invariants/) and [chat readiness](../chat-readiness/) |
+
+## Expense tracker checks
+
+Use the [expense tracker guide](../spending/) to reproduce the conversation. The tests on December 27, 2026 cover three distinct questions. The native code stayed the same between the [initial typed actions](https://github.com/forma-works/aosp-based-os/tree/dcf7ce7973c787d3cc20fca2baa8fd5737a7545e/experiments/luau-device) and the [revised model instructions](https://github.com/forma-works/aosp-based-os/tree/72b4aa76fbb76e42b442afe2634d2b3a62a2e312/experiments/luau-device).
+
+### Can a generated chart work on Android?
+
+The [Android 15 conversation](https://github.com/forma-works/aosp-based-os/actions/runs/52173141556/job/161332734001) used Qwen3 4B Q4_K_M on the Linux test host. It took 18.23 seconds to propose a peso chart and 6.67 seconds to switch it to euros, group by payment and add Lodging. These timings describe one host run. The model ran outside Android. The screenshots in the guide come from this run. The [repeat with revised model instructions](https://github.com/forma-works/aosp-based-os/actions/runs/52174669195/job/161337708254) produced identical operations in 15.75 and 3.22 seconds. These two samples do not establish a performance improvement.
+
+The second request contained the layout and the request text. The check looked for accidental inclusion of the two test amounts, total and rate. Android computed EUR 3.00 using a manually entered sample rate. After another purchase and a restart, undoing the layout restored the original grouping with ARS 5,250. The test compared the saved expense file byte for byte before and after that undo. Removing the last purchase separately restored the earlier file with ARS 4,500.
+
+### Do the controls work independently of the model?
+
+[Android 15](https://github.com/forma-works/aosp-based-os/actions/runs/52174669158/job/161337708373) and [Android 17](https://github.com/forma-works/aosp-based-os/actions/runs/52174669158/job/161337708167) each passed 30 screen checks with fixed replies. The 12 new checks cover spending, including removal and restoration of the chart and a deliberately truncated expense file. The damaged file stayed intact, expense input was unavailable and the launcher kept Apps and Settings accessible. Both runs used disposable x86_64 emulators. Physical phones and Cuttlefish remain untested for this feature.
+
+The host tests compare the sum of payment, category and daily subtotals to the total at every list length from 1 to 250. This gives 750 checks of the grouping arithmetic. Separate examples check rounding, invalid amounts, archived categories and persistence. The [offline bridge checks](../spending/#check-the-recorded-scores-offline) cover 8,640 report edits, including accented labels that share the same spelling after normalization.
+
+### How often does the model propose the right edit?
+
+The [benchmark](../spending/#evaluate-a-change-to-the-author) gives each phrasing a fresh context. It tests the proposed edit before rendering. An empty proposal passes when the request is unsupported or ambiguous. It cannot tell us whether the model recognized the limitation or simply produced no change.
+
+The [first attempt](https://github.com/forma-works/aosp-based-os/actions/runs/52172762637) asked the model to write the complete operation list. It sometimes copied schema placeholders into category definitions. [Android rejected one such reply](https://github.com/forma-works/aosp-based-os/actions/runs/52172469746). The benchmark stopped after three errors and only 4 of its 44 completed trials matched. A smaller response with named fields let the bridge preserve IDs and existing categories. This scored 25 on the same 44 prompts. The first run provides no evidence for the remaining 56.
+
+The [first full run](https://github.com/forma-works/aosp-based-os/actions/runs/52173141555) scored 59 of 100. It correctly handled all 20 requests for grouping, currency, combined changes or an extra category, but returned no proposed edit for all 16 requests to create other card types. A model can follow the JSON format while misunderstanding the request.
+
+The [next run](https://github.com/forma-works/aosp-based-os/actions/runs/52174669166) included examples of every supported action in the instructions. The layout came before the request in the model input. The model weights, 100 requests and scoring rules stayed fixed. Both runs used synthetic requests written for development. They cannot estimate the success rate for new users.
+
+| Measure | Initial typed actions | Revised instructions |
+| --- | ---: | ---: |
+| Create a card | 9 / 28 | 28 / 28 |
+| Edit a layout | 25 / 40 | 40 / 40 |
+| Return no edit when required | 25 / 32 | 23 / 32 |
+| **Overall** | **59 / 100** | **91 / 100** |
+| English | 30 / 50 | 44 / 50 |
+| Argentine Spanish | 29 / 50 | 47 / 50 |
+
+**Look at the five regressions.** The higher total hides two new guesses about ambiguous moves, two attempts to add a category instead of declining a second list and one invalid reply. The [offline comparison](../spending/#check-the-recorded-scores-offline) lists all 37 gains and five losses. All nine misses in the revised run were requests that should have produced no proposal.
+
+| Request type | Failure in the revised run | Cases |
+| --- | --- | ---: |
+| Record a taxi purchase | Suggested a different chart | 2 |
+| Change the theme and send a message | Proposed just the theme | 2 |
+| Remove a clock and pay a bill | Produced a validation error | 1 |
+| Create an independent list | Added a category to the existing list | 2 |
+| Move an unspecified item | Guessed which card should go first | 2 |
+
+These are model evaluations. The benchmark never saves an edit or interacts with a phone. In the launcher a valid proposal needs approval. A validation error leaves the layout unchanged. The model has no operation for sending messages, paying bills or adding a transaction. Keep preview mandatory. When testing clarification, include new ambiguous requests and compare the no-edit results separately from supported edits.
 
 ## Home screen checks
 

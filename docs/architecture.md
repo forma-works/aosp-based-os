@@ -104,6 +104,12 @@ The [Home lab](../home-lab/) implements a small version of the edit loop. An aut
 
 A counter has an ID, a label, a goal and a live value. A goal edit carries the same ID. Only Android can attach the current count to it. Undo restores the previous goal and keeps intervening taps. This separation also keeps checkbox values out of the model context. Apps, Settings, review and recovery are host controls outside the editable layout.
 
+## Keep records outside the editable layout
+
+The [expense tracker](../spending/) adds a harder case. An entry must survive even if the person removes the entire chart. The layout holds a view of one local list. The launcher owns the list and the rate separately. Changing a grouping or undoing a layout only changes how Android presents that list. Removing an expense requires a separate confirmation.
+
+The local author returns one action with named fields. Host code preserves unrelated settings and assigns stable identifiers. The Luau composition script receives the resulting public edits. Android validates its output independently and activates it only after Save. This limits what an incorrect model response can do. A valid proposal can still misunderstand a person, which is why the lab tests model replies and device behavior separately.
+
 ## Where to make a change
 
 | If the requirement changes… | Start in… | Verify… |

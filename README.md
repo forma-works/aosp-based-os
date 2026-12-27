@@ -16,6 +16,7 @@ The proposed design separates authoring from execution. A model helps the owner 
 | Run a script on a guest | [Luau runner](docs/device-model.md) | Match Android's model value |
 | Add a host function | [Binding tutorial](docs/extend.md) | Compare with an independent Android read and reject invalid calls |
 | Change a visible label | [UI fixture](docs/visible-change.md) | Check both labels and reset |
+| Run a local model with Android | [Expense tracker](docs/spending.md) | Create a chart, refine the grouping and verify the original entries |
 | Build a customizable launcher | [Home lab](docs/home-lab.md) | Preview a dashboard, change its goal and undo without losing progress |
 | Test an edit during a session | [Reading lab](docs/reading-lab.md) | Compare the active deadline, next duration and a cancelled reply |
 | Move a demo to Android | [Port Reading](docs/port-a-demo.md) | Separate presentation, input, authority and recovery |

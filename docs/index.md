@@ -31,6 +31,7 @@ A successful exit means the recorded observations satisfy the audit. Open `exper
 
 | I want to… | Start here | Check the result |
 | --- | --- | --- |
+| Create a local expense tracker | [Expense tracker](spending/) | Compare the cash and card subtotals after a follow-up |
 | Build a customizable home screen | [Home lab](home-lab/) | Check preview, local taps, restart and undo |
 | Run a Luau script on Android | [Read a device value](device-model/) | Compare raw bytes with Android |
 | Change text on a real screen | [Edit a label](visible-change/) | Match the new title and unchanged detail, then reset |

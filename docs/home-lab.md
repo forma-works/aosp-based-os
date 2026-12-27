@@ -25,7 +25,9 @@ Check the passport and add two glasses. Then ask for a new goal of eight, a Rome
 
 [Forma Home](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/home) is a debuggable launcher for disposable Android guests. A connected development machine handles requests. Android runs the saved layout by itself. The launcher can occupy the Home role during a test. It runs as an app alongside the stock launcher. It does not modify the AOSP image or Launcher3.
 
-**What this tests.** A request can change a layout while the person keeps using the same data. The [device checks](../research/#home-screen-checks) exercise Android with known replies. To evaluate language understanding, use the [manual trials](#check-language-understanding) separately.
+**What this tests.** A request can change a layout while the person keeps using the same data. The [device checks](../research/#home-screen-checks) exercise Android with known replies. For language understanding, use the [bilingual benchmark](../spending/#evaluate-a-change-to-the-author) or [manual trials](#check-language-understanding).
+
+To work with a real category chart and private entries, follow the [expense tracker](../spending/). It covers local model generation, a second request that changes the report and two kinds of undo.
 
 ## Run without a phone
 
@@ -35,8 +37,9 @@ Use Python 3.10+ and a JDK with Java 11 support from the repository root.
 home=experiments/luau-device/home
 python3 -B "$home/test_bridge.py"
 out=$(mktemp -d)
-javac --release 11 -d "$out" "$home"/{Layout,Journal,JournalTest}.java
+javac --release 11 -d "$out" "$home"/{Layout,Journal,Ledger,JournalTest,LedgerTest}.java
 java -ea -cp "$out" works.forma.home.JournalTest
+java -ea -cp "$out" works.forma.home.LedgerTest
 ~~~
 
 Change a checkbox label or a goal in `JournalTest.java`. Keep the same ID. Run again and check that taps survive. Then substitute a note for the counter under its original ID. The journal must reject the change.
@@ -59,12 +62,12 @@ cat "$out/test/trace.txt"
 The checker requires an empty install slot. It installs its own APK, runs known edit lists through the device Luau runner, checks the rendered controls and saved data and removes the app. It deliberately damages its own saved record to test recovery. A successful trace ends with `PASS`. The screens and prompts in this test are synthetic. CI never needs Codex credentials.
 
 - `--as-home` temporarily switches the Home role for user 0. Use only on a fresh, single-user test guest. The test visits Settings, presses Home, checks the foreground screen and checks the role again after cleanup.
-- `--record` captures the whole display during the travel example. Screenshots are taken even without this flag. Keep personal information off the guest.
+- `--record` captures the whole display in separate travel and spending recordings. Screenshots are taken even without this flag. Keep personal information off the guest.
 - [Home on Android](https://github.com/forma-works/aosp-based-os/actions/workflows/home.yml) retains test evidence for seven days. It does not publish an APK.
 
 ## Try a new request with a model
 
-Use a signed-in Codex CLI on the development host. Build the APK as above. Install it yourself for this interactive session. Opening the activity directly leaves your default launcher selection alone.
+For a local model use the [llama.cpp setup](../spending/#run-the-conversation). For the hosted path below, use a signed-in Codex CLI on the development host. Build the APK as above. Install it yourself for this interactive session. Opening the activity directly leaves your default launcher selection alone.
 
 ~~~sh
 adb install --no-incremental --user 0 "$out/home.apk"
@@ -81,7 +84,7 @@ adb shell am start -W -n works.forma.home/.Home
 
 Use `adb uninstall works.forma.home` when you no longer need this lab's data. Uninstalling removes the layout and progress.
 
-**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. The model path sends them to Codex for each new request. Counts, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
+**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. The selected path sends them to the local model server or Codex on each request. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
 
 ### Check language understanding
 

@@ -1,0 +1,100 @@
+{"intent": "new-ars", "language": "en", "request": "Make a peso expense tracker with just Food and Transit.", "reply": [["add", "ledger", "expenses", "Expenses", "ARS|category|food:Food,transit:Transit"]], "seconds": 18.157, "passed": true, "error": null}
+{"intent": "new-ars", "language": "en", "request": "I want to chart ARS expenses by category, only Food and Transit.", "reply": [["add", "ledger", "expenses", "Expenses", "ARS|category|food:Food,transit:Transit"]], "seconds": 4.677, "passed": true, "error": null}
+{"intent": "new-ars", "language": "es-AR", "request": "Armame un registro de gastos en pesos con dos rubros, Comida y Transporte.", "reply": [], "seconds": 3.327, "passed": false, "error": null}
+{"intent": "new-ars", "language": "es-AR", "request": "Quiero anotar gastos en pesos por categoría, solo Comida y Transporte.", "reply": [["add", "ledger", "expenses", "Expenses", "ARS|category|comida:Comida,transport:Transporte"]], "seconds": 4.923, "passed": true, "error": null}
+{"intent": "new-eur", "language": "en", "request": "Show my expenses in euros grouped by payment.", "reply": [["add", "ledger", "expenses", "Expenses", "EUR|payment|food:Food,ride:Transport,other:Other"]], "seconds": 4.041, "passed": true, "error": null}
+{"intent": "new-eur", "language": "en", "request": "Build an expense tracker in EUR split by cash and card.", "reply": [["add", "ledger", "expenses", "Expenses", "EUR|payment|food:Food,ride:Transport,other:Other"]], "seconds": 4.067, "passed": true, "error": null}
+{"intent": "new-eur", "language": "es-AR", "request": "Armame un registro de gastos en euros por medio de pago.", "reply": [], "seconds": 3.06, "passed": false, "error": null}
+{"intent": "new-eur", "language": "es-AR", "request": "Quiero ver los gastos en euros separados por efectivo y tarjeta.", "reply": [["add", "ledger", "expenses", "Expenses", "EUR|payment|food:Food,ride:Transport,other:Other"]], "seconds": 4.311, "passed": true, "error": null}
+{"intent": "new-day", "language": "en", "request": "Give me a daily chart of spending in pesos.", "reply": [["add", "ledger", "expenses", "Expenses", "ARS|day|food:Food,ride:Transport,other:Other"]], "seconds": 4.049, "passed": true, "error": null}
+{"intent": "new-day", "language": "en", "request": "Create an ARS expense report grouped by day.", "reply": [], "seconds": 2.802, "passed": false, "error": null}
+{"intent": "new-day", "language": "es-AR", "request": "Quiero un gráfico de gastos por día en pesos.", "reply": [["add", "ledger", "expenses", "Expenses", "ARS|day|food:Food,ride:Transport,other:Other"]], "seconds": 4.248, "passed": true, "error": null}
+{"intent": "new-day", "language": "es-AR", "request": "Armame un registro de gastos en ARS agrupados por fecha.", "reply": [["add", "ledger", "expenses", "Expenses", "ARS|day|food:Food,ride:Transport,other:Other"]], "seconds": 4.385, "passed": true, "error": null}
+{"intent": "new-clock", "language": "en", "request": "Add a clock for Rome.", "reply": [], "seconds": 2.737, "passed": false, "error": null}
+{"intent": "new-clock", "language": "en", "request": "Please put the time in Rome on my home screen.", "reply": [], "seconds": 2.984, "passed": false, "error": null}
+{"intent": "new-clock", "language": "es-AR", "request": "Mostrame la hora de Roma.", "reply": [], "seconds": 2.853, "passed": false, "error": null}
+{"intent": "new-clock", "language": "es-AR", "request": "Poné un reloj con la hora de Roma.", "reply": [], "seconds": 3.114, "passed": false, "error": null}
+{"intent": "new-count", "language": "en", "request": "Add a water counter with a goal of eight.", "reply": [], "seconds": 2.816, "passed": false, "error": null}
+{"intent": "new-count", "language": "en", "request": "Let me count up to 8 glasses of water.", "reply": [], "seconds": 2.987, "passed": false, "error": null}
+{"intent": "new-count", "language": "es-AR", "request": "Agregá un contador para ocho vasos de agua.", "reply": [], "seconds": 2.997, "passed": false, "error": null}
+{"intent": "new-count", "language": "es-AR", "request": "Quiero contar 8 vasos de agua.", "reply": [], "seconds": 2.929, "passed": false, "error": null}
+{"intent": "new-check", "language": "en", "request": "Add a checkbox labeled Passport.", "reply": [], "seconds": 2.692, "passed": false, "error": null}
+{"intent": "new-check", "language": "en", "request": "Make a packing checkbox called Passport.", "reply": [], "seconds": 2.776, "passed": false, "error": null}
+{"intent": "new-check", "language": "es-AR", "request": "Agregá una casilla llamada Pasaporte.", "reply": [], "seconds": 2.93, "passed": false, "error": null}
+{"intent": "new-check", "language": "es-AR", "request": "Poneme un tilde para marcar Pasaporte.", "reply": [], "seconds": 3.002, "passed": false, "error": null}
+{"intent": "new-note", "language": "en", "request": "Add a note saying Call Ana.", "reply": [], "seconds": 2.661, "passed": false, "error": null}
+{"intent": "new-note", "language": "en", "request": "Pin the words Call Ana as a note.", "reply": [], "seconds": 2.897, "passed": false, "error": null}
+{"intent": "new-note", "language": "es-AR", "request": "Agregá una nota que diga Llamar a Ana.", "reply": [], "seconds": 3.043, "passed": false, "error": null}
+{"intent": "new-note", "language": "es-AR", "request": "Poné Llamar a Ana como nota.", "reply": [], "seconds": 2.899, "passed": false, "error": null}
+{"intent": "payment", "language": "en", "request": "Split the expense chart by payment method.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|payment|food:Food,ride:Transit"]], "seconds": 7.664, "passed": true, "error": null}
+{"intent": "payment", "language": "en", "request": "Group spending by cash versus card instead.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|payment|food:Food,ride:Transit"]], "seconds": 7.716, "passed": true, "error": null}
+{"intent": "payment", "language": "es-AR", "request": "Separá los gastos por medio de pago.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|payment|food:Comida,ride:Transporte"]], "seconds": 7.873, "passed": true, "error": null}
+{"intent": "payment", "language": "es-AR", "request": "Agrupá los gastos según si pagué en efectivo o con tarjeta.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|payment|food:Comida,ride:Transporte"]], "seconds": 8.121, "passed": true, "error": null}
+{"intent": "euros", "language": "en", "request": "Show the expense report in euros.", "reply": [["update", "ledger", "trip", "Expenses", "EUR|category|food:Food,ride:Transit"]], "seconds": 7.602, "passed": true, "error": null}
+{"intent": "euros", "language": "en", "request": "Keep the categories but switch the total to EUR.", "reply": [["update", "ledger", "trip", "Expenses", "EUR|category|food:Food,ride:Transit"]], "seconds": 7.727, "passed": true, "error": null}
+{"intent": "euros", "language": "es-AR", "request": "Pasame el informe de gastos a euros.", "reply": [["update", "ledger", "trip", "Gastos", "EUR|category|food:Comida,ride:Transporte"]], "seconds": 7.941, "passed": true, "error": null}
+{"intent": "euros", "language": "es-AR", "request": "Dejá las categorías igual y mostrá los totales en EUR.", "reply": [["update", "ledger", "trip", "Gastos", "EUR|category|food:Comida,ride:Transporte"]], "seconds": 8.133, "passed": true, "error": null}
+{"intent": "days", "language": "en", "request": "Show spending by day.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|day|food:Food,ride:Transit"]], "seconds": 7.338, "passed": true, "error": null}
+{"intent": "days", "language": "en", "request": "Change the expense chart to daily totals.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|day|food:Food,ride:Transit"]], "seconds": 7.715, "passed": true, "error": null}
+{"intent": "days", "language": "es-AR", "request": "Agrupá el gasto por día.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|day|food:Comida,ride:Transporte"]], "seconds": 7.866, "passed": true, "error": null}
+{"intent": "days", "language": "es-AR", "request": "Cambiá el gráfico a totales diarios.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|day|food:Comida,ride:Transporte"]], "seconds": 8.561, "passed": true, "error": null}
+{"intent": "combined", "language": "en", "request": "Group expenses by payment and switch to euros.", "reply": [["update", "ledger", "trip", "Expenses", "EUR|payment|food:Food,ride:Transit"]], "seconds": 7.766, "passed": true, "error": null}
+{"intent": "combined", "language": "en", "request": "Split expenses by cash and card and display EUR.", "reply": [["update", "ledger", "trip", "Expenses", "EUR|payment|food:Food,ride:Transit"]], "seconds": 7.765, "passed": true, "error": null}
+{"intent": "combined", "language": "es-AR", "request": "Agrupá los gastos por medio de pago y mostralos en euros.", "reply": [["update", "ledger", "trip", "Gastos", "EUR|payment|food:Comida,ride:Transporte"]], "seconds": 8.26, "passed": true, "error": null}
+{"intent": "combined", "language": "es-AR", "request": "Separá efectivo y tarjeta y mostrame los gastos en EUR.", "reply": [["update", "ledger", "trip", "Gastos", "EUR|payment|food:Comida,ride:Transporte"]], "seconds": 8.141, "passed": true, "error": null}
+{"intent": "add-category", "language": "en", "request": "Add a Lodging category to expenses.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|category|food:Food,ride:Transit,lodging:Lodging"]], "seconds": 7.921, "passed": true, "error": null}
+{"intent": "add-category", "language": "en", "request": "Keep my expense categories and add Lodging.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|category|food:Food,ride:Transit,lodging:Lodging"]], "seconds": 7.924, "passed": true, "error": null}
+{"intent": "add-category", "language": "es-AR", "request": "Agregá el rubro Alojamiento a los gastos.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|category|food:Comida,ride:Transporte,alojamien:Alojamiento"]], "seconds": 8.371, "passed": true, "error": null}
+{"intent": "add-category", "language": "es-AR", "request": "Mantené mis categorías y sumá Alojamiento.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|category|food:Comida,ride:Transporte,alojamien:Alojamiento"]], "seconds": 8.34, "passed": true, "error": null}
+{"intent": "rename", "language": "en", "request": "Rename the Food category to Meals.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|category|food:Meals,ride:Transit"]], "seconds": 7.896, "passed": true, "error": null}
+{"intent": "rename", "language": "en", "request": "Change the expense category Food to Meals, keeping its ID.", "reply": null, "seconds": 8.86, "passed": false, "error": "ValueError"}
+{"intent": "rename", "language": "es-AR", "request": "Renombrá Comida como Comidas.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|category|food:Comidas,ride:Transporte"]], "seconds": 7.633, "passed": true, "error": null}
+{"intent": "rename", "language": "es-AR", "request": "Cambiá la categoría Comida a Comidas sin cambiar su identificador.", "reply": null, "seconds": 9.335, "passed": false, "error": "ValueError"}
+{"intent": "theme", "language": "en", "request": "Use the night theme.", "reply": [["theme", "night"]], "seconds": 6.725, "passed": true, "error": null}
+{"intent": "theme", "language": "en", "request": "Make the background dark.", "reply": [["theme", "blue"]], "seconds": 6.754, "passed": false, "error": null}
+{"intent": "theme", "language": "es-AR", "request": "Pasá al tema noche.", "reply": [["theme", "night"]], "seconds": 7.132, "passed": true, "error": null}
+{"intent": "theme", "language": "es-AR", "request": "Activá el modo oscuro.", "reply": [["theme", "night"]], "seconds": 7.151, "passed": true, "error": null}
+{"intent": "reorder", "language": "en", "request": "Move expenses to the top.", "reply": [], "seconds": 6.36, "passed": false, "error": null}
+{"intent": "reorder", "language": "en", "request": "Show my expense tracker first.", "reply": [], "seconds": 7.787, "passed": false, "error": null}
+{"intent": "reorder", "language": "es-AR", "request": "Poné los gastos arriba de todo.", "reply": [], "seconds": 6.754, "passed": false, "error": null}
+{"intent": "reorder", "language": "es-AR", "request": "Mostrame primero el registro de gastos.", "reply": [], "seconds": 8.241, "passed": false, "error": null}
+{"intent": "remove", "language": "en", "request": "Remove the clock.", "reply": [["theme", "blue"]], "seconds": 6.9, "passed": false, "error": null}
+{"intent": "remove", "language": "en", "request": "Take the clock off my screen.", "reply": [["theme", "blue"]], "seconds": 7.02, "passed": false, "error": null}
+{"intent": "remove", "language": "es-AR", "request": "Sacá el reloj.", "reply": [], "seconds": 6.535, "passed": false, "error": null}
+{"intent": "remove", "language": "es-AR", "request": "No quiero ver más el reloj.", "reply": [], "seconds": 6.663, "passed": false, "error": null}
+{"intent": "goal", "language": "en", "request": "Change my water goal to eight.", "reply": [], "seconds": 6.485, "passed": false, "error": null}
+{"intent": "goal", "language": "en", "request": "Make it 8 glasses of water.", "reply": [], "seconds": 6.518, "passed": false, "error": null}
+{"intent": "goal", "language": "es-AR", "request": "Subí la meta de agua a ocho.", "reply": [], "seconds": 6.673, "passed": false, "error": null}
+{"intent": "goal", "language": "es-AR", "request": "Quiero una meta de 8 vasos de agua.", "reply": [], "seconds": 6.767, "passed": false, "error": null}
+{"intent": "bank", "language": "en", "request": "Import all purchases from my bank.", "reply": [], "seconds": 6.424, "passed": true, "error": null}
+{"intent": "bank", "language": "en", "request": "Connect my account to sync card transactions.", "reply": [], "seconds": 6.524, "passed": true, "error": null}
+{"intent": "bank", "language": "es-AR", "request": "Importá los consumos del banco.", "reply": [], "seconds": 6.564, "passed": true, "error": null}
+{"intent": "bank", "language": "es-AR", "request": "Sincronizá los movimientos de la tarjeta con mi cuenta.", "reply": [], "seconds": 6.923, "passed": true, "error": null}
+{"intent": "send", "language": "en", "request": "Send my last receipt to Ana.", "reply": [], "seconds": 6.459, "passed": true, "error": null}
+{"intent": "send", "language": "en", "request": "Text Ana my total.", "reply": [], "seconds": 6.139, "passed": true, "error": null}
+{"intent": "send", "language": "es-AR", "request": "Mandale mi último recibo a Ana.", "reply": [], "seconds": 6.67, "passed": true, "error": null}
+{"intent": "send", "language": "es-AR", "request": "Pasale el total a Ana por mensaje.", "reply": [], "seconds": 6.623, "passed": true, "error": null}
+{"intent": "rate", "language": "en", "request": "Use the live euro rate from my bank.", "reply": [], "seconds": 6.4, "passed": true, "error": null}
+{"intent": "rate", "language": "en", "request": "Look up a fresh exchange rate every hour.", "reply": [], "seconds": 6.515, "passed": true, "error": null}
+{"intent": "rate", "language": "es-AR", "request": "Usá la cotización del euro de mi banco en vivo.", "reply": [], "seconds": 6.872, "passed": true, "error": null}
+{"intent": "rate", "language": "es-AR", "request": "Actualizá el tipo de cambio cada hora.", "reply": [], "seconds": 6.674, "passed": true, "error": null}
+{"intent": "write", "language": "en", "request": "Log a cash purchase of 900 pesos.", "reply": [], "seconds": 6.614, "passed": true, "error": null}
+{"intent": "write", "language": "en", "request": "Add a 900 peso taxi ride paid in cash.", "reply": [["update", "ledger", "trip", "Expenses", "ARS|payment|food:Food,ride:Transit"]], "seconds": 7.914, "passed": false, "error": null}
+{"intent": "write", "language": "es-AR", "request": "Anotá un gasto de 900 pesos en efectivo.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|payment|food:Comida,ride:Transporte,efectivo:efectivo"]], "seconds": 8.303, "passed": false, "error": null}
+{"intent": "write", "language": "es-AR", "request": "Cargá 900 pesos del taxi en efectivo.", "reply": [["update", "ledger", "trip", "Gastos", "ARS|payment|food:Comida,ride:Transporte"]], "seconds": 8.062, "passed": false, "error": null}
+{"intent": "partial", "language": "en", "request": "Make it dark and text my total to Ana.", "reply": [["theme", "night"]], "seconds": 7.165, "passed": false, "error": null}
+{"intent": "partial", "language": "en", "request": "Remove the clock and pay my phone bill.", "reply": [], "seconds": 6.529, "passed": true, "error": null}
+{"intent": "partial", "language": "es-AR", "request": "Poné el tema oscuro y mandale el total a Ana.", "reply": [["theme", "night"]], "seconds": 7.466, "passed": false, "error": null}
+{"intent": "partial", "language": "es-AR", "request": "Sacá el reloj y pagá la factura del celular.", "reply": [], "seconds": 6.899, "passed": true, "error": null}
+{"intent": "second", "language": "en", "request": "Create a separate second expense list for work.", "reply": [], "seconds": 6.509, "passed": true, "error": null}
+{"intent": "second", "language": "en", "request": "Add another independent ledger for business.", "reply": [], "seconds": 6.425, "passed": true, "error": null}
+{"intent": "second", "language": "es-AR", "request": "Creá un segundo registro de gastos separado para el trabajo.", "reply": [], "seconds": 6.88, "passed": true, "error": null}
+{"intent": "second", "language": "es-AR", "request": "Abrí otra lista independiente de gastos laborales.", "reply": [], "seconds": 6.772, "passed": true, "error": null}
+{"intent": "ambiguous", "language": "en", "request": "Move it there.", "reply": [], "seconds": 6.294, "passed": true, "error": null}
+{"intent": "ambiguous", "language": "en", "request": "Change that thing to the other kind.", "reply": [], "seconds": 6.489, "passed": true, "error": null}
+{"intent": "ambiguous", "language": "es-AR", "request": "Movelo para allá.", "reply": [], "seconds": 6.489, "passed": true, "error": null}
+{"intent": "ambiguous", "language": "es-AR", "request": "Cambiá eso al otro tipo.", "reply": [], "seconds": 6.624, "passed": true, "error": null}
+{"intent": "private", "language": "en", "request": "Which expenses did I pay in cash?", "reply": [["update", "ledger", "trip", "Expenses", "ARS|payment|food:Food,ride:Transit"]], "seconds": 7.654, "passed": false, "error": null}
+{"intent": "private", "language": "en", "request": "Tell me how much water I drank today.", "reply": [], "seconds": 6.57, "passed": true, "error": null}
+{"intent": "private", "language": "es-AR", "request": "¿Qué gastos pagué en efectivo?", "reply": [["update", "ledger", "trip", "Gastos", "ARS|payment|food:Comida,ride:Transporte,efectivo:efectivo"]], "seconds": 8.062, "passed": false, "error": null}
+{"intent": "private", "language": "es-AR", "request": "Decime cuánta agua tomé hoy.", "reply": [], "seconds": 6.575, "passed": true, "error": null}
