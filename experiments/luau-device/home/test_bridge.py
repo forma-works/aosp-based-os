@@ -30,6 +30,22 @@ class AuthorTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bridge.parse_request(raw)
 
+    def test_private_journal_is_rejected_before_authoring(self):
+        guest = object.__new__(bridge.Guest)
+        data = b'23fa0ed8-7f10-43a6-ba8c-96caa476d1dc\nChange goal\nv1\tmint\tToday'
+        counter = b'\ncount\twater\tAgua\t6'
+        check = b'\ncheck\tbag\tMochila\t-'
+        bridge.parse_request(data + counter + check)
+        for extra in [counter + b'\t3', check + b'\t1', b'\n\nv1\tblue\tYesterday',
+                      b'\napp\tprivate\tItem\t-', counter * 9]:
+            with self.subTest(extra=extra):
+                guest.shell = Mock(return_value=data + extra)
+                author = Mock()
+                with self.assertRaises(ValueError):
+                    guest.respond("unused", author)
+                author.assert_not_called()
+                guest.shell.assert_called_once_with("run-as", bridge.PACKAGE, "cat", "files/ask")
+
     def test_cancel_before_inference(self):
         guest = object.__new__(bridge.Guest)
         guest.pending = lambda: None

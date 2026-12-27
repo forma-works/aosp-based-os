@@ -23,7 +23,7 @@ sed -i '/^disk.dataPartition.size[[:space:]]*=/d' "$config"
 echo 'disk.dataPartition.size=4G' >> "$config"
 adb start-server
 "$ANDROID_HOME/emulator/emulator" -avd forma_lab -port 5554 -no-window -no-audio \
-  -partition-size 4096 -no-snapshot -no-boot-anim -gpu swiftshader > "$RUNNER_TEMP/boot.log" 2>&1 &
+  -memory 3072 -partition-size 4096 -no-snapshot -no-boot-anim -gpu swiftshader > "$RUNNER_TEMP/boot.log" 2>&1 &
 pid=$!
 trap 'tail -60 "$RUNNER_TEMP/boot.log"' ERR
 for i in {1..120}; do
@@ -37,11 +37,23 @@ for i in {1..120}; do
     "${phone[@]}" df -h /data
     # sys.boot_completed can precede SDK setup handing HOME to the stock
     # launcher. Require a responsive, focused launcher before changing roles.
-    for attempt in {1..45}; do
-      holder=$("${phone[@]}" cmd role get-role-holders --user 0 android.app.role.HOME)
+    stable=""
+    deadline=$((SECONDS+150))
+    while (( SECONDS < deadline )); do
+      # Services may restart during first boot. Do not retain a stale XML
+      # dump across restarts, or assign Home until the framework settles.
+      holder=$("${phone[@]}" cmd role get-role-holders --user 0 android.app.role.HOME || true)
+      server=$("${phone[@]}" pidof system_server || true)
+      if [[ -z "$server" || "$server:$holder" != "$stable" ]]; then
+        stable="$server:$holder"
+        echo "Waiting for stable Android services ($stable)"
+        sleep 5
+        continue
+      fi
       case "$holder" in
         com.google.android.apps.nexuslauncher|com.android.launcher3)
           if "${phone[@]}" dumpsys window | grep 'mCurrentFocus=' | grep -F "$holder/" &&
+             "${phone[@]}" rm -f /data/local/tmp/boot.xml &&
              "${phone[@]}" uiautomator dump /data/local/tmp/boot.xml &&
              "${phone[@]}" cat /data/local/tmp/boot.xml | grep -F "package=\"$holder\"" >/dev/null; then
             "${phone[@]}" rm -f /data/local/tmp/boot.xml
@@ -53,6 +65,8 @@ for i in {1..120}; do
     done
     echo "Stock launcher not ready: $holder"
     "${phone[@]}" dumpsys window | grep 'mCurrentFocus=' || true
+    "${phone[@]}" logcat -b crash -d -t 40 || true
+    "${phone[@]}" df -h /data || true
     exit 1
   fi
   sleep 2

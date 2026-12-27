@@ -30,7 +30,14 @@ def parse_request(data):
     ticket, prompt, source = data.decode("utf-8").split("\n", 2)
     if str(uuid.UUID(ticket)) != ticket or not 1 <= len(prompt) <= 240:
         raise ValueError("Invalid request")
-    return ticket, prompt, [line.split("\t") for line in source.split("\n")]
+    # Reject a private journal record before it can reach any author. Even
+    # a well-formed saved card has a fifth field containing its live value.
+    layout = [line.split("\t") for line in source.split("\n")]
+    if (len(layout) > 9 or len(layout[0]) != 3 or layout[0][0] != "v1"
+            or any(len(card) != 4 or card[0] not in ("check", "note", "clock", "count")
+                   for card in layout[1:])):
+        raise ValueError("Expected a single public layout without progress")
+    return ticket, prompt, layout
 
 
 def literal(value):
