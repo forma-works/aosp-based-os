@@ -42,3 +42,20 @@ Add a configurable view of one private, guest-owned list.
    Home controls available. No payment, bank, network or system permissions.
 5. In the live model run, request a daily chart and an email in the same
    turn. Expect no preview. Compare both saved files to their prior bytes.
+
+## Everyday routines
+
+Use the existing recipe and native controls to test a complete change. Keep
+private taps on Android and require approval for every proposed layout.
+
+1. Save independent Reading (5) and Walks (7) goals and a Library card box.
+   Tap three times, once and check the box respectively. Reduce Reading to
+   two, rename the checked item and add one more session. Discard a theme
+   preview, restart and undo. Expect 4/5, 1/7 and Library card still checked.
+2. Ask the local model for two packing checkboxes. Expect one preview with
+   both disabled. Save, tick only Charger and ask to hide the packed item.
+   No private state was supplied, so require a decline and unchanged files.
+   Rename Charger to Adapter. Confirm its tick on preview, restart and undo.
+3. Keep the checklist. Seed a London clock labeled Shift and a Tokyo clock.
+   Ask for Seoul time on Shift. Check both zones across a restart and undo.
+   Compare the entire restored layout to its earlier saved representation.

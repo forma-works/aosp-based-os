@@ -266,16 +266,25 @@ def exercise(args):
             d.screen(package="com.android.settings")
             d.shell("input", "keyevent", "KEYCODE_HOME")
             d.screen("My day", "Ask Forma", capture="system-home")
-        import spending
-        if not args.live:
-            with d.capture(args.record):
-                journey(d)
-            recovery(d)
-            check_recipe(d)
-        with d.capture(args.record, "expenses"):
-            spending.journey(d, args.live)
-        if not args.live:
-            spending.recovery(d)
+        if args.everyday:
+            import routines
+            with d.capture(args.record, "everyday"):
+                if args.live:
+                    routines.packing(d)
+                    routines.clocks(d)
+                else:
+                    routines.counters(d)
+        else:
+            import spending
+            if not args.live:
+                with d.capture(args.record):
+                    journey(d)
+                recovery(d)
+                check_recipe(d)
+            with d.capture(args.record, "expenses"):
+                spending.journey(d, args.live)
+            if not args.live:
+                spending.recovery(d)
     finally:
         try:
             if args.as_home and installed and d.launcher() == PACKAGE:
@@ -300,7 +309,8 @@ if __name__ == "__main__":
     parser.add_argument("--apk", required=True, type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--as-home", action="store_true", help="Temporarily assign HOME on a disposable guest")
-    parser.add_argument("--live", action="store_true", help="Run only spending using the local llama.cpp server")
+    parser.add_argument("--everyday", action="store_true", help="Run counters, or packing and clocks with --live")
+    parser.add_argument("--live", action="store_true", help="Use the local model for spending or packing")
     parser.add_argument("--record", action="store_true", help="Capture the full synthetic screen")
     try:
         exercise(parser.parse_args())

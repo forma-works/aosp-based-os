@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - name: Check the bridge and build the native launcher
         run: |
-          python3 -B experiments/luau-device/home/test_bridge.py
+          python3 -B -m unittest discover -s experiments/luau-device/home -p 'test_*.py'
           bash experiments/luau-device/home/build.sh "$RUNNER_TEMP/lab"
       - name: Start an isolated Android phone
         run: bash experiments/luau-device/start-emulator.sh "${{ matrix.api }}"

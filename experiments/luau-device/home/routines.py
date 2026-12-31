@@ -1,0 +1,114 @@
+"""Synthetic journeys for independent counters and a single checklist preview."""
+from bridge import PACKAGE
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def restart(device):
+    device.shell("am", "force-stop", PACKAGE)
+    device.launch()
+
+
+def counters(d):
+    d.propose("Track five reading sessions and seven walks", [
+        ["add", "count", "read", "Reading", "5"],
+        ["add", "count", "walk", "Walks", "7"],
+        ["add", "check", "library", "Library card", "-"]])
+    d.tap("Save layout", d.screen("PREVIEW", "0 / 5", "0 / 7", "Save layout", capture="routine"))
+    for i in range(3):
+        d.tap("Add Reading", d.screen(f"{i} / 5", "Add Reading", "Ask Forma"))
+    d.tap("Add Walks")
+    d.tap("Library card")
+    nodes = d.screen("3 / 5", "1 / 7", "Library card", capture="progress")
+    require(nodes["library card"].get("checked") == "true", "Missing library card tick")
+    saved = d.saved()
+    prompt = "Lower Reading to two and rename Library card to Card"
+    ticket, base = d.ask(prompt)
+    require(all(len(row) == 4 for row in base[1:]), "Private taps reached the author")
+    changes = [["update", "count", "read", "Reading", "2"],
+               ["update", "check", "library", "Card", "-"]]
+    d.respond(d.remote, lambda *_: changes, (ticket, prompt, base))
+    nodes = d.screen("PREVIEW", "3 / 2", "1 / 7", "Card", "Save layout", capture="over-goal")
+    require(d.saved() == saved and nodes["card"].get("checked") == "true", "Preview lost progress")
+    d.tap("Save layout", nodes)
+    d.tap("Add Reading", d.screen("Saved on this device", "Add Reading"))
+    d.screen("4 / 2", "1 / 7", "Card", capture="four")
+    before = d.saved()
+    d.propose("Make the background dark", [["theme", "night"]])
+    d.tap("Discard", d.screen("PREVIEW", "Discard", "4 / 2"))
+    d.screen("Discarded", "Undo layout")
+    require(before == d.saved(), "Discard changed the undo target")
+    restart(d)
+    d.tap("Undo layout", d.screen("4 / 2", "1 / 7", "Undo layout", capture="after-restart"))
+    nodes = d.screen("4 / 5", "1 / 7", "Library card", "Previous layout restored",
+                     absent=["Undo layout"], capture="after-undo")
+    require(nodes["library card"].get("checked") == "true", "Undo reverted a tick")
+
+
+def ask_live(d, prompt):
+    from local_model import infer
+    ticket, base = d.ask(prompt)
+    require(all(len(row) == 4 for row in base[1:]), "Private taps reached the author")
+
+    def author(request, layout):
+        edits = infer(request, layout)
+        d.log(f"{request} => {edits!r}")
+        return edits
+
+    return d.respond(d.remote, author, (ticket, prompt, base))
+
+
+def packing(d):
+    ask_live(d, "Add checkboxes for Passport and Charger")
+    controls = d.screen("PREVIEW", "Passport", "Charger", "Save layout", capture="both-items")
+    for key in ("passport", "charger"):
+        require(controls[key].get("enabled") == "false", "Preview allowed a tick")
+    d.tap("Save layout", controls)
+    d.tap("Charger", d.screen("Saved on this device", "Charger", "Passport"))
+    controls = d.screen("Charger", "Passport", "Ask Forma", capture="packed")
+    require(controls["charger"].get("checked") == "true", "Expected a packed charger")
+    require(controls["passport"].get("checked") == "false", "Unexpected passport tick")
+    original = d.saved()
+    ask_live(d, "Hide whichever item I already packed")
+    d.screen("No supported change. Your home is unchanged.", "Passport", "Charger",
+             absent=["PREVIEW", "Save layout"], capture="private-ticks")
+    require(d.saved() == original, "The model guessed a private tick")
+    ask_live(d, "Rename Charger to Adapter")
+    controls = d.screen("PREVIEW", "Passport", "Adapter", "Save layout",
+                        absent=["Charger"], capture="rename")
+    require(d.saved() == original and controls["adapter"].get("checked") == "true",
+            "Rename dropped a tick or committed before approval")
+    d.tap("Save layout", controls)
+    d.screen("Saved on this device", "Adapter", "Passport")
+    restart(d)
+    controls = d.screen("Adapter", "Passport", "Undo layout", capture="packing-restart")
+    require(controls["adapter"].get("checked") == "true", "Restart lost the tick")
+    d.tap("Undo layout", controls)
+    controls = d.screen("Previous layout restored", "Passport", "Charger",
+                        absent=["Adapter"], capture="packing-undo")
+    require(controls["charger"].get("checked") == "true" and
+            controls["passport"].get("checked") == "false", "Undo moved the tick")
+
+
+def clocks(d):
+    # Seed two known time zones so the live author must select the right
+    # clock without changing the saved packing list or the second zone.
+    d.propose("Add Shift in London and a clock for Tokyo", [
+        ["add", "clock", "shift", "Shift", "Europe/London"],
+        ["add", "clock", "tokyo", "Tokyo", "Asia/Tokyo"]])
+    d.tap("Save layout", d.screen("PREVIEW", "Shift", "Tokyo", "Save layout"))
+    d.screen("Saved on this device", "Europe/London", "Asia/Tokyo", capture="two-clocks")
+    saved = d.saved()
+    ask_live(d, "Set the Shift clock to Seoul time")
+    nodes = d.screen("PREVIEW", "Shift", "Asia/Seoul", "Asia/Tokyo", "Save layout",
+                     absent=["Europe/London"], capture="new-zone")
+    require(d.saved() == saved, "Changing a zone committed during preview")
+    d.tap("Save layout", nodes)
+    d.screen("Saved on this device", "Asia/Seoul", "Asia/Tokyo")
+    restart(d)
+    d.tap("Undo layout", d.screen("Undo layout", "Asia/Seoul", "Asia/Tokyo", capture="zones-restart"))
+    d.screen("Previous layout restored", "Europe/London", "Asia/Tokyo", capture="zones-undo")
+    require(d.saved() == saved.split("\n\n")[0], "Undo changed the packing list or clock order")

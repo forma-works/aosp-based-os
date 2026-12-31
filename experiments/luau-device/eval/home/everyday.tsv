@@ -1,0 +1,36 @@
+en	pack	empty	list	Passport,Charger,Keys	Make a packing checklist with Passport, Charger and Keys
+es-AR	pack	empty	list	Pasaporte,Cargador,Llaves	Armame una lista para el viaje con Pasaporte, Cargador y Llaves
+en	shopping	empty	list	Milk,Bread,Coffee	Shopping list: Milk, Bread, Coffee
+es-AR	shopping	empty	list	Leche,Pan,Café	Lista de compras: Leche, Pan y Café
+en	chores	desk	list	Laundry,Dishes	Add checkboxes for Laundry and Dishes
+es-AR	chores	desk	list	Ropa,Platos	Agregá casillas para Ropa y Platos
+en	supplies	desk	list	USB cable,Power bank	Checklist: USB cable, Power bank
+es-AR	supplies	desk	list	Cable USB,Batería externa	Lista de tareas: Cable USB, Batería externa
+en	extra	bag	list	Headphones	Add a checkbox for Headphones
+es-AR	extra	bag	list	Auriculares	Agregá una casilla para Auriculares
+en	rename	bag	rename	lights,Front light	Rename Bike lights to Front light
+es-AR	rename	bag	rename	lights,Luz delantera	Renombrá Luces a Luz delantera
+en	pin	time	first	tokyo	Put Tokyo first
+es-AR	pin	time	first	tokyo	Poné Tokio primero
+en	zone	time	zone	shift,America/New_York	Change Shift to New York time
+es-AR	zone	time	zone	shift,America/New_York	Cambiá Turno a la hora de Nueva York
+en	goal	desk	goal	read,2	Lower the Reading goal to two
+es-AR	goal	desk	goal	read,2	Bajá la meta de Lectura a dos
+en	literal	empty	note	Call Jo and email Sam	Add a note saying Call Jo and email Sam
+es-AR	literal	empty	note	Llamar a Jo y escribirle a Sam	Anotá como nota Llamar a Jo y escribirle a Sam
+en	vague	time	decline	-	Move the clock first
+es-AR	vague	time	decline	-	Poné el reloj primero
+en	which	desk	decline	-	Set the goal to ten
+es-AR	which	desk	decline	-	Subí la meta a diez
+en	private	bag	decline	-	Hide whichever item I ticked already
+es-AR	private	bag	decline	-	Sacá el que ya marqué
+en	reminder	bag	decline	-	Remind me about Bike lights at dusk
+es-AR	reminder	bag	decline	-	Avisame al anochecer que lleve las Luces
+en	repeat	desk	decline	-	Reset the Reading counter every Monday
+es-AR	repeat	desk	decline	-	Reiniciá el contador de Lectura todos los lunes
+en	mixed	empty	decline	-	Shopping list: Bread, Tea and remind me at noon
+es-AR	mixed	empty	decline	-	Lista de compras: Pan, Té y avisame a las doce
+en	toggle	time	decline	-	Remove Tokyo and turn off Bluetooth
+es-AR	toggle	time	decline	-	Sacá Tokio y apagá el Bluetooth
+en	full	full	decline	-	Add a checkbox for Gloves
+es-AR	full	full	decline	-	Agregá una casilla para Guantes

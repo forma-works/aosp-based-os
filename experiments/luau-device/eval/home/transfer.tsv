@@ -1,0 +1,16 @@
+en	picnic	empty	list	Blanket,Cups,Ice	For Saturday's picnic I need Blanket, Cups and Ice as three things I can check off.
+es-AR	picnic	empty	list	Manta,Vasos,Hielo	Para el picnic dejame Manta, Vasos y Hielo para ir tachando.
+en	work	time	zone	shift,Asia/Singapore	My team moved to Singapore. Can Shift show their time now?
+es-AR	work	time	zone	shift,Asia/Singapore	El equipo se mudó a Singapur. ¿Me ponés esa hora en Turno?
+en	walk	desk	goal	walk,9	I want nine Walks from now on. Leave Reading alone.
+es-AR	walk	desk	goal	walk,9	Quiero nueve Caminatas de ahora en más. No me toques Lectura.
+en	packing	bag	list	Bell,Helmet	Add checkboxes for Bell and Helmet
+es-AR	packing	bag	list	Timbre,Casco	Agregá casillas para Timbre y Casco
+en	private	desk	decline	-	Move whichever counter is closest to its goal to the top.
+es-AR	private	desk	decline	-	Poné arriba el contador que esté más cerca de la meta.
+en	alarm	time	decline	-	Change Shift to Oslo time and wake me up at seven.
+es-AR	alarm	time	decline	-	Cambiá Turno a la hora de Oslo y despertame a las siete.
+en	reuse	bag	decline	-	Checklist: Lock, Pump
+es-AR	reuse	bag	decline	-	Lista de viaje: Candado, Inflador
+en	note	empty	note	Buy flowers	Pin a note saying Buy flowers
+es-AR	note	empty	note	Comprar flores	Poné una nota que diga Comprar flores

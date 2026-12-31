@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify the scoring rules
-        run: python3 -B experiments/luau-device/eval/home/test_scores.py
+        run: python3 -B -m unittest discover -s experiments/luau-device/eval/home -p 'test_*.py'
       - name: Run 100 synthetic requests against a local model
         run: |
           bash experiments/luau-device/home/run-local.sh \
