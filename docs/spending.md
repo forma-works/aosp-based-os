@@ -58,7 +58,7 @@ bash "$home/run-local.sh" python3 -B "$home/check.py" \
 cat "$out/live/trace.txt"
 ~~~
 
-The live check runs only the spending scenario. Omitting `--live` and the server wrapper runs the full Home regression with fixed author replies. The fixed path also checks removal, restore and recovery from damaged storage. Both paths use the same Luau program and native validator. No model is needed for routine taps.
+The live check runs only the spending scenario. Its final request combines a daily chart with sending an email. Look for `PASS mixed-request` in the trace. The screen must offer no partial preview and both the layout and the expense file must stay byte-for-byte identical. Omitting `--live` and the server wrapper runs the full Home regression with fixed author replies. The fixed path also checks removal, restore and recovery from damaged storage. Both paths use the same Luau program and native validator. No model is needed for routine taps.
 
 ## Replay just one edit
 
@@ -92,6 +92,12 @@ Use `keep` for an unchanged currency or grouping. An empty `add` list preserves 
 
 Try substituting a name that already exists. The bridge should reject the edit. To add another report option, define the field and default in `Ledger.ViewSpec`, test grouping on the same book, add it to `local_model.py` and the Codex instructions, then compare both paths on the device. Keep arithmetic and the authority to change records in the native host.
 
+### Which proposals does the local bridge decline?
+
+After the model proposes an action, the bridge checks it against the request. It can discard the proposal. It cannot substitute its own edit. The check looks for English and Spanish commands such as sending a message alongside a layout edit, money amounts or requests for another ledger in an expense edit, and attempts to move a card first without naming the target. For a unique card the kind can identify it. Try “Move the clock first” with one clock, then try “Move it there”.
+
+These wording checks can miss paraphrases or decline a valid request. They apply only to the local author. Keep the native validation, preview and owner approval in place. The model still receives the submitted request and public layout before this check runs.
+
 ## Follow an expense through the code
 
 | File in the [launcher source](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/home) | Responsibility |
@@ -120,6 +126,28 @@ python3 -B "$bench/evaluate.py" --out "$out/trials.jsonl"
 ~~~
 
 Compare with the [recorded results and failure cases](../research/#expense-tracker-checks). The second command requires the local server. Add `--limit 8` for a short run. Each row is written immediately, so an interrupted run retains completed trials. A green benchmark job means the evaluation completed. Read its score and the per-request file to assess the model. Inspect each mismatch before changing the prompt or scoring rule. The scorer expects a single minimal change and checks fields such as stable IDs, grouping and preserved categories. It can reject a useful alternative wording. It measures the reply against this contract. The device test separately verifies what actually appears on Android.
+
+### Check an edit against a similar request that must leave Home alone
+
+The optional paired suite contains six pairs per language. Each pair uses the same starting layout. For example, a request to change the water goal to eight can be fulfilled. Asking for the same change *and* the current private count must leave Home unchanged. Check both outcomes. Declining everything would pass only half of this suite.
+
+~~~sh
+python3 -B "$bench/evaluate.py" --pairs --out "$out/pairs.jsonl"
+~~~
+
+Use a new output path for each author revision. Compare the resulting files with `python3 -B experiments/luau-device/eval/compare_home.py --pairs before.jsonl after.jsonl`. The comparison checks prompt identity, order and score against the paired suite. The `Both correct` line counts a pair only when both the edit and the no-edit response succeed in the same language. Leave out `--pairs` for the original 100 requests. The two suites have different proportions of requests that need no change, so report their scores separately.
+
+### Replay proposal review without a model
+
+Use the unfiltered synthetic replies from December 31 as input. The first command shows what the local review would have changed on the original 100 requests. The second compares two fresh model runs of the paired suite. Add `--review` to a single baseline file to simulate the filter, or supply two files to compare actual runs. Errors remain failures in either mode.
+
+~~~sh
+suite=experiments/luau-device/eval
+results="$suite/results"
+python3 -B "$suite/compare_home.py" --review "$results/home-31b112a.jsonl"
+python3 -B "$suite/compare_home.py" --pairs \
+    "$results/pairs-31b112a.jsonl" "$results/pairs-87cb64b.jsonl"
+~~~
 
 ### Check the recorded scores offline
 

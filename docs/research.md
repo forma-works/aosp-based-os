@@ -32,9 +32,13 @@ The [Android 15 conversation](https://github.com/forma-works/aosp-based-os/actio
 
 The second request contained the layout and the request text. The check looked for accidental inclusion of the two test amounts, total and rate. Android computed EUR 3.00 using a manually entered sample rate. After another purchase and a restart, undoing the layout restored the original grouping with ARS 5,250. The test compared the saved expense file byte for byte before and after that undo. Removing the last purchase separately restored the earlier file with ARS 4,500.
 
+On December 31 we ran Qwen3 4B Q4_K_M with llama.cpp b13735 on the development VM and Forma Home on Android 17 Cuttlefish, build 17174557. The [live spending check](../spending/#run-the-conversation) passed 11 screen checks. Both layout requests produced the intended previews. After undo, we asked for a daily chart and an email in one request. A prompt-only experiment had proposed the chart on its own. With the original prompt and a local check on the compiled proposal, the launcher offered no preview and kept both saved files byte-for-byte unchanged. No email capability was added. We also verified that the checker detects a locked guest before installing the APK.
+
 ### Do the controls work independently of the model?
 
-[Android 15](https://github.com/forma-works/aosp-based-os/actions/runs/52174669158/job/161337708373) and [Android 17](https://github.com/forma-works/aosp-based-os/actions/runs/52174669158/job/161337708167) each passed 30 screen checks with fixed replies. The 12 new checks cover spending, including removal and restoration of the chart and a deliberately truncated expense file. The damaged file stayed intact, expense input was unavailable and the launcher kept Apps and Settings accessible. Both runs used disposable x86_64 emulators. Physical phones and Cuttlefish remain untested for this feature.
+[Android 15](https://github.com/forma-works/aosp-based-os/actions/runs/52174669158/job/161337708373) and [Android 17](https://github.com/forma-works/aosp-based-os/actions/runs/52174669158/job/161337708167) each passed 30 screen checks with fixed replies. The 12 new checks cover spending, including removal and restoration of the chart and a deliberately truncated expense file. The damaged file stayed intact, expense input was unavailable and the launcher kept Apps and Settings accessible. Both runs used disposable x86_64 emulators.
+
+On December 31, 2026 the fixed run also passed on Android 17 Cuttlefish (x86_64 userdebug, build 17174557). We left the existing launcher in place and ran Forma as an activity. The 28 captured screen checks exclude the app drawer and system Home button checks that require assigning the launcher role. The Luau runner also passed 24 card orderings and rejected nine invalid edit sets. The first attempt stopped behind the lock screen. After unlocking the guest we reran from a clean app slot. Physical phones remain untested for this feature.
 
 The host tests compare the sum of payment, category and daily subtotals to the total at every list length from 1 to 250. This gives 750 checks of the grouping arithmetic. Separate examples check rounding, invalid amounts, archived categories and persistence. The [offline bridge checks](../spending/#check-the-recorded-scores-offline) cover 8,640 report edits, including accented labels that share the same spelling after normalization.
 
@@ -68,6 +72,23 @@ The [next run](https://github.com/forma-works/aosp-based-os/actions/runs/5217466
 | Move an unspecified item | Guessed which card should go first | 2 |
 
 These are model evaluations. The benchmark never saves an edit or interacts with a phone. In the launcher a valid proposal needs approval. A validation error leaves the layout unchanged. The model has no operation for sending messages, paying bills or adding a transaction. Keep preview mandatory. When testing clarification, include new ambiguous requests and compare the no-edit results separately from supported edits.
+
+### Can the bridge reject a partial proposal?
+
+We repeated the 100 synthetic requests on December 31 using the original Qwen3 4B model, quantization, schema and scoring rules. The result matched the earlier 91/100. A prompt-only experiment scored 89/100 and renamed a water counter during a goal edit. We kept the original prompt.
+
+The local bridge now checks the compiled proposal against a small set of English and Spanish cues. [Replaying the same 100 replies](../spending/#replay-proposal-review-without-a-model) through the check raised the score from 91 to 99. All 68 supported requests still passed. Correct no-edit outcomes went from 23 to 31 of 32. One validation error still counted as a failure. These requests informed the change, so the replay measures regression coverage.
+
+For a separate test, we wrote six pairs in English and six in Argentine Spanish. Each pair contrasts a supported edit with a similar request that requires no edit. We ran the model twice on those 24 requests, once with the original bridge and once with review enabled. The reviewed run matched the offline replay on every reply and error.
+
+| Paired test | Original | With review |
+| --- | ---: | ---: |
+| Valid edits | 12 / 12 | 12 / 12 |
+| Correct no-edit outcomes | 0 / 12 | 6 / 12 |
+| Both responses correct in a pair | 0 / 12 | 6 / 12 |
+| Total requests correct | 12 / 24 | 18 / 24 |
+
+Each language improved from 6/12 to 9/12. The six remaining misses involved asking for private progress alongside a goal change, requesting an independent list, or combining a layout edit with a roaming change. Five replies proposed partial edits. One failed validation and still counts as a miss. The bridge checks a limited set of phrases. This small, synthetic test does not estimate reliability for users or guarantee that a request is fully understood.
 
 ## Home screen checks
 
