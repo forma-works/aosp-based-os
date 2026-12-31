@@ -1,0 +1,34 @@
+name: Replay panel behavior
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/composition.yml'
+      - 'experiments/luau-device/eval/composition/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: luau-lang/luau
+          ref: 658989e5a686c2983fc47bbf28c20a4733aef232
+          path: luau-source
+          persist-credentials: false
+      - name: Build the host Luau CLI
+        run: |
+          cmake -S luau-source -B "$RUNNER_TEMP/cli" -DCMAKE_BUILD_TYPE=Release -DLUAU_BUILD_TESTS=OFF -DLUAU_BUILD_CLI=ON
+          cmake --build "$RUNNER_TEMP/cli" --target Luau.Repl.CLI -j3
+      - name: Check both interpreters and the saved model replies
+        run: |
+          export PATH="$RUNNER_TEMP/cli:$PATH"
+          c=experiments/luau-device/eval/composition
+          python3 -B -m unittest discover -s "$c"
+          python3 -B "$c/report.py" --check --luau luau

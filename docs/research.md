@@ -13,6 +13,7 @@ Use these experiments to check a design assumption. Each result applies to its f
 
 | Design decision | Relevant evidence |
 | --- | --- |
+| Can a model compose unfamiliar button behavior? | [Panel study](#can-the-author-compose-unfamiliar-behavior) |
 | Can the model change a chart without reading the purchases? | [Expense tracker](../spending/) and [language and device checks](#expense-tracker-checks) |
 | Can a layout change without losing taps? | [Home lab](../home-lab/) and [device evidence](#home-screen-checks) |
 | Can a saved edit move an active deadline? | [Reading lab](../reading-lab/) and [device evidence](#reading-session-checks) |
@@ -21,6 +22,32 @@ Use these experiments to check a design assumption. Each result applies to its f
 | Identify a panel across app updates | [Independent apps](../independent-apps/) and [duplicate group names](../two-spaces/) |
 | Change the script or expand host authority? | [Capability boundaries](../capability-boundary/) |
 | Trust a label or wait for fresh data? | [Reader invariants](../discovering-invariants/) and [chat readiness](../chat-readiness/) |
+
+## Can the author compose unfamiliar behavior?
+
+On December 31, 2026 we tested a small language of button handlers on the Linux development VM. Each handler can compare two values and make up to three simultaneous assignments, additions or subtractions. There is no operation for an auction, game or film camera. We supplied the interface and asked Qwen3 4B Q4_K_M to write the behavior. The result is a research fixture. No Android app or permission changed.
+
+**Keep this out of Home for now.** Naming controls helped on simple updates. The best format passed only one of ten tasks across both languages and both display orders. It proposed a program on every unsupported request. Our threshold was eight robust tasks and consistent refusal on all four unsupported tasks.
+
+| Independent set | Output format | Correct supported replies | Robust tasks | Correct refusals | Invalid replies overall |
+| --- | --- | --- | --- | --- | --- |
+| First | Outer JSON schema | 0/40 | 0/10 | 0/12 | 51/52 |
+| Second | Outer JSON schema | 0/40 | 0/10 | 0/14 | 49/54 |
+| Second | Grammar, positional references | 5/40 | 0/10 | 0/14 | 0/54 |
+| Third | Grammar, positional references | 7/40 | 0/10 | 0/16 | 0/56 |
+| Third | Grammar, named references | 13/40 | 1/10 | 0/16 | 0/56 |
+
+Compare rows within a set. Every set has ten supported and four impossible tasks. Each task has English and Spanish requests. We also reversed the supplied readouts and buttons when that changed the interface. These variants test stability and are correlated. The 272 replies above plus 12 initial control replies are all retained. They come from a single greedy sample per input using llama.cpp b13735 with reasoning disabled. The tasks were held out from prompt development. We cannot establish novelty relative to pretraining.
+
+### Where composition broke
+
+- **Syntax.** The grammar removed all invalid outputs in the second comparison. All five correct programs came from the original order. In reverse order the model got zero of twenty supported variants right.
+- **Binding.** Direct names and fixed button prefixes raised correct replies from 7 to 13 on the third set. Only the two-counter Storm action worked in every variant. On the six tasks where removing a condition changes behavior, both formats passed just 2 of 24 replies. The improvement came entirely from simpler writes.
+- **Scope.** Asked to count a break and set a phone alarm, the named author proposed only the increment. Asked to roll a six-sided die, it assigned twelve in one trial. Both programs parse. Neither fulfills the request.
+
+The Python evaluator compares every legal starting state for nonidentical rules, up to a million states per button. The trusted Luau interpreter agreed on the sampled boundary grid and observed failure witnesses. See the [study plan, captured replies and replay instructions](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/composition) and [per-task scores](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/composition/scores.tsv).
+
+A useful next test would ask a separate pass to identify unsupported obligations before writing any behavior. Measure incorrect acceptance and unnecessary refusals together on fresh mixed requests. Keep the vocabulary frozen.
 
 ## Expense tracker checks
 
