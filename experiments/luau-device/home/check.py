@@ -226,10 +226,19 @@ def recovery(d):
     d.screen("My day", "Original home restored", "Ask Forma", capture="reset")
 
 
+def check_keyguard(device):
+    # A booted guest can still be behind the swipe screen. Do not attempt to
+    # unlock it. Older images without this diagnostic still run the UI checks.
+    policy = device.shell("dumpsys", "window", "policy", check=False)
+    if re.search(rb"(?m)^\s*KeyguardServiceDelegate\s+showing=true\s*$", policy):
+        raise RuntimeError("Unlock the Android guest before running Home checks. No APK installed.")
+
+
 def exercise(args):
     d = Device(args.serial, args.evidence)
     require(not d.shell("pm", "path", PACKAGE, check=False).strip(), "Select a clean guest")
     require(d.shell("am", "get-current-user").strip() == b"0", "Select an owner-user guest")
+    check_keyguard(d)
     original = d.launcher() if args.as_home else None
     require(original != "com.google.android.googlesdksetup", "Finish Android setup before testing HOME")
     d.log(d.shell("getprop", "ro.build.fingerprint").decode().strip())

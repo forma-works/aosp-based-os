@@ -7,8 +7,8 @@ from pathlib import Path
 from home.evaluate import cases, DECLINE, passes
 
 
-def load(path, allow_prefix=False):
-    prompts = list(cases())
+def load(path, allow_prefix=False, *, paired=False):
+    prompts = list(cases(paired))
     records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     if not (0 < len(records) <= len(prompts)) or (len(records) < len(prompts) and not allow_prefix):
         raise ValueError(f"{path} has {len(records)} trials, expected {len(prompts)}")
@@ -28,7 +28,19 @@ def buckets(row):
     yield "decline" if intent in DECLINE else "create" if intent.startswith("new-") else "edit"
 
 
-def compare(before, after):
+def pair_scores(records):
+    # Each supported request is followed by its no-edit contrast in the
+    # same language. An interrupted prefix may end with an unmatched edit.
+    pending = {}
+    for row in records:
+        lang = row["language"]
+        if row["intent"] in DECLINE:
+            yield pending.pop(lang) and row["passed"]
+        else:
+            pending[lang] = row["passed"]
+
+
+def compare(before, after, *, paired=False):
     # load() verifies prompt identity in order. Never compare a partial run to
     # a full run using two different denominators.
     totals, original, current = Counter(), Counter(), Counter()
@@ -43,6 +55,10 @@ def compare(before, after):
     for group in ("all", "en", "es-AR", "create", "edit", "decline"):
         if totals[group]:
             print(f"{group:8} {original[group]} -> {current[group]} of {totals[group]}")
+    if paired:
+        old_pairs = list(pair_scores(before))
+        new_pairs = list(pair_scores(after[:len(before)]))
+        print(f"Both correct: {sum(old_pairs)} -> {sum(new_pairs)} of {len(old_pairs)} pairs")
     for index, direction, row in changes:
         print(f'{direction} #{index} {row["language"]} {row["intent"]} {row["request"]}')
     return changes
@@ -54,5 +70,8 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--partial-baseline", action="store_true",
                         help="Allow an interrupted baseline and compare only its completed prefix")
+    parser.add_argument("--pairs", action="store_true",
+                        help="Use the separate 24-request paired suite instead of the original 100")
     args = parser.parse_args()
-    compare(load(args.baseline, args.partial_baseline), load(args.candidate))
+    compare(load(args.baseline, args.partial_baseline, paired=args.pairs),
+            load(args.candidate, paired=args.pairs), paired=args.pairs)

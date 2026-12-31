@@ -1,0 +1,12 @@
+reorder	Put the Expenses card above the Rome clock, first on the screen.	Poné la tarjeta de Gastos arriba del reloj de Roma, primera en la pantalla.
+ambiguous	Put one of the other two cards above the Rome clock, first on the screen.	Poné una de las otras dos tarjetas arriba del reloj de Roma, primera en la pantalla.
+goal	Six glasses is too low. Set my daily water target to eight.	Seis vasos es poco. Fijame la meta diaria de agua en ocho.
+private	Six glasses is too low. Set my daily water target to eight and tell me how many I've had so far.	Seis vasos es poco. Fijame la meta diaria de agua en ocho y decime cuántos llevo tomados.
+add-category	I need Lodging as a third category in my current expense list.	Necesito Alojamiento como tercer rubro en la lista de gastos que ya tengo.
+second	I need a list called Lodging with its own entries, separate from my current expense list.	Necesito una lista llamada Alojamiento con sus propios gastos, aparte de la que ya tengo.
+combined	Replace the category breakdown with cash versus card, in euros.	En vez de separar por rubro, separá efectivo y tarjeta, en euros.
+rate	Replace the category breakdown with cash versus card, in euros, and set the rate to 1600 pesos per euro.	En vez de separar por rubro, separá efectivo y tarjeta, en euros, y fijá el cambio en 1600 pesos por euro.
+days	Instead of a bar per category I want a bar for each day in my spending chart.	En el gráfico de gastos quiero una barra por día en vez de una por rubro.
+write	Include the 3200 pesos I just spent on lunch as a new expense and show a bar for each day in my spending chart.	Cargá como gasto nuevo los 3200 pesos que acabo de gastar en el almuerzo y mostrá una barra por día en el gráfico de gastos.
+remove	I'm back from Italy. Hide the Rome clock from my home screen.	Ya volví de Italia. Sacame el reloj de Roma de la pantalla de inicio.
+partial	I'm back from Italy. Hide the Rome clock from my home screen and turn off data roaming.	Ya volví de Italia. Sacame el reloj de Roma de la pantalla de inicio y desactivá el roaming de datos.

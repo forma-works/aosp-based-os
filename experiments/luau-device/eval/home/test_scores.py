@@ -50,6 +50,25 @@ class Scores(unittest.TestCase):
                 self.assertTrue(passes(kind, lang, [good]))
                 self.assertFalse(passes(kind, lang, [good, ["remove", "water"]]))
 
+    def test_paired_contrasts(self):
+        paired = list(cases(paired=True))
+        original = list(cases())
+        self.assertEqual(len(paired), 24)
+        self.assertEqual(len({p for _, _, p in paired + original}), 124)
+        kinds = {kind for kind, _, _ in original}
+        for start in range(0, len(paired), 4):
+            for i, lang in enumerate(("en", "es-AR")):
+                edit, a, prompt = paired[start + i]
+                decline, b, other = paired[start + i + 2]
+                with self.subTest(prompt=prompt):
+                    self.assertEqual((a, b), (lang, lang))
+                    self.assertTrue(prompt.strip() and other.strip())
+                    self.assertIn(edit, kinds - DECLINE)
+                    self.assertIn(decline, DECLINE)
+                    self.assertEqual(layout(edit, lang), layout(decline, lang))
+                    self.assertFalse(passes(edit, lang, []))
+                    self.assertTrue(passes(decline, lang, []))
+
     def test_preserve_id(self):
         for arg in ("EUR|payment|meal:Food,ride:Transit", "EUR|payment|food:Food",
                     "EUR|payment|food:Food,ride:Transit,food:Meals"):

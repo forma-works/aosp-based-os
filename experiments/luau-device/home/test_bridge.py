@@ -7,6 +7,17 @@ import json
 
 
 class AuthorTest(unittest.TestCase):
+    def test_guest_lock_screen(self):
+        from check import check_keyguard
+        device = Mock()
+        for policy in [b"", b"showing=true\n", b"  KeyguardServiceDelegate\n    showing=false\n"]:
+            device.shell.return_value = policy
+            check_keyguard(device)
+        device.shell.return_value = b"  KeyguardServiceDelegate\n    showing=true\n    inputRestricted=true\n"
+        with self.assertRaisesRegex(RuntimeError, "Unlock the Android guest"):
+            check_keyguard(device)
+        device.shell.assert_called_with("dumpsys", "window", "policy", check=False)
+
     def test_literal(self):
         for text in ['Mañana', '"; error("x") --', '\\123', '🔑', 'a]]']:
             value = bridge.literal(text)

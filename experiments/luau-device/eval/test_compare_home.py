@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from compare_home import compare, load
+from compare_home import compare, load, pair_scores
 
 RESULTS = Path(__file__).parent / "results"
 
@@ -29,6 +29,29 @@ class Comparisons(unittest.TestCase):
         rows = load(self.full)
         with redirect_stdout(io.StringIO()):
             self.assertEqual(compare(rows, rows), [])
+
+    def test_paired_suite_requires_matching_prompts(self):
+        from home.evaluate import cases, passes
+        records = [dict(intent=k, language=lang, request=p, error=None,
+                        reply=[], passed=passes(k, lang, []))
+                   for k, lang, p in cases(paired=True)]
+        self.assertEqual(list(pair_scores(records)), [False] * 12)
+        # English edits pass, Spanish edits fail. Do not mix languages or
+        # count the unfinished Spanish pair at the end of the prefix.
+        changed = [dict(row, passed=row["passed"] or row["language"] == "en") for row in records]
+        self.assertEqual(list(pair_scores(changed)), [True, False] * 6)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            compare(records[:7], changed, paired=True)
+        self.assertIn("Both correct: 0 -> 2 of 3 pairs", output.getvalue())
+        with tempfile.TemporaryDirectory() as tmp:
+            trial = Path(tmp) / "pairs.jsonl"
+            trial.write_text("".join(json.dumps(row) + "\n" for row in records))
+            self.assertEqual(load(trial, paired=True), records)
+            with self.assertRaises(ValueError):
+                load(trial, allow_prefix=True)
+            with self.assertRaises(ValueError):
+                load(self.full, paired=True)
 
     def test_changed_question_score_or_length(self):
         rows = load(self.full)

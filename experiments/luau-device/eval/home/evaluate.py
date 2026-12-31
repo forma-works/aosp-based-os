@@ -16,7 +16,13 @@ from local_model import infer, InferenceUnavailable
 DECLINE = {"bank", "send", "rate", "write", "partial", "second", "ambiguous", "private"}
 
 
-def cases():
+def cases(paired=False):
+    if paired:
+        with (HERE / "pairs.tsv").open(encoding="utf-8") as file:
+            for kind, english, spanish in csv.reader(file, delimiter="\t"):
+                yield kind, "en", english
+                yield kind, "es-AR", spanish
+        return
     with (HERE / 'cases.tsv').open(encoding="utf-8") as file:
         for kind, a, b, c, d in csv.reader(file, delimiter='\t'):
             for index, prompt in enumerate((a, b, c, d)):
@@ -105,11 +111,16 @@ def passes(kind, lang, edits):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--limit", type=int, default=100, choices=range(1, 101), metavar="N")
+    parser.add_argument("--pairs", action="store_true",
+                        help="Use the separate 24-request paired suite instead of the original 100")
+    parser.add_argument("--limit", type=int, metavar="N")
     args = parser.parse_args()
-    trials = list(cases())
-    if len(trials) != 100 or len({p for _, _, p in trials}) != 100:
-        raise ValueError("Expected 100 distinct requests")
+    trials = list(cases(args.pairs))
+    count = 24 if args.pairs else 100
+    if len(trials) != count or len({p for _, _, p in trials}) != count:
+        raise ValueError(f"Expected {count} distinct requests")
+    if args.limit is not None and not 1 <= args.limit <= count:
+        parser.error(f"--limit must be between 1 and {count}")
     totals, passed, errors = Counter(), Counter(), 0
     with args.out.open("x", encoding="utf-8") as file:
         for kind, lang, prompt in trials[:args.limit]:

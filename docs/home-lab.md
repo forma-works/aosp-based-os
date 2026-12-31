@@ -59,6 +59,8 @@ python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" \
 cat "$out/test/trace.txt"
 ~~~
 
+Check the guest screen after each cold boot. Android can report a completed boot while the lock screen still covers the launcher. Unlock the test guest before running the checker. If the checker detects the lock screen it stops before installation. Use a fresh evidence directory for the retry.
+
 The checker requires an empty install slot. It installs its own APK, runs known edit lists through the device Luau runner, checks the rendered controls and saved data and removes the app. It deliberately damages its own saved record to test recovery. A successful trace ends with `PASS`. The screens and prompts in this test are synthetic. CI never needs Codex credentials.
 
 - `--as-home` temporarily switches the Home role for user 0. Use only on a fresh, single-user test guest. The test visits Settings, presses Home, checks the foreground screen and checks the role again after cleanup.
