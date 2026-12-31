@@ -192,6 +192,60 @@ def compile_intent(intent, base):
     return edits
 
 
+# Guard only the local author's proposals. These are conservative English
+# and Spanish cues, not a permission check. The Android validator and the
+# owner's approval remain mandatory. Never construct or repair an edit here.
+EXTERNAL_CLAUSE = re.compile(
+    r"(?:^|[,;.!?]|\b(?:and|then|also|y|despues|tambien)\b)\s*"
+    r"(?:(?:please|then|also|por favor|despues|tambien)\s+)*"
+    r"(?:send|email|text|share|message|notify|pay|transfer|import|sync|export|"
+    r"(?:manda|envia|comparti|avisa|paga|transferi|importa|sincroniza|exporta)"
+    r"(?:me|le|lo|la|les|selo|sela)?)\b")
+MONEY = re.compile(r"(?:[$€]|\b(?:ars|eur|pesos?|euros?)\b)\s*\d|"
+                   r"\d\s*(?:[$€]|(?:ars|eur|pesos?|euros?)\b)")
+BOOK = r"(?:ledger|book|list|tracker|registro|lista|cuenta)"
+SEPARATE_BOOK = re.compile(
+    rf"\b(?:second|another|independent|separate|otr[oa]|segund[oa])\s+"
+    rf"(?:(?:independent|separate|second|expense|spending)\s+)*{BOOK}\b|"
+    rf"\b{BOOK}\s+(?:de gastos\s+)?(?:aparte|independiente|separad[oa])\b")
+
+
+def words(text):
+    return "".join(c for c in unicodedata.normalize("NFD", text.casefold())
+                   if not unicodedata.combining(c))
+
+
+def review(prompt, base, edits):
+    if not edits:
+        return edits
+    request = words(prompt)
+    op = edits[0]
+    # A note may literally say "Call Jo and email Sam". Only examine
+    # commands outside the verbatim text of an explicitly requested note.
+    if (op[0] in ("add", "update") and op[1] == "note"
+            and re.search(r"\b(?:note|nota)\b", request)):
+        request = request.replace(words(op[3]), " ", 1)
+    if EXTERNAL_CLAUSE.search(request):
+        return []
+    if op[0] in ("add", "update") and op[1] == "ledger":
+        if MONEY.search(request) or SEPARATE_BOOK.search(request):
+            return []
+    if op[0] == "first":
+        # A reorder must identify the chosen card. A reference to a different
+        # card (e.g. the one it should appear above) is insufficient.
+        kind, key, label, _ = next(card for card in base[1:] if card[1] == op[1])
+        names = [key, label]
+        if sum(card[0] == kind for card in base[1:]) == 1:
+            names.append(kind)
+            names.extend({"ledger": ("expense", "expenses", "spending", "gasto", "gastos"), "clock": ("reloj",),
+                          "count": ("counter", "contador"), "check": ("checkbox", "casilla"),
+                          "note": ("nota",)}.get(kind, ()))
+        if not any(re.search(rf"(?<!\w){re.escape(words(name))}(?!\w)", request)
+                   for name in names):
+            return []
+    return edits
+
+
 class InferenceUnavailable(ValueError):
     pass
 
@@ -219,7 +273,7 @@ def infer(prompt, base):
             text = choice["message"]["content"]
             if choice["finish_reason"] != "stop" or not isinstance(text, str) or len(text) > 16384:
                 raise ValueError("Incomplete response")
-            return compile_intent(json.loads(text), base)
+            return review(prompt, base, compile_intent(json.loads(text), base))
         except (IndexError, KeyError, TypeError) as error:
             raise ValueError("Invalid inference response") from error
     except (OSError, http.client.HTTPException) as error:

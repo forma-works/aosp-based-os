@@ -21,6 +21,21 @@ def load(path, allow_prefix=False, *, paired=False):
     return records
 
 
+def replay_review(records):
+    """Apply the current proposal filter to recorded replies without rerunning inference."""
+    from home.evaluate import layout
+    from local_model import review
+
+    for row in records:
+        if row["error"] is not None:
+            # Never turn invalid model output into a successful decline.
+            yield row
+            continue
+        kind, lang = row["intent"], row["language"]
+        reply = review(row["request"], layout(kind, lang), row["reply"])
+        yield dict(row, reply=reply, passed=passes(kind, lang, reply))
+
+
 def buckets(row):
     intent = row["intent"]
     yield "all"
@@ -67,11 +82,16 @@ def compare(before, after, *, paired=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
-    parser.add_argument("candidate", type=Path)
+    parser.add_argument("candidate", type=Path, nargs="?")
+    parser.add_argument("--review", action="store_true",
+                        help="Replay the current local review on one set of recorded replies")
     parser.add_argument("--partial-baseline", action="store_true",
                         help="Allow an interrupted baseline and compare only its completed prefix")
     parser.add_argument("--pairs", action="store_true",
                         help="Use the separate 24-request paired suite instead of the original 100")
     args = parser.parse_args()
-    compare(load(args.baseline, args.partial_baseline, paired=args.pairs),
-            load(args.candidate, paired=args.pairs), paired=args.pairs)
+    if args.review == (args.candidate is not None):
+        parser.error("Specify either a candidate file or --review")
+    before = load(args.baseline, args.partial_baseline, paired=args.pairs)
+    after = list(replay_review(before)) if args.review else load(args.candidate, paired=args.pairs)
+    compare(before, after, paired=args.pairs)

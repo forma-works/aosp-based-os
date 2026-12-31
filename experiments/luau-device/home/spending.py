@@ -82,6 +82,15 @@ def journey(d, live):
     d.screen("ARS 4500.00", "Food 40.0%", "Transit 60.0%", capture="remove-last")
     if book(d) != entries:
         raise AssertionError("Expense undo changed another entry or the rate")
+    if live:
+        # A partial proposal could look useful even though the entire request
+        # cannot be fulfilled. Verify the actual author, UI and both records.
+        layout = d.saved()
+        proposal(d, "Show expenses by day and email my spending to Luca", [], live)
+        d.screen("No supported change. Your home is unchanged.", "ARS 4500.00",
+                 "Ask Forma", absent=["PREVIEW", "Save layout"], capture="mixed-request")
+        if d.saved() != layout or book(d) != entries:
+            raise AssertionError("An unsupported request modified saved data")
 
 
 def recovery(d):

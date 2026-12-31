@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from compare_home import compare, load, pair_scores
+from compare_home import compare, load, pair_scores, replay_review
 
 RESULTS = Path(__file__).parent / "results"
 
@@ -24,6 +24,20 @@ class Comparisons(unittest.TestCase):
         self.assertIn("4 -> 25 of 44", output.getvalue())
         self.assertEqual([i for i, change, row in changes if change == "loss"], [13, 21])
         self.assertEqual(sum(change == "gain" for i, change, row in changes), 23)
+
+    def test_review_only_suppresses_edits_and_preserves_errors(self):
+        rows = load(RESULTS / "home-72b4aa7.jsonl")
+        reviewed = list(replay_review(rows))
+        self.assertEqual(len(reviewed), len(rows))
+        self.assertTrue(any(row["error"] for row in rows))
+        self.assertTrue(any(not a["passed"] and b["passed"] for a, b in zip(rows, reviewed)))
+        for old, new in zip(rows, reviewed):
+            with self.subTest(request=old["request"]):
+                if old["error"] or old["passed"]:
+                    self.assertEqual(new, old)
+                if old != new:
+                    self.assertEqual(new["reply"], [])
+                    self.assertTrue(new["passed"])
 
     def test_identical_replies_have_no_changes(self):
         rows = load(self.full)

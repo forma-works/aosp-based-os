@@ -40,3 +40,5 @@ Add a configurable view of one private, guest-owned list.
    invalid rates and extra private fields. Simulate storage failure, a
    truncated ledger, an invalid proposal and a late response. Keep ordinary
    Home controls available. No payment, bank, network or system permissions.
+5. In the live model run, request a daily chart and an email in the same
+   turn. Expect no preview. Compare both saved files to their prior bytes.

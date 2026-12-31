@@ -147,6 +147,35 @@ class IntentTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 local_model.compile_intent(intent, self.report)
 
+    def test_external_clauses(self):
+        edit = [["theme", "mint"]]
+        for prompt in ["Green, then notify Tom", "Usá verde y avisále a José",
+                       "Green and please email me the report", "Verde y pagá el alquiler"]:
+            with self.subTest(prompt=prompt):
+                self.assertEqual(local_model.review(prompt, self.base, edit), [])
+        note = [["add", "note", "todo", "Cook and email Lee", "-"]]
+        self.assertIs(local_model.review("Note: Cook and email Lee", self.base, note), note)
+        self.assertEqual(local_model.review("Note: Cook and email Lee and text Pat", self.base, note), [])
+
+    def test_ledger_scope(self):
+        edit = [["update", *self.report[2][:-1], "EUR|day|meal:Food,bus:Transit"]]
+        for prompt in ["Cargá ARS 25 por café", "Add $7.50 for tea", "Usá 850 pesos por euro",
+                       "Create another ledger", "Abrí otra lista de gastos"]:
+            with self.subTest(prompt=prompt):
+                self.assertEqual(local_model.review(prompt, self.report, edit), [])
+        for prompt in ["Use EUR and group by day", "Agregá otro rubro a mis gastos",
+                       "Add another category to the expense list"]:
+            self.assertIs(local_model.review(prompt, self.report, edit), edit)
+
+    def test_reorder_target(self):
+        edit = [["first", "id"]]
+        for prompt in ["Trip first", "Mové los gastos arriba", "Show the expense view first"]:
+            self.assertIs(local_model.review(prompt, self.report, edit), edit)
+        for prompt in ["Move something", "Put it above Rome", "Trips first"]:
+            self.assertEqual(local_model.review(prompt, self.report, edit), [])
+        clocks = self.base + [["clock", "lima", "Lima", "America/Lima"]]
+        self.assertEqual(local_model.review("Clock first", clocks, [["first", "lima"]]), [])
+
     def test_wire_reply(self):
         with patch.object(local_model.http.client, "HTTPConnection") as factory:
             client = factory.return_value
