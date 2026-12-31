@@ -96,7 +96,7 @@ Try substituting a name that already exists. The bridge should reject the edit. 
 
 After the model proposes an action, the bridge checks it against the request. It can discard the proposal. It cannot substitute its own edit. The check looks for English and Spanish commands such as sending a message alongside a layout edit, money amounts or requests for another ledger in an expense edit, and attempts to move a card first without naming the target. For a unique card the kind can identify it. Try “Move the clock first” with one clock, then try “Move it there”.
 
-These wording checks can miss paraphrases or decline a valid request. They apply only to the local author. Keep the native validation, preview and owner approval in place. The model still receives the submitted request and public layout before this check runs.
+These wording checks can miss paraphrases or decline a valid request. They apply only to the local author. Keep the native validation, preview and owner approval in place. The local model receives the submitted request before this check runs. For expense edits it also receives the public layout.
 
 ## Follow an expense through the code
 
@@ -113,7 +113,7 @@ These wording checks can miss paraphrases or decline a valid request. They apply
 
 **Conversion.** Enter positive values without thousands separators. A comma or period is a decimal mark. Use at most two fractional digits for pesos and four for the rate in ARS per EUR. Without a rate, a euro view shows pesos and explains how to set one. Changing the rate revalues every entry. Each conversion rounds half up to euro cents before summing, so group totals add up. No historical or live exchange feed is involved.
 
-**Disclosure.** The model sees the prompt and the current layout, including notes, card IDs, category names, currency and grouping. The local adapter omits category IDs. The Codex adapter includes them. A typed request can disclose anything the person puts in it. The bridge excludes the stored rate, individual entries, dates, totals, payment choices and prior layout. Synthetic CI traces, videos and screenshots can still show the test data.
+**Disclosure.** For expense requests the model sees the prompt and the current layout, including notes, card IDs, category names, currency and grouping. The local adapter omits category IDs. The Codex adapter includes them. A typed request can disclose anything the person puts in it. The bridge excludes the stored rate, individual entries, dates, totals, payment choices and prior layout. Synthetic CI traces, videos and screenshots can still show the test data.
 
 ## Evaluate a change to the author
 

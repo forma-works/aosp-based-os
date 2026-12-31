@@ -90,6 +90,23 @@ For a separate test, we wrote six pairs in English and six in Argentine Spanish.
 
 Each language improved from 6/12 to 9/12. The six remaining misses involved asking for private progress alongside a goal change, requesting an independent list, or combining a layout edit with a roaming change. Five replies proposed partial edits. One failed validation and still counts as a miss. The bridge checks a limited set of phrases. This small, synthetic test does not estimate reliability for users or guarantee that a request is fully understood.
 
+## Everyday Home requests
+
+On December 31, 2026 we tested Qwen3 4B Q4_K_M with llama.cpp b13735 on an x86_64 development VM. Each synthetic request started with a known public layout. We scored the proposed edits before Android rendering. A supported checklist required every label in order and distinct new IDs. A clock change had to keep the original ID and name. Only an empty response counted as a correct decline. Errors counted as failures.
+
+| Request set | Initial run | After changes |
+| --- | ---: | ---: |
+| Everyday requests, supported | 9/20 | 20/20 |
+| Everyday requests, decline expected | 5/16 | 16/16 |
+| Additional checklist phrasings | 3/8 | 8/8 |
+| Separate follow-ups after development | — | 11/16 |
+
+The original author at `09aa7cb` got 14 of 36 everyday requests right. It sometimes returned only the first checkbox or turned groceries into an expense tracker. We used those failures to develop the list and clock actions and to check named targets. The additional eight phrasings first ran against the initial list implementation and informed changes to list recognition. Both sets are now regression checks. The final implementation at `b13560f` passed all 44 using fresh local inference. A second loopback port isolated these calls from the simultaneous Android run.
+
+**What still fails?** We then scored 16 other prompts without tuning against them. Six of ten supported edits and five of six required declines passed. In both languages, putting the picnic items before the request to check them off lost items. Asking to increase Walks while explicitly protecting Reading triggered an ambiguous-target decline. A Spanish request to change a clock and set a wake-up alarm produced a partial clock proposal. Home cannot set alarms. No device action took place during scoring. These small synthetic samples cannot establish reliability for other wording.
+
+**Android 17 Cuttlefish.** On build 17174557 the [everyday checks](../home-lab/#run-the-everyday-checks) passed seven fixed-reply screen checks and eleven in a session with four live requests. We verified a lowered goal, independent tap counts, a discarded theme preview, checkbox privacy, a rename, two clock zones, restart and undo. The clock test compared the restored layout with its previous saved state. We left the default launcher unchanged.
+
 ## Home screen checks
 
 See [how to run the Home lab](../home-lab/#run-the-android-checks). Compare the layout and the progress separately. The goal belongs to the layout. Taps belong to the person using it.

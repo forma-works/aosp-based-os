@@ -44,6 +44,41 @@ java -ea -cp "$out" works.forma.home.LedgerTest
 
 Change a checkbox label or a goal in `JournalTest.java`. Keep the same ID. Run again and check that taps survive. Then substitute a note for the counter under its original ID. The journal must reject the change.
 
+## Try a packing list or a time-zone change
+
+Ask the [local author](../spending/#run-the-conversation) for “Add checkboxes for Passport and Charger”. The preview should show two unchecked boxes. Save once and tick Charger. Ask “Rename Charger to Adapter”. The tick belongs to the original card ID. Saving the rename, reopening Home and undoing the layout should bring back a checked Charger and an unchecked Passport.
+
+Try “Lista de compras: Pan, Leche y Café” or “Shopping list: Milk, Bread, Coffee”. For an explicit list the host splits the items on commas, semicolons and the words *and* or *y*. The model sees only the request and must return the same labels in order. The bridge checks every label, generates distinct IDs and submits the complete edit list to the existing Luau recipe. If a box repeats an existing label or the result would exceed eight cards, the bridge declines the whole list. Rephrase item names that contain a separator. A request outside the recognized list forms can still produce an incomplete proposal. Review every item before saving.
+
+For a clock labeled Shift, try “Set the Shift clock to Seoul time”. For a clock labeled Turno try “Cambiá Turno a la hora de Nueva York”. When one existing clock is named explicitly in a time change, the model gets the request and clock label and proposes a time zone. The bridge checks the zone against the host time-zone database and preserves the card ID and label. Android checks its own list of available zones before rendering. The system time zone stays unchanged.
+
+### Run the everyday checks
+
+Use the same clean guest and APK as in the Android checks below. Each command needs an empty install slot and a new evidence directory. The first uses fixed replies. The second requires the local llama.cpp server and uses live replies for the checklist, the private-state question, the rename and the change to Seoul time. The two starting clocks are fixtures.
+
+~~~sh
+python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" --apk "$out/home.apk" \
+    --everyday --evidence "$out/counters"
+python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" --apk "$out/home.apk" \
+    --everyday --live --evidence "$out/packing"
+~~~
+
+Look for the Reading goal to change from five to two with three sessions already complete. Add one session, discard a theme change, restart and undo. Reading should show four of five, Walks one of seven, and Library card should still be checked. In the live journey, verify that renaming a packed item preserves its tick and undoing the zone edit leaves Tokyo and both checkboxes intact.
+
+### Replay the everyday requests
+
+The [recorded results](../research/#everyday-home-requests) include a baseline, two rounds of checklist phrasings and a separate set of follow-ups. From the repository root, replay all three final files without a model.
+
+~~~sh
+bench=experiments/luau-device/eval/home
+results=experiments/luau-device/eval/results
+for suite in everyday paraphrases transfer; do
+    python3 -B "$bench/everyday.py" --suite "$suite" --replay "$results/$suite-b13560f.jsonl"
+done
+~~~
+
+Use `--suite everyday --replay "$results/everyday-09aa7cb.jsonl"` to see the original 36 replies. The first list implementation is recorded in `paraphrases-first.jsonl`. For a live run with the local server, replace `--replay` and its file with `--out` and a new path. These tests give the model a public layout per request. Use the Android checks above for continuity across turns, restarts and undo.
+
 ## Run the Android checks
 
 Use a clean x86_64 emulator or Cuttlefish guest with synthetic data and user 0 active. Follow the [Luau runner setup](../device-model/) and [Android build prerequisites](../reading-lab/#run-on-a-disposable-phone). The host needs a Linux Android SDK or AOSP prebuilts, Android NDK, CMake, Git, ADB, zip and JDK 21. Use the actual serial from `adb devices -l`. Leave `SDK` unset for a standalone SDK with platform 35 and build tools 35.0.0.
@@ -86,7 +121,7 @@ adb shell am start -W -n works.forma.home/.Home
 
 Use `adb uninstall works.forma.home` when you no longer need this lab's data. Uninstalling removes the layout and progress.
 
-**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. The selected path sends them to the local model server or Codex on each request. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
+**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. Codex receives that public layout. The general local author receives the layout with expense category IDs omitted. Explicit checklist generation sends only the request to the local model. A scoped clock change sends the request and the named clock label. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
 
 ### Check language understanding
 
