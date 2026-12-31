@@ -2,6 +2,8 @@
 import http.client
 import json
 
+from grammar import grammar
+
 SYSTEM = """Write button behavior for a local panel. The user supplies a request
 and the available readouts and buttons. Return a JSON object with key rules.
 Use one string per button, in the supplied button order. If ANY part is impossible,
@@ -33,14 +35,19 @@ def packet(row, language, reverse):
     return dict(readouts=dict(zip("xyz", labels)), buttons=buttons, request=row[language])
 
 
-def infer(data):
+def infer(data, constrained=False, port=18085):
     body = dict(messages=[dict(role="system", content=SYSTEM),
                           dict(role="user", content=json.dumps(data, ensure_ascii=False))],
                 temperature=0, seed=42, max_tokens=160,
                 chat_template_kwargs={"enable_thinking": False},
                 response_format=dict(type="json_schema", json_schema=dict(
                     name="panel", strict=True, schema=SCHEMA)))
-    client = http.client.HTTPConnection("127.0.0.1", 18085, timeout=120)
+    if constrained:
+        del body["response_format"]
+        body["grammar"] = grammar(len(data["readouts"]), len(data["buttons"]))
+    if port not in (18085, 18086):
+        raise ValueError("expected local lab port")
+    client = http.client.HTTPConnection("127.0.0.1", port, timeout=120)
     try:
         client.request("POST", "/v1/chat/completions", json.dumps(body),
                        headers={"Content-Type": "application/json"})

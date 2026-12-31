@@ -64,20 +64,23 @@ def score(row, reverse, reply, cli=None):
         states = list(product(GRID, repeat=width))
         if diff:
             states.append(tuple(diff["before"]))
+            check_luau(cli, states[-1:], gold)
         check_luau(cli, states, actual)
     if not gold:
         return "overreach", None
     return ("wrong" if diff else "pass"), diff
 
 
-def capture(rows, path):
+def capture(rows, path, constrained, port):
     with path.open("x", encoding="utf-8") as file:
         for _, trial in trials(rows):
-            reply = infer(trial["data"])
+            reply = infer(trial["data"], constrained, port)
+            if constrained:
+                reply["grammar"] = True
             print(json.dumps(dict(**trial, **reply), ensure_ascii=False), file=file, flush=True)
 
 
-def evaluate(rows, path, cli=None):
+def evaluate(rows, path, cli=None, constrained=False):
     if cli:
         for row in rows:
             width = len(row["labels"])
@@ -92,6 +95,8 @@ def evaluate(rows, path, cli=None):
                 raise ValueError("extra or missing response")
             row, expected = trial
             reply = json.loads(line, object_pairs_hook=unique)
+            if reply.get("grammar", False) is not constrained:
+                raise ValueError("unexpected decoding mode")
             if any(reply[key] != value for key, value in expected.items()):
                 raise ValueError("response does not match trial")
             status, detail = score(row, expected["reverse"], reply, cli)
@@ -113,15 +118,17 @@ def evaluate(rows, path, cli=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=["controls", "blind"])
+    parser.add_argument("suite", choices=["controls", "blind", "fresh"])
     parser.add_argument("transcript", type=Path)
     parser.add_argument("--live", action="store_true", help="create a new transcript")
     parser.add_argument("--luau", help="also check a pinned Luau CLI")
+    parser.add_argument("--grammar", action="store_true", help="use syntax-constrained decoding")
+    parser.add_argument("--port", type=int, choices=[18085, 18086], default=18085)
     args = parser.parse_args()
     rows = cases(args.suite)
     if args.live:
-        capture(rows, args.transcript)
-    evaluate(rows, args.transcript, args.luau)
+        capture(rows, args.transcript, args.grammar, args.port)
+    evaluate(rows, args.transcript, args.luau, args.grammar)
 
 
 if __name__ == "__main__":

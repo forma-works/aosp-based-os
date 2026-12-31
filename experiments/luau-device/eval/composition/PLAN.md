@@ -46,3 +46,18 @@ This is conditional synthesis given a supplied interface. It does not measure
 interface discovery, persistence, arbitrary programs or Android capabilities.
 The cases are held out from prompt development. Pretraining exposure is unknown.
 The two languages and two orders are correlated observations of one task.
+
+## Follow-up fixed before opening fresh.json
+
+The original author made syntax errors even on atomic controls. Test one
+intervention on 10 new supported and four new unsupported cases, independently
+written before results were available. SHA-256 of fresh.json is
+`b46e1ce0e8d16edddd29ff1b178d059a0ef8a7f461c633e84fbc73b8e158e5f4`.
+Compare the original outer JSON schema with a grammar generated only from
+the number of readouts and buttons. Permit every legal program and explicit
+refusal. Hold the messages, weights, sampling and semantics fixed. No example,
+case ID, task-specific literal or correct answer enters the grammar. Apply the
+same decision threshold separately to the fresh tasks. Count valid but wrong
+proposals separately from invalid ones. A syntactic improvement alone cannot
+justify shipping. Close this round after the paired comparison. Use another
+independent set for any later design change.
