@@ -61,3 +61,20 @@ same decision threshold separately to the fresh tasks. Count valid but wrong
 proposals separately from invalid ones. A syntactic improvement alone cannot
 justify shipping. Close this round after the paired comparison. Use another
 independent set for any later design change.
+
+## Independent replication with direct names
+
+A preliminary constrained reply worked in the original order but lost the
+readout mapping in reverse. Test whether addressing controls by their supplied
+names helps, on another 10 supported and four unsupported tasks. SHA-256 of
+replica.json is
+`3fe89516161ecc6e5f92c077dc82a365a3bb1e37794e9632ba849f2bdc403feb`.
+Both arms use constrained decoding. Compare positional addressing against
+a representation with explicit button prefixes and named readouts. Use the
+same atomic syntax examples expressed in each notation. Lower names back to
+the same slots and score with the same parser, execution and decision rule.
+The named format requires distinct single-word ASCII names per group in this
+lab. The result tests the entire representation change, including the revised
+prompt, output length and constrained prefixes. Do not isolate a causal
+effect for any one of these. Report correct behavior in each order and
+inspect incorrect accepted proposals. Close the study after this comparison.

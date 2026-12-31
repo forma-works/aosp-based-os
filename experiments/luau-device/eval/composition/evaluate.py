@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from author import infer, packet
+from names import lower
 from rules import check_luau, mismatch, parse
 
 ROOT = Path(__file__).resolve().parent
@@ -50,6 +51,8 @@ def score(row, reverse, reply, cli=None):
         if not isinstance(obj, dict) or set(obj) != {"rules"}:
             raise ValueError("expected only rules")
         raw = obj["rules"]
+        if reply.get("named"):
+            raw = lower(packet(row, "en", reverse), raw)
         actual = parse(raw, width, count)
         if reverse and actual:
             names = "xyz"[:width]
@@ -71,16 +74,18 @@ def score(row, reverse, reply, cli=None):
     return ("wrong" if diff else "pass"), diff
 
 
-def capture(rows, path, constrained, port):
+def capture(rows, path, constrained, port, named):
     with path.open("x", encoding="utf-8") as file:
         for _, trial in trials(rows):
-            reply = infer(trial["data"], constrained, port)
+            reply = infer(trial["data"], constrained, port, named)
+            if named:
+                reply["named"] = True
             if constrained:
                 reply["grammar"] = True
             print(json.dumps(dict(**trial, **reply), ensure_ascii=False), file=file, flush=True)
 
 
-def evaluate(rows, path, cli=None, constrained=False):
+def evaluate(rows, path, cli=None, constrained=False, named=False):
     if cli:
         for row in rows:
             width = len(row["labels"])
@@ -95,7 +100,8 @@ def evaluate(rows, path, cli=None, constrained=False):
                 raise ValueError("extra or missing response")
             row, expected = trial
             reply = json.loads(line, object_pairs_hook=unique)
-            if reply.get("grammar", False) is not constrained:
+            if (reply.get("grammar", False) is not constrained
+                    or reply.get("named", False) is not named):
                 raise ValueError("unexpected decoding mode")
             if any(reply[key] != value for key, value in expected.items()):
                 raise ValueError("response does not match trial")
@@ -118,17 +124,20 @@ def evaluate(rows, path, cli=None, constrained=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=["controls", "blind", "fresh"])
+    parser.add_argument("suite", choices=["controls", "blind", "fresh", "replica"])
     parser.add_argument("transcript", type=Path)
     parser.add_argument("--live", action="store_true", help="create a new transcript")
     parser.add_argument("--luau", help="also check a pinned Luau CLI")
     parser.add_argument("--grammar", action="store_true", help="use syntax-constrained decoding")
-    parser.add_argument("--port", type=int, choices=[18085, 18086], default=18085)
+    parser.add_argument("--named", action="store_true", help="grammar with named buttons and readouts")
+    parser.add_argument("--port", type=int, choices=[18085, 18086, 18087, 18088], default=18085)
     args = parser.parse_args()
+    if args.named:
+        args.grammar = True
     rows = cases(args.suite)
     if args.live:
-        capture(rows, args.transcript, args.grammar, args.port)
-    evaluate(rows, args.transcript, args.luau, args.grammar)
+        capture(rows, args.transcript, args.grammar, args.port, args.named)
+    evaluate(rows, args.transcript, args.luau, args.grammar, args.named)
 
 
 if __name__ == "__main__":
