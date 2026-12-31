@@ -1,0 +1,48 @@
+# Can Forma compose new behavior?
+
+## Decision
+
+Test one missing capability in isolation. Home has independent counters and
+checkboxes. A tap cannot conditionally debit one counter and credit another in
+one transaction. Adding a dedicated card per activity would make the experiment
+circular. Keep Android bindings, the Home author and permissions unchanged.
+
+1. **Fix the language.** Give the author a named interface with one to three
+   integer readouts and buttons. A button can compare once and set, add or
+   subtract in parallel. There are no activity names in the interpreter.
+   Pin the existing Qwen3 4B Q4_K_M setup, disable thinking, sample greedily
+   once per input and constrain only the outer JSON. Never repair a failed
+   proposal. Show atomic syntax examples only.
+2. **Check the evaluator.** Test broken inputs, out-of-bounds updates, a swap,
+   alternate equivalent programs, an error at the edge of the state space
+   and safe refusal. Run small development controls before the blind set.
+3. **Freeze before inspection.** An independent author wrote 10 supported and
+   four unsupported synthetic tasks in English and Spanish. The SHA-256 of
+   blind.json is
+   `93b74e0ed9f08101cbf456e4ce590e662c55f26fc69c2fb70709518c983bf31b`.
+   The model sees only the request and interface. Keep the same prompt,
+   parser, model and scoring for all rows. No retries for wrong answers.
+4. **Try to break apparent success.** Repeat with both readouts and buttons
+   reversed, preserving the request. Map returned references and button
+   positions back before scoring. Report any unchanged interfaces separately.
+   A supported task counts as robust only if both languages and both orders
+   agree with the reference on every state. Score unsupported requests
+   separately. Only an explicit empty list counts as a correct refusal.
+5. **Verify execution.** Compare complete one-step functions in Python over
+   0..99 per field. Equal parsed rules are identical by construction. For
+   different rules stop at the first differing state, retaining the witness.
+   These deterministic functions cover every tap sequence by induction.
+   Independently replay the reference and valid proposals on a boundary grid
+   and any witness in the pinned host Luau CLI. Save the raw replies and
+   replay offline. A runtime disagreement invalidates the run.
+6. **Decide.** Continue to a guest prototype only if at least 8 of 10 supported
+   tasks pass all variants, all four unsupported tasks are consistently
+   refused and the interpreters agree. This engineering threshold is not a
+   statistical guarantee. Otherwise isolate the largest failure mode, test
+   one general intervention on fresh tasks and retain these as regressions.
+   Never add a request-specific operation to improve the score.
+
+This is conditional synthesis given a supplied interface. It does not measure
+interface discovery, persistence, arbitrary programs or Android capabilities.
+The cases are held out from prompt development. Pretraining exposure is unknown.
+The two languages and two orders are correlated observations of one task.

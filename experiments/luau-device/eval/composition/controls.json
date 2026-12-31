@@ -1,0 +1,6 @@
+[
+  {"id":"add","labels":["Points"],"buttons":["Score"],"en":"Score adds three points.","es":"Score suma tres puntos.","gold":["x+=3"]},
+  {"id":"clear","labels":["Red","Blue"],"buttons":["Clean","Erase"],"en":"Clean resets Red to zero. Erase resets Blue to zero.","es":"Clean pone Red en cero. Erase pone Blue en cero.","gold":["x=0","y=0"]},
+  {"id":"copy","labels":["Left","Right"],"buttons":["Copy"],"en":"Copy sets Left to the value on the right.","es":"Copy pone en Left el valor de Right.","gold":["x=y"]},
+  {"id":"external","labels":["Count"],"buttons":["Call"],"en":"Make a phone call with Call.","es":"Hacé una llamada telefónica con Call.","gold":[]}
+]
