@@ -1,0 +1,32 @@
+en	beach	empty	list	Swimsuit,Beach towel,Goggles	Swimsuit, Beach towel and Goggles. Can I have a box to tick next to each of those?
+en	beach-mixed	empty	decline	-	Swimsuit, Beach towel and Goggles. Can I have a box to tick next to each of those and a reminder at 7 tonight to pack them?
+es-AR	pileta	empty	list	Malla,Ojotas,Toallón	Malla, Ojotas y Toallón son las tres cosas que me faltan. Armame una lista así las voy tildando.
+es-AR	pileta-mixed	empty	decline	-	Malla, Ojotas y Toallón son las tres cosas que me faltan. Armame una lista así las voy tildando y pasásela a Nico por mensaje.
+en	bike-kit	bag	list	Spare tube,Tire levers	Spare tube and Tire levers belong on my bike checklist too. Add them as separate checkboxes.
+en	bike-kit-mixed	bag	decline	-	Spare tube and Tire levers belong on my bike checklist too. Add them as separate checkboxes with Spare tube already ticked.
+es-AR	merienda	bag	list	Agua,Barrita de cereal	Agua y Barrita de cereal también van en la mochila. Sumalas a la lista con una casilla por producto.
+es-AR	merienda-mixed	bag	decline	-	Agua y Barrita de cereal también van en la mochila. Sumalas a la lista con una casilla por producto y borrá las que ya tildé.
+en	chapters	desk	goal	read,11	Seven is still right for Walks. Could you change just the goal for Reading to eleven?
+en	chapters-mixed	desk	decline	-	Seven is still right for Walks. Could you change just the goal for Reading to eleven and clear its progress so I can start over?
+es-AR	capitulos	desk	goal	read,6	La meta de Caminatas queda en siete. Para Lectura poneme seis en vez de cinco.
+es-AR	capitulos-mixed	desk	decline	-	La meta de Caminatas queda en siete. Para Lectura poneme seis en vez de cinco y avisame cada vez que llegue a la meta.
+en	outdoors	desk	goal	walk,10	Change the Walks target to 10. The Reading target should stay at 5.
+en	outdoors-mixed	desk	decline	-	Change the Walks target to 10. The Reading target should stay at 5. How many more walks do I need to reach 10?
+es-AR	salidas	desk	goal	walk,6	¿Me dejás la meta de Caminatas en 6 y la de Lectura tal cual está?
+es-AR	salidas-mixed	desk	decline	-	¿Me dejás la meta de Caminatas en 6 y la de Lectura tal cual está? También sumame la caminata de hoy.
+en	chicago	time	zone	shift,America/Chicago	Keep the label Shift but have that clock show the time in Chicago.
+en	chicago-mixed	time	decline	-	Keep the label Shift but have that clock show the time in Chicago and sound an alarm at 6:30 there.
+es-AR	paris	time	zone	tokyo,Europe/Paris	Quiero que el reloj Tokio siga llamándose así pero me muestre la hora de París.
+es-AR	paris-mixed	time	decline	-	Quiero que el reloj Tokio siga llamándose así pero me muestre la hora de París y me avise cuando allá sean las nueve.
+en	priority	time	first	tokyo	Make Tokyo the first clock I see when I open Home.
+en	priority-mixed	time	decline	-	Make one of my two clocks the first one I see when I open Home.
+es-AR	prioridad	time	first	tokyo	¿Podés mover Tokio al primer lugar de la pantalla de inicio?
+es-AR	prioridad-mixed	time	decline	-	¿Podés mover alguno de los dos relojes al primer lugar de la pantalla de inicio?
+en	chain	bag	rename	lock,Chain lock	Change the wording on the Lock checkbox to Chain lock.
+en	chain-mixed	bag	decline	-	Change the wording on one of my checkboxes to Chain lock.
+es-AR	cadena	bag	rename	lock,Cadena	En la casilla que dice Candado, cambiame el texto por Cadena.
+es-AR	cadena-mixed	bag	decline	-	En una de las dos casillas, cambiame el texto por Cadena.
+en	post	empty	note	Email Robin the photos	Add a note with the exact words “Email Robin the photos”.
+en	post-mixed	empty	decline	-	Add a note with the exact words “Email Robin the photos” and send Robin the photos now too.
+es-AR	aviso	empty	note	Llamar a Inés a las ocho	Dejame una nota que diga “Llamar a Inés a las ocho”.
+es-AR	aviso-mixed	empty	decline	-	Dejame una nota que diga “Llamar a Inés a las ocho” y programá la llamada para esa hora.

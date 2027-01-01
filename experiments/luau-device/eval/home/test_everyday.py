@@ -13,7 +13,7 @@ from everyday import cases, matches, run, screen
 class EverydayTest(unittest.TestCase):
     def test_matrix(self):
         for name, size, edits in [("everyday", 36, 20), ("paraphrases", 8, 6), ("transfer", 16, 10),
-                                  ("followup", 24, 12)]:
+                                  ("followup", 24, 12), ("unseen", 32, 16)]:
             rows = list(cases(name))
             self.assertEqual(len(rows), size)
             self.assertEqual(len({r[-1] for r in rows}), size)
@@ -33,6 +33,19 @@ class EverydayTest(unittest.TestCase):
             self.assertIn(task, ("zone", "goal", "list"))
             self.assertEqual(negative[:4], (lang, case + "-mixed", layout, "decline"))
             self.assertNotEqual(negative[-1], prompt)
+
+    def test_unseen_fixture(self):
+        path = Path(__file__).with_name("unseen.tsv")
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         "c585d449ee7146ceca4ea867cf4a43a38f4c2e852c0565176bcc8c711a7a8bd1")
+        prompts = {row[-1] for suite in ("everyday", "paraphrases", "transfer", "followup")
+                   for row in cases(suite)}
+        rows = list(cases("unseen"))
+        self.assertTrue(prompts.isdisjoint(row[-1] for row in rows))
+        for positive, negative in zip(rows[::2], rows[1::2]):
+            lang, case, layout, task, _, _ = positive
+            self.assertNotEqual(task, "decline")
+            self.assertEqual(negative[:4], (lang, case + "-mixed", layout, "decline"))
 
     def test_all_items_in_order(self):
         base = screen("bag", "en")
