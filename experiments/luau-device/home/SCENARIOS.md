@@ -52,11 +52,16 @@ private taps on Android and require approval for every proposed layout.
    Tap three times, once and check the box respectively. Reduce Reading to
    two, rename the checked item and add one more session. Discard a theme
    preview, restart and undo. Expect 4/5, 1/7 and Library card still checked.
-2. Ask the local model for two packing checkboxes. Expect one preview with
+2. Start a fresh live session with Reading and Walks. Log one Reading.
+   Ask for nine Walks while leaving Reading alone. Expect 1/5 and 0/9.
+   Discard and check the saved journal, then undo the starting layout.
+   Ask for Tent and Compass before specifying a checklist. Verify two
+   disabled boxes and discard. Neither preview should change saved data.
+3. Ask the local model for two packing checkboxes. Expect one preview with
    both disabled. Save, tick only Charger and ask to hide the packed item.
    No private state was supplied, so require a decline and unchanged files.
    Rename Charger to Adapter. Confirm its tick on preview, restart and undo.
-3. Keep the checklist. Seed a London clock labeled Shift and a Tokyo clock.
+4. Keep the checklist. Seed a London clock labeled Shift and a Tokyo clock.
    Ask for Seoul time on Shift and save. In Spanish, ask to switch Shift to
    Madrid time and wake you at eight. Expect no preview. Compare the saved
    layout and undo snapshot before and after the decline and after restart.

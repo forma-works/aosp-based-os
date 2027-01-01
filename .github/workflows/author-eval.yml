@@ -6,7 +6,12 @@ on:
     paths:
       - '.github/workflows/author-eval.yml'
       - 'experiments/luau-device/eval/home/**'
+      - 'experiments/luau-device/eval/results/everyday-*.jsonl'
+      - 'experiments/luau-device/eval/results/paraphrases-*.jsonl'
+      - 'experiments/luau-device/eval/results/transfer-*.jsonl'
+      - 'experiments/luau-device/eval/results/followup-*.jsonl'
       - 'experiments/luau-device/home/local_model.py'
+      - 'experiments/luau-device/home/targets.py'
 permissions:
   contents: read
 jobs:

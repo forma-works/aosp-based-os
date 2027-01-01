@@ -1,4 +1,4 @@
-name: Expense conversation on Android
+name: Home conversations on Android
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,9 @@ on:
       - '.github/workflows/local-author.yml'
       - 'experiments/luau-device/home/run-local.sh'
       - 'experiments/luau-device/home/local_model.py'
+      - 'experiments/luau-device/home/check.py'
+      - 'experiments/luau-device/home/routines.py'
+      - 'experiments/luau-device/home/targets.py'
 permissions:
   contents: read
 jobs:
@@ -23,9 +26,13 @@ jobs:
         run: bash experiments/luau-device/start-emulator.sh 35
       - name: Generate the edits locally and verify native behavior
         run: |
-          home=experiments/luau-device/home
-          bash "$home/run-local.sh" python3 -B "$home/check.py" --serial emulator-5554 \
-            --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --live --record
+          export home=experiments/luau-device/home
+          bash "$home/run-local.sh" bash -eu -c '
+            python3 -B "$home/check.py" --serial emulator-5554 \
+              --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --live --record
+            python3 -B "$home/check.py" --serial emulator-5554 \
+              --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence/everyday" --live --everyday
+          '
       - name: Save synthetic evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

@@ -1,0 +1,17 @@
+generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys
+APK 725ef2e8c7d27c20cd82b7562daf24af8cd2c7852f34fa9cb33fa18b0b06ebf5
+PASS initial ('Ask Forma', 'My day')
+Local model in 8.67s: [['add', 'ledger', 'expenses', 'Expenses', 'ARS|category|food:Food,transit:Transit']]
+PASS budget ('PREVIEW', 'Add expense', 'ARS 0.00', 'Save layout')
+PASS cash ('ARS 1800.00', 'Food 100.0%')
+PASS split ('ARS 4500.00', 'Food 40.0%', 'Transit 60.0%', 'Set rate')
+PASS rate ('1 EUR = 1500 ARS', 'Edit rate')
+Local model in 9.67s: [['update', 'ledger', 'expenses', 'Expenses', 'EUR|payment|food:Food,transit:Transit,lodging:Lodging']]
+PASS converted ('PREVIEW', 'EUR 3.00', 'Cash 40.0%', 'Card 60.0%', 'Save layout')
+PASS third ('EUR 3.50', 'By payment  ·  3 expenses')
+PASS spending-restart ('EUR 3.50', 'Undo layout')
+PASS spending-undo ('Previous layout restored', 'ARS 5250.00', 'Undo expense')
+PASS remove-last ('ARS 4500.00', 'Food 40.0%', 'Transit 60.0%')
+Local model in 5.51s: []
+PASS mixed-request ('No supported change. Your home is unchanged.', 'ARS 4500.00', 'Ask Forma')
+PASS

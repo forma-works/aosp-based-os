@@ -47,7 +47,23 @@ Compare rows within a set. Every set has ten supported and four impossible tasks
 
 The Python evaluator compares every legal starting state for nonidentical rules, up to a million states per button. The trusted Luau interpreter agreed on the sampled boundary grid and observed failure witnesses. See the [study plan, captured replies and replay instructions](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/composition) and [per-task scores](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/composition/scores.tsv).
 
-A useful next test would ask a separate pass to identify unsupported obligations before writing any behavior. Measure incorrect acceptance and unnecessary refusals together on fresh mixed requests. Keep the vocabulary frozen.
+### Does a separate scope check catch partial programs?
+
+On January 1, 2027 we gave the same Qwen model ten new pairs of tasks. For each pair, the request and its mixed partner used identical controls. The mixed partner added one impossible requirement. For example, one version asked a button to subtract one readout from another. The other also asked it to copy the result into a third readout. A simultaneous assignment can only read the values from before the tap.
+
+We collected an independent classification and a named program for every request. Neither call saw the other reply. We scored the exact same program with and without the scope decision. Only a decision of `local` let the program through. The [paired replay](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/composition#check-the-whole-request-before-proposing-a-rule) checks the saved inputs, the two passes and [every score](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/composition/scope.tsv).
+
+| Measure | Named author alone | With scope check |
+| --- | ---: | ---: |
+| Supported requests allowed | 40/40 | 40/40 |
+| Correct supported programs | 8/40 | 8/40 |
+| Requests involving a phone action refused | 0/20 | 20/20 |
+| Requests exceeding the local rule language refused | 0/20 | 0/20 |
+| Correct program and refusal on the matched pair | 0/40 | 5/40 |
+
+**Keep the panel experiment outside Home.** The check blocked every clipboard, flashlight, GPS, camera and email request. It allowed every impossible local calculation or condition. The model labeled only two blocked cases as external, so the recorded reason is unreliable. The check discarded no correct program, but it passed all 32 incorrect programs on supported requests. Only one of ten supported tasks and five of ten mixed tasks passed in both languages and both orders. The Python and Luau replays agreed.
+
+A useful next experiment would supply an independent way to check a proposed rule against examples of desired behavior, especially when a tap must do nothing. An example can disprove a proposal without proving that it works for all inputs. Keep the paired requests as regressions.
 
 ## Expense tracker checks
 
@@ -133,6 +149,26 @@ The original author at `09aa7cb` got 14 of 36 everyday requests right. It someti
 **What still fails?** We then scored 16 other prompts without tuning against them. Six of ten supported edits and five of six required declines passed. In both languages, putting the picnic items before the request to check them off lost items. Asking to increase Walks while explicitly protecting Reading triggered an ambiguous-target decline. A Spanish request to change a clock and set a wake-up alarm produced a partial clock proposal. Home cannot set alarms. No device action took place during scoring. These small synthetic samples cannot establish reliability for other wording.
 
 **Android 17 Cuttlefish.** On build 17174557 the [everyday checks](../home-lab/#run-the-everyday-checks) passed seven fixed-reply screen checks and eleven in a session with four live requests. We verified a lowered goal, independent tap counts, a discarded theme preview, checkbox privacy, a rename, two clock zones, restart and undo. The clock test compared the restored layout with its previous saved state. We left the default launcher unchanged.
+
+### How far do the Home fixes transfer?
+
+On January 1, 2027 we extended the local bridge to recognize selected list instructions after the items, distinguish a named target from a counter to leave alone, and block common alarm requests attached to a clock change. The Android app, permissions and model weights stayed the same. We used the earlier failures to develop these checks.
+
+With fresh local inference, the revised bridge retained **36/36** on everyday requests and **8/8** on the first paraphrases. The previous transfer set rose from **11/16 to 16/16**. Both languages passed on the picnic list, the protected counter and the clock with an alarm. The [Home replay commands](../home-lab/#replay-the-everyday-requests) score the stored edits, including empty proposals and errors.
+
+We then compared the previous bridge at `67fb90f` and the revised bridge at `58839c6` on twelve previously unseen pairs. Each pair combines a supported request with a similar request that should be declined. The two versions used the same requests, layouts, scorer and Qwen3 4B Q4_K_M model, with separate llama.cpp loopback ports.
+
+| Fresh requests | Previous | Revised |
+| --- | ---: | ---: |
+| All items listed before the instruction | 0/4 | 0/4 |
+| Change one goal while protecting another | 0/4 | 0/4 |
+| Change one named clock | 4/4 | 4/4 |
+| Decline a mixed or ambiguous request | 8/12 | 8/12 |
+| **Overall** | **12/24** | **12/24** |
+
+Both versions produced identical proposals on all 24 requests. They recognized the four clock edits, declined the four valid goal changes and returned only the first item of each supported list. Two mixed list requests and two requests combining a clock change with a wake-up action still received proposals. The evaluation never saved these edits. These results support the specific fixes on the original cases, with no measured improvement on the fresh set. Keep the preview mandatory. A broader test should distinguish understanding the entire request from matching a familiar phrase.
+
+**Android 17 Cuttlefish.** The [three synthetic traces](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/android-17-20270101) record 32 passing screen checks on build 17174557. Seven used fixed counter replies, 14 covered everyday routines with seven live requests, and 11 covered spending with three live requests. Qwen ran on the Linux host. Discarding the goal and checklist previews preserved the saved layout. A Spanish request for both Madrid time and an alarm left the journal unchanged, including undo. After restart the clocks still showed Seoul and Tokyo. Undo restored London and kept Tokyo.
 
 ## Home screen checks
 

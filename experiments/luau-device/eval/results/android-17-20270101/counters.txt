@@ -1,0 +1,10 @@
+generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys
+APK 725ef2e8c7d27c20cd82b7562daf24af8cd2c7852f34fa9cb33fa18b0b06ebf5
+PASS initial ('Ask Forma', 'My day')
+PASS routine ('PREVIEW', '0 / 5', '0 / 7', 'Save layout')
+PASS progress ('3 / 5', '1 / 7', 'Library card')
+PASS over-goal ('PREVIEW', '3 / 2', '1 / 7', 'Card', 'Save layout')
+PASS four ('4 / 2', '1 / 7', 'Card')
+PASS after-restart ('4 / 2', '1 / 7', 'Undo layout')
+PASS after-undo ('4 / 5', '1 / 7', 'Library card', 'Previous layout restored')
+PASS

@@ -85,3 +85,42 @@ There is no oracle in a real user session to catch a well-formed wrong rule.
 Read the [frozen study plan](PLAN.md) before interpreting these small,
 correlated samples. Once seen, these cases are regression tests. Use new
 tasks to evaluate a different authoring design.
+
+## Check the whole request before proposing a rule
+
+A request can ask for both a counter change and a phone action. A valid
+increment on its own would still be a mistake. The paired study measures
+how often a separate scope decision would block such partial proposals
+and how many correct programs it would also discard.
+
+Replay the two independent transcripts and verify [scope.tsv](scope.tsv).
+
+~~~sh
+c=experiments/luau-device/eval/composition
+python3 -B "$c/scope.py" --check --luau luau
+~~~
+
+Omit `--luau luau` to score with Python alone. Each trial has a named
+program in [unfiltered.jsonl](unfiltered.jsonl) and a separate decision
+in [scope.jsonl](scope.jsonl). The author never sees the decision. Only
+`local` lets the original proposal through. An invalid decision fails the
+trial. Both `external` and `unexpressible` block the proposal. These two
+labels are model predictions. The score checks whether blocking was right,
+without awarding extra credit for the reason.
+
+A complete pair needs a correct program on the supported request **and**
+a refusal on its mixed partner in the same language and order. The
+`robust` counts instead require success across all variants of a task.
+The second pass cannot repair a wrong program.
+
+For a fresh capture with the same server configuration as above, use a
+new directory. Both commands can share one server sequentially. The lab
+also supports two servers on separate loopback ports with `--port`.
+Keep the original captures when testing changes.
+
+~~~sh
+out=$(mktemp -d)
+python3 -B "$c/scope.py" --capture "$out/scope.jsonl"
+python3 -B "$c/evaluate.py" scope "$out/unfiltered.jsonl" --live --named
+python3 -B "$c/scope.py" --directory "$out" --luau luau
+~~~

@@ -270,6 +270,7 @@ def exercise(args):
             import routines
             with d.capture(args.record, "everyday"):
                 if args.live:
+                    routines.scoped_previews(d)
                     routines.packing(d)
                     routines.clocks(d)
                 else:
@@ -309,8 +310,8 @@ if __name__ == "__main__":
     parser.add_argument("--apk", required=True, type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--as-home", action="store_true", help="Temporarily assign HOME on a disposable guest")
-    parser.add_argument("--everyday", action="store_true", help="Run counters, or packing and clocks with --live")
-    parser.add_argument("--live", action="store_true", help="Use the local model for spending or packing")
+    parser.add_argument("--everyday", action="store_true", help="Run counters, or goal, checklist and clock requests with --live")
+    parser.add_argument("--live", action="store_true", help="Use the local model for spending or everyday requests")
     parser.add_argument("--record", action="store_true", help="Capture the full synthetic screen")
     try:
         exercise(parser.parse_args())

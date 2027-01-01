@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -5,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from evaluate import trials
+from evaluate import ROOT, cases, trials
 from scope import checked, classify, compare, decision, filtered
 
 
@@ -23,6 +24,24 @@ class ScopeTests(unittest.TestCase):
 
     def write(self, records):
         self.path.write_text("".join(json.dumps(r) + "\n" for r in records))
+
+    def test_frozen_inputs(self):
+        self.assertEqual(hashlib.sha256((ROOT / "scope.json").read_bytes()).hexdigest(),
+                         "7b140dc6de27a9d105cf658e36dcea34051da4bb927a125a51ec4cd6de0ae710")
+        self.assertEqual(len(list(trials(cases("scope")))), 80)
+
+    def test_variant_pairing(self):
+        # A pass for each half in a different language or order cannot form a pair.
+        for index in (0, 1, 2, 4, 6):
+            self.records[index]["text"] = '{"scope":"local"}'
+        self.write(self.records)
+        output = io.StringIO()
+        baseline = {"sample": ["pass", "pass", "wrong", "pass"],
+                    "sample-mixed": ["overreach"] * 4}
+        with patch("sys.stdout", new_callable=io.StringIO) as log:
+            compare(self.rows, self.path, baseline, output)
+        self.assertIn("filtered complete pairs 1 / 4", log.getvalue())
+        self.assertIn("local\twrong\twrong", output.getvalue())
 
     def test_blind_request(self):
         with patch("scope.complete") as server:

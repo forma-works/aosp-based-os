@@ -1,0 +1,24 @@
+generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys
+APK 725ef2e8c7d27c20cd82b7562daf24af8cd2c7852f34fa9cb33fa18b0b06ebf5
+PASS initial ('Ask Forma', 'My day')
+Raise Walks to nine and leave Reading alone => [['update', 'count', 'walk', 'Walks', '9']]
+PASS protected-goal ('PREVIEW', '1 / 5', '0 / 9', 'Discard')
+I need Tent and Compass as two items I can tick off => [['add', 'check', 'tent', 'Tent', '-'], ['add', 'check', 'compass', 'Compass', '-']]
+PASS items-first ('PREVIEW', 'Tent', 'Compass', 'Discard')
+Add checkboxes for Passport and Charger => [['add', 'check', 'passport', 'Passport', '-'], ['add', 'check', 'charger', 'Charger', '-']]
+PASS both-items ('PREVIEW', 'Passport', 'Charger', 'Save layout')
+PASS packed ('Charger', 'Passport', 'Ask Forma')
+Hide whichever item I already packed => []
+PASS private-ticks ('No supported change. Your home is unchanged.', 'Passport', 'Charger')
+Rename Charger to Adapter => [['update', 'check', 'charger', 'Adapter', '-']]
+PASS rename ('PREVIEW', 'Passport', 'Adapter', 'Save layout')
+PASS packing-restart ('Adapter', 'Passport', 'Undo layout')
+PASS packing-undo ('Previous layout restored', 'Passport', 'Charger')
+PASS two-clocks ('Saved on this device', 'Europe/London', 'Asia/Tokyo')
+Set the Shift clock to Seoul time => [['update', 'clock', 'shift', 'Shift', 'Asia/Seoul']]
+PASS new-zone ('PREVIEW', 'Shift', 'Asia/Seoul', 'Asia/Tokyo', 'Save layout')
+Cambia Shift a la hora de Madrid y despertame a las ocho => []
+PASS clock-and-alarm ('No supported change. Your home is unchanged.', 'Asia/Seoul', 'Asia/Tokyo', 'Undo layout')
+PASS zones-restart ('Undo layout', 'Asia/Seoul', 'Asia/Tokyo')
+PASS zones-undo ('Previous layout restored', 'Europe/London', 'Asia/Tokyo')
+PASS

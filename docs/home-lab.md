@@ -50,11 +50,17 @@ Ask the [local author](../spending/#run-the-conversation) for “Add checkboxes 
 
 Try “Lista de compras: Pan, Leche y Café” or “Shopping list: Milk, Bread, Coffee”. For an explicit list the host splits the items on commas, semicolons and the words *and* or *y*. The model sees only the request and must return the same labels in order. The bridge checks every label, generates distinct IDs and submits the complete edit list to the existing Luau recipe. If a box repeats an existing label or the result would exceed eight cards, the bridge declines the whole list. Rephrase item names that contain a separator. A request outside the recognized list forms can still produce an incomplete proposal. Review every item before saving.
 
+You can also put the items first. Try “I need Tea, Coffee and Cake as three items I can tick off” or “Dejame Té y Café para ir tildando”. Check that the preview has one box per item. The bridge recognizes a limited set of endings and checks an explicit count in the English form. A mismatch in a recognized list cancels the proposal.
+
+When two counters are visible, you can name the one to leave unchanged. Try “Raise Walks to nine. Leave Reading alone.” The review checks that just one proposed goal changes and that the other clause names a different counter. It rejects a rename, a change to the protected counter or an unclear target. Check the proposed number before saving.
+
 For a clock labeled Shift, try “Set the Shift clock to Seoul time”. For a clock labeled Turno try “Cambiá Turno a la hora de Nueva York”. When one existing clock is named explicitly in a time change, the model gets the request and clock label and proposes a time zone. The bridge checks the zone against the host time-zone database and preserves the card ID and label. Android checks its own list of available zones before rendering. The system time zone stays unchanged.
+
+Now ask “Cambiá Turno a la hora de Madrid y despertame a las ocho”. Home cannot set an alarm. The local bridge checks common alarm and wake-up instructions in English and Spanish, even if the model returns a valid zone. Expect **No supported change** and the previous clocks. These language checks cannot catch every phrasing. Discard any preview that only covers part of a request.
 
 ### Run the everyday checks
 
-Use the same clean guest and APK as in the Android checks below. Each command needs an empty install slot and a new evidence directory. The first uses fixed replies. The second requires the local llama.cpp server and uses live replies for the checklist, the private-state question, the rename and the change to Seoul time. The two starting clocks are fixtures.
+Use the same clean guest and APK as in the Android checks below. Each command needs an empty install slot and a new evidence directory. The first uses fixed replies. The second requires the local llama.cpp server. It sends seven live requests. First it previews a change to Walks while keeping Reading at one of five, then previews Tent and Compass as separate checkboxes. Both previews are discarded. The next five requests cover packing, private state, renaming, Seoul time and a Spanish request for Madrid time and an alarm. The starting counters and clocks are fixtures.
 
 ~~~sh
 python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" --apk "$out/home.apk" \
@@ -63,11 +69,11 @@ python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" --apk "$out/home.apk" \
     --everyday --live --evidence "$out/packing"
 ~~~
 
-Look for the Reading goal to change from five to two with three sessions already complete. Add one session, discard a theme change, restart and undo. Reading should show four of five, Walks one of seven, and Library card should still be checked. In the live journey, verify that renaming a packed item preserves its tick and undoing the zone edit leaves Tokyo and both checkboxes intact.
+Look for the Reading goal to change from five to two with three sessions already complete. Add one session, discard a theme change, restart and undo. Reading should show four of five, Walks one of seven, and Library card should still be checked. In the live journey, verify that renaming a packed item preserves its tick. After the mixed request, check that Seoul and Tokyo survive a restart and that undo restores London. The checker compares the saved journal before and after the declined request, including the undo snapshot.
 
 ### Replay the everyday requests
 
-The [recorded results](../research/#everyday-home-requests) include a baseline, two rounds of checklist phrasings and a separate set of follow-ups. From the repository root, replay all three final files without a model.
+The [recorded results](../research/#everyday-home-requests) include a baseline, two rounds of checklist phrasings and a separate set of follow-ups. From the repository root, replay the three December 31 captures without a model.
 
 ~~~sh
 bench=experiments/luau-device/eval/home
@@ -75,6 +81,15 @@ results=experiments/luau-device/eval/results
 for suite in everyday paraphrases transfer; do
     python3 -B "$bench/everyday.py" --suite "$suite" --replay "$results/$suite-b13560f.jsonl"
 done
+~~~
+
+To compare the next revision on the same requests, replay the January 1 captures. The new `followup` set pairs a supported request with a similar request that adds another task or leaves the target unclear.
+
+~~~sh
+for suite in everyday paraphrases transfer followup; do
+    python3 -B "$bench/everyday.py" --suite "$suite" --replay "$results/$suite-58839c6.jsonl"
+done
+python3 -B "$bench/everyday.py" --suite followup --replay "$results/followup-67fb90f.jsonl"
 ~~~
 
 Use `--suite everyday --replay "$results/everyday-09aa7cb.jsonl"` to see the original 36 replies. The first list implementation is recorded in `paraphrases-first.jsonl`. For a live run with the local server, replace `--replay` and its file with `--out` and a new path. These tests give the model a public layout per request. Use the Android checks above for continuity across turns, restarts and undo.

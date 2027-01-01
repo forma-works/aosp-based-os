@@ -32,3 +32,4 @@ jobs:
           c=experiments/luau-device/eval/composition
           python3 -B -m unittest discover -s "$c"
           python3 -B "$c/report.py" --check --luau luau
+          python3 -B "$c/scope.py" --check --luau luau

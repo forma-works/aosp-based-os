@@ -61,6 +61,34 @@ def ask_live(d, prompt):
     return d.respond(d.remote, author, (ticket, prompt, base))
 
 
+def scoped_previews(d):
+    # Keep a nonzero value on the explicitly protected counter. Neither
+    # discarding a preview nor undoing the fixture should save a new edit.
+    d.propose("Add Reading and Walks", [
+        ["add", "count", "read", "Reading", "5"],
+        ["add", "count", "walk", "Walks", "7"]])
+    d.tap("Save layout", d.screen("PREVIEW", "0 / 5", "0 / 7", "Save layout"))
+    d.tap("Add Reading", d.screen("Saved on this device", "Add Reading"))
+    d.screen("1 / 5", "0 / 7", "Ask Forma")
+    saved = d.saved()
+    ask_live(d, "Raise Walks to nine and leave Reading alone")
+    d.tap("Discard", d.screen("PREVIEW", "1 / 5", "0 / 9", "Discard",
+                              absent=["0 / 7"], capture="protected-goal"))
+    d.screen("Discarded", "1 / 5", "0 / 7", "Undo layout")
+    require(d.saved() == saved, "A goal preview changed saved progress or undo")
+    d.tap("Undo layout")
+    d.screen("Previous layout restored", "My day", absent=["Reading", "Walks", "Undo layout"])
+
+    saved = d.saved()
+    ask_live(d, "I need Tent and Compass as two items I can tick off")
+    nodes = d.screen("PREVIEW", "Tent", "Compass", "Discard", capture="items-first")
+    require(all(nodes[label].get("enabled") == "false" for label in ("tent", "compass")),
+            "Items were editable before approval")
+    d.tap("Discard", nodes)
+    d.screen("Discarded", "Ask Forma", absent=["Tent", "Compass", "Undo layout"])
+    require(d.saved() == saved, "Discarded checklist changed the saved layout")
+
+
 def packing(d):
     ask_live(d, "Add checkboxes for Passport and Charger")
     controls = d.screen("PREVIEW", "Passport", "Charger", "Save layout", capture="both-items")
