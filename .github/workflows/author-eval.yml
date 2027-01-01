@@ -1,6 +1,12 @@
 name: Bilingual author benchmark
 on:
   workflow_dispatch:
+    inputs:
+      compare_plans:
+        description: Compare both authors on the five synthetic Home suites
+        required: false
+        default: false
+        type: boolean
   push:
     branches: [main]
     paths:
@@ -12,10 +18,13 @@ on:
       - 'experiments/luau-device/eval/results/followup-*.jsonl'
       - 'experiments/luau-device/home/local_model.py'
       - 'experiments/luau-device/home/targets.py'
+      - 'experiments/luau-device/home/intent.py'
+      - 'experiments/luau-device/home/outcomes.py'
 permissions:
   contents: read
 jobs:
   evaluate:
+    if: ${{ !inputs.compare_plans }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -34,5 +43,40 @@ jobs:
         with:
           name: author-scores-${{ github.sha }}
           path: ${{ runner.temp }}/trials.jsonl
+          retention-days: 7
+          if-no-files-found: ignore
+  compare:
+    if: inputs.compare_plans
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [everyday, paraphrases, transfer, followup, unseen]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check both authors and the scorer
+        run: |
+          python3 -B -m unittest discover -s experiments/luau-device/home
+          python3 -B -m unittest discover -s experiments/luau-device/eval/home
+      - name: Run both authors on the same synthetic layouts
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          mkdir "$RUNNER_TEMP/plans"
+          bash experiments/luau-device/home/run-local.sh bash -eu -c '
+            for author in baseline planned; do
+              python3 -B experiments/luau-device/eval/home/plans.py --author "$author" \
+                --suite "$SUITE" --out "$RUNNER_TEMP/plans/$SUITE-$author.jsonl"
+            done
+          '
+      - name: Preserve both transcripts including any incomplete run
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: plans-${{ matrix.suite }}-${{ github.sha }}
+          path: ${{ runner.temp }}/plans/
           retention-days: 7
           if-no-files-found: ignore

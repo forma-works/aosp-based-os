@@ -1,9 +1,26 @@
+from contextlib import contextmanager
+import io
+import json
+from pathlib import Path
+import runpy
 import subprocess
+import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 import bridge
 import local_model
-import json
+
+
+@contextmanager
+def planned_cli(*options):
+    argv = ["bridge.py", "--serial", "synthetic", "--planned", *options]
+    planner = Mock()
+    with tempfile.TemporaryDirectory() as work, patch.object(Path, "home", return_value=Path(work)), \
+            patch.object(sys, "argv", argv), patch.object(sys, "path", sys.path.copy()), \
+            patch.dict(sys.modules, {"guest": Mock(), "intent": planner}), \
+            patch("sys.stdout", io.StringIO()), patch("sys.stderr", io.StringIO()):
+        yield planner
 
 
 class AuthorTest(unittest.TestCase):
@@ -85,6 +102,51 @@ class AuthorTest(unittest.TestCase):
             guest.respond("runner", lambda *_: [["title", "hello\nworld"]])
         guest.shell.assert_not_called()
         guest.deliver.assert_called_once_with("id", b"declined")
+
+    def test_clarify_is_a_fixed_reply_only(self):
+        guest = object.__new__(bridge.Guest)
+        guest.request = lambda: ("id", "move one", [["v1", "blue", "Home"]])
+        guest.deliver = Mock()
+        guest.shell = Mock()
+        author = Mock(side_effect=bridge.ClarificationNeeded("untrusted text"))
+        self.assertEqual(guest.respond("runner", author), b"clarify")
+        guest.deliver.assert_called_once_with("id", b"clarify")
+        guest.deliver.reset_mock()
+        with self.assertRaises(ValueError):
+            guest.respond("runner", lambda *_: "clarify")
+        guest.deliver.assert_called_once_with("id", b"declined")
+        guest.shell.assert_not_called()
+
+    def test_script_planner_uses_same_exception_and_ticket(self):
+        # Loading bridge.py as __main__ must still catch exceptions imported by intent.
+        ticket = b"23fa0ed8-7f10-43a6-ba8c-96caa476d1dc"
+        request = ticket + b"\nMove one\nv1\tblue\tHome\ncheck\tbag\tBag\t-\ncheck\tkey\tKey\t-"
+        props = {"ro.kernel.qemu": b"1", "sys.boot_completed": b"1", "ro.product.cpu.abi": b"x86_64"}
+
+        def adb(command, **kwargs):
+            if "getprop" in command:
+                return Mock(stdout=props[command[-1]])
+            return Mock(stdout=request if "cat" in command else b"")
+
+        with planned_cli() as planner, patch.object(subprocess, "run", side_effect=adb) as shell:
+            planner.infer.side_effect = bridge.ClarificationNeeded("do not display")
+            runpy.run_path(str(bridge.HERE / "bridge.py"), run_name="__main__")
+        planner.infer.assert_called_once()
+        sent = [call.kwargs["input"] for call in shell.call_args_list if call.kwargs.get("input")]
+        self.assertEqual(sent, [ticket + b"\nclarify"])
+        targets = [call.args[0][-1] for call in shell.call_args_list if "mv" in call.args[0]]
+        self.assertEqual(targets, ["files/reply-" + ticket.decode()])
+
+    def test_planner_listener_and_exclusive_modes(self):
+        with patch.object(bridge, "Guest") as guest:
+            with planned_cli("--listen") as planner, patch.object(bridge, "listen") as listen:
+                bridge.main()
+                self.assertIs(listen.call_args.args[-1], planner.infer)
+            for other in [("--local",), ("--codex",), ("--edits", "file")]:
+                with planned_cli(*other), self.assertRaises(SystemExit) as invalid:
+                    bridge.main()
+                self.assertEqual(invalid.exception.code, 2)
+            guest.assert_called_once_with("synthetic")
 
     def test_manual_adapter_without_inference(self):
         def answer(args, **kw):

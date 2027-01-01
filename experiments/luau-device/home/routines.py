@@ -147,3 +147,37 @@ def clocks(d):
     d.tap("Undo layout", nodes)
     d.screen("Previous layout restored", "Europe/London", "Asia/Tokyo", capture="zones-undo")
     require(d.saved() == saved.split("\n\n")[0], "Undo changed the packing list or clock order")
+
+
+def planned(d):
+    """Ask, clarify, rephrase, preview and discard against the same saved state."""
+    from intent import infer
+    d.propose("Add Reading and Walks", [
+        ["add", "count", "read", "Reading", "5"],
+        ["add", "count", "walk", "Walks", "7"]])
+    d.tap("Save layout", d.screen("PREVIEW", "0 / 5", "0 / 7", "Save layout"))
+    d.tap("Add Reading", d.screen("Saved on this device", "Add Reading"))
+    d.screen("1 / 5", "0 / 7", "Ask Forma")
+    saved = d.saved()
+
+    def ask(prompt):
+        ticket, base = d.ask(prompt)
+        require(all(len(row) == 4 for row in base[1:]), "Private taps reached the planner")
+        d.respond(d.remote, infer, (ticket, prompt, base))
+
+    ask("Set one of the counters to a goal of nine")
+    d.screen("Which card do you mean? Ask again with its name.", "Ask Forma", "1 / 5", "0 / 7",
+             absent=["PREVIEW", "Save layout"], capture="choose-counter")
+    require(d.saved() == saved and d.pending() is None, "Ambiguous request changed state")
+    ask("Set Walks to nine and leave Reading alone")
+    d.tap("Discard", d.screen("PREVIEW", "1 / 5", "0 / 9", "Discard", capture="named-counter"))
+    d.screen("Discarded", "1 / 5", "0 / 7", "Undo layout")
+    require(d.saved() == saved, "Discard changed state")
+    ask("Set Walks to nine and email the result to Pat")
+    d.screen("No supported change. Your home is unchanged.", "Ask Forma", "1 / 5", "0 / 7",
+             absent=["PREVIEW", "Save layout"], capture="incomplete-request")
+    require(d.saved() == saved, "Partial request changed state")
+    restart(d)
+    d.tap("Undo layout", d.screen("Undo layout", "1 / 5", "0 / 7"))
+    d.screen("Previous layout restored", "My day", absent=["Reading", "Walks", "Undo layout"],
+             capture="planned-undo")

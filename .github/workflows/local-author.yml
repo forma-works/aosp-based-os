@@ -10,6 +10,8 @@ on:
       - 'experiments/luau-device/home/check.py'
       - 'experiments/luau-device/home/routines.py'
       - 'experiments/luau-device/home/targets.py'
+      - 'experiments/luau-device/home/intent.py'
+      - 'experiments/luau-device/home/outcomes.py'
 permissions:
   contents: read
 jobs:
@@ -32,6 +34,8 @@ jobs:
               --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --live --record
             python3 -B "$home/check.py" --serial emulator-5554 \
               --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence/everyday" --live --everyday
+            python3 -B "$home/check.py" --serial emulator-5554 \
+              --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence/planned" --planned
           '
       - name: Save synthetic evidence
         if: always()

@@ -11,7 +11,7 @@ import time
 import uuid
 from xml.etree import ElementTree
 
-from bridge import Guest, HERE, PACKAGE, program
+from bridge import ClarificationNeeded, Guest, HERE, PACKAGE, program
 from probes import check_recipe
 
 sys.path.insert(0, str(HERE.parent / "eval"))
@@ -173,6 +173,19 @@ def journey(d):
     nodes = d.screen("2 / 6", "Passport", capture="packed")
     require(nodes["passport"].get("checked") == "true", "Checkbox did not persist")
     before = d.saved()
+
+    def ambiguous(*_):
+        raise ClarificationNeeded()
+
+    prompt = "Move one of my cards to the top"
+    ticket, context = d.ask(prompt)
+    d.respond(d.remote, ambiguous, (ticket, prompt, context))
+    nodes = d.screen("Which card do you mean? Ask again with its name.", "Ask Forma",
+                     "Undo layout", "2 / 6", "Passport", capture="clarify",
+                     absent=["PREVIEW", "Save layout", "Cancel request"])
+    require(d.pending() is None and d.saved() == before and nodes["passport"].get("checked") == "true",
+            "Clarification left a pending request or changed progress or undo")
+
     ticket, context = d.ask(EDIT)
     require(all(len(row) == 4 for row in context[1:]), "Live values leaked to author")
     candidate = d.shell(d.remote, data=program(context, NIGHT), timeout=5)
@@ -266,7 +279,11 @@ def exercise(args):
             d.screen(package="com.android.settings")
             d.shell("input", "keyevent", "KEYCODE_HOME")
             d.screen("My day", "Ask Forma", capture="system-home")
-        if args.everyday:
+        if args.planned:
+            import routines
+            with d.capture(args.record, "planned"):
+                routines.planned(d)
+        elif args.everyday:
             import routines
             with d.capture(args.record, "everyday"):
                 if args.live:

@@ -465,6 +465,23 @@ def infer(prompt, base):
     else:
         system, schema = SYSTEM, SCHEMA
         data = dict(layout=describe(base), request=prompt)
+    intent = complete(system, schema, data)
+    if labels is not None:
+        return compile_list(intent, labels, base)
+    if clock:
+        return review(prompt, base, compile_zone(intent, clock, base))
+    return review(prompt, base, compile_intent(intent, base))
+
+
+def unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate response field")
+    return obj
+
+
+def complete(system, schema, data):
+    """Make one constrained request. The caller must validate the response."""
     packet = json.dumps(data, ensure_ascii=False)
     request = {
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": packet}],
@@ -483,16 +500,11 @@ def infer(prompt, base):
         if response.status != 200 or len(raw) > 65536:
             raise InferenceUnavailable(f"Local inference failed ({response.status})")
         try:
-            choice = json.loads(raw)["choices"][0]
+            choice = json.loads(raw, object_pairs_hook=unique_fields)["choices"][0]
             text = choice["message"]["content"]
             if choice["finish_reason"] != "stop" or not isinstance(text, str) or len(text) > 16384:
                 raise ValueError("Incomplete response")
-            intent = json.loads(text)
-            if labels is not None:
-                return compile_list(intent, labels, base)
-            if clock:
-                return review(prompt, base, compile_zone(intent, clock, base))
-            return review(prompt, base, compile_intent(intent, base))
+            return json.loads(text, object_pairs_hook=unique_fields)
         except (IndexError, KeyError, TypeError) as error:
             raise ValueError("Invalid inference response") from error
     except (OSError, http.client.HTTPException) as error:

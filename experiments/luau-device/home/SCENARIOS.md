@@ -80,3 +80,21 @@ Freeze the bridge before inspecting the independent followup.tsv fixture
 Score the old and new author on the same twelve supported requests and
 twelve matched negatives. Report losses on valid requests separately from
 partial proposals. Do not tune against this set.
+
+## Whole-request planning study
+
+Freeze the opt-in planner, verifier, host checks and scorer before reading
+the independently authored unseen.tsv prompts. The SHA-256 is
+`c585d449ee7146ceca4ea867cf4a43a38f4c2e852c0565176bcc8c711a7a8bd1`.
+The two authors receive the same public layouts and requests. Run each once
+with the same pinned Qwen model, without retries or private state. Score
+all existing everyday sets again as regressions. Reserve the 16 fresh
+pairs (eight English, eight Argentine Spanish) for comparison.
+
+Measure exact supported edits, safe no-edit outcomes and pairs with both
+correct. Count clarifications separately. They count as no edit, without
+establishing that the question was useful. Count validation errors as misses.
+Compare time per request, including the second pass. Keep the planner opt-in
+unless it improves complete pairs, produces no fresh partial proposals and
+preserves all previously correct regression responses. Inspect failures
+without tuning on the new set. Always require preview and approval.

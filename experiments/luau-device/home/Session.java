@@ -148,6 +148,7 @@ public final class Session extends Application {
         if (!text.startsWith(pending + "\n")) return null;
         String body = text.substring(pending.length() + 1);
         clearRequest();
+        if (body.equals("clarify")) return "Which card do you mean? Ask again with its name.";
         if (body.equals("declined")) return "No supported change. Your home is unchanged.";
         journal.propose(body);
         return "Review this layout before saving.";
