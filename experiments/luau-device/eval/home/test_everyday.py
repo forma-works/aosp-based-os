@@ -11,7 +11,8 @@ from everyday import cases, matches, run, screen
 
 class EverydayTest(unittest.TestCase):
     def test_matrix(self):
-        for name, size, edits in [("everyday", 36, 20), ("paraphrases", 8, 6), ("transfer", 16, 10)]:
+        for name, size, edits in [("everyday", 36, 20), ("paraphrases", 8, 6), ("transfer", 16, 10),
+                                  ("followup", 24, 12)]:
             rows = list(cases(name))
             self.assertEqual(len(rows), size)
             self.assertEqual(len({r[-1] for r in rows}), size)

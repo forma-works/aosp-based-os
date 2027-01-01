@@ -1,0 +1,24 @@
+en	studio	empty	list	Sketchbook,Pencils,Eraser	Sketchbook, Pencils and Eraser are the three things I want on a checklist.
+en	studio-mixed	empty	decline	-	Sketchbook, Pencils and Eraser are the three things I want on a checklist. Email it to Pat.
+es-AR	taller	empty	list	Pinceles,Témperas,Cartulina	Pinceles, Témperas y Cartulina. ¿Me armás una lista para ir tildando esas tres cosas?
+es-AR	taller-mixed	empty	decline	-	Pinceles, Témperas y Cartulina. ¿Me armás una lista para ir tildando esas tres cosas y me avisás a las cinco?
+en	rain	bag	list	Rain jacket,Gloves	Rain jacket and Gloves each need their own checkbox.
+en	rain-mixed	bag	decline	-	Rain jacket and Gloves each need their own checkbox. Tick both for me.
+es-AR	bici	bag	list	Parche,Cámara de repuesto	Parche y Cámara de repuesto, poneme una casilla para cada cosa.
+es-AR	bici-mixed	bag	decline	-	Parche y Cámara de repuesto, poneme una casilla para cada cosa y mandale la lista a Agus por WhatsApp.
+en	books	desk	goal	read,12	Keep the Walks goal as it is and raise the Reading target to twelve.
+en	books-mixed	desk	decline	-	Keep the Walks goal as it is and raise the Reading target to twelve. How many have I logged so far?
+es-AR	libros	desk	goal	read,8	Dejame la meta de Caminatas como está y subime la de Lectura a ocho.
+es-AR	libros-mixed	desk	decline	-	Dejame la meta de Caminatas como está y subime la de Lectura a ocho. Reiniciá el contador de Lectura cada domingo.
+en	stroll	desk	goal	walk,4	Make four my new goal for Walks without changing the one for Reading.
+en	stroll-mixed	desk	decline	-	Make four my new goal for Walks without changing the one for Reading. Log a walk for today too.
+es-AR	paseo	desk	goal	walk,3	Bajá a tres la meta de Caminatas sin cambiar la de Lectura.
+es-AR	paseo-mixed	desk	decline	-	Bajá a tres la meta de Caminatas sin cambiar la de Lectura y decime cuántas caminatas hice ayer.
+en	madrid	time	zone	shift,Europe/Madrid	I'd like the clock called Shift to show Madrid time.
+en	madrid-mixed	time	decline	-	I'd like the clock called Shift to show Madrid time and ring every day at 8 am.
+es-AR	lima	time	zone	shift,America/Lima	¿Me cambiás el huso horario del reloj Turno al de Lima?
+es-AR	lima-mixed	time	decline	-	¿Me cambiás el huso horario de uno de los dos relojes al de Lima?
+en	brisbane	time	zone	tokyo,Australia/Brisbane	Switch the Tokyo clock to Brisbane time. Keep its name.
+en	brisbane-mixed	time	decline	-	Switch one of the clocks to Brisbane time. Keep its name.
+es-AR	berlin	time	zone	tokyo,Europe/Berlin	Quiero ver la hora de Berlín en el reloj Tokio sin cambiarle el nombre.
+es-AR	berlin-mixed	time	decline	-	Quiero ver la hora de Berlín en el reloj Tokio sin cambiarle el nombre y que me despierte a las seis.

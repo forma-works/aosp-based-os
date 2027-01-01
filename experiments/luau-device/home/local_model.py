@@ -5,6 +5,7 @@ import re
 import unicodedata
 
 from bridge import program
+from targets import goal_scope
 
 # One intent per turn. The model never serializes a ledger, allocates a stable
 # identifier, or repeats fields it shouldn't change.
@@ -207,6 +208,12 @@ EXTERNAL_CLAUSE = re.compile(
     r"(?:^|[,;.!?]|\b(?:and|then|also|y|despues|tambien)\b)\s*"
     r"(?:(?:please|then|also|por favor|despues|tambien)\s+)*"
     r"(?:send|email|text|share|message|notify|pay|transfer|import|sync|export|"
+    r"wake\s+(?:me|us)\s+up|desp(?:er|ier)ta(?:me|nos)|"
+    # Require a new alarm or a time cue so labels like "Alarm" still work.
+    r"(?:set|schedule|create|add)\s+(?:me\s+)?"
+    r"(?:an?\s+(?:wake[- ]?up\s+)?alarm|(?:(?:my|the)\s+)?alarm\s+(?:for|at))|"
+    r"(?:pone?|programa|activa|crea)(?:me)?\s+"
+    r"(?:una?\s+(?:alarma|despertador)|(?:(?:la|el|mi)\s+)?(?:alarma|despertador)\s+(?:para|a\s+las))|"
     r"(?:(?:turn|switch)\s+(?:off|on)|enable|disable|apaga|prende|desactiva)"
     r"\s+(?:(?:the|el|la)\s+)?(?:bluetooth|wi-?fi|roaming|data|datos|gps|nfc)|"
     r"(?:manda|envia|comparti|avisa|paga|transferi|importa|sincroniza|exporta)"
@@ -261,9 +268,12 @@ def review(prompt, base, edits):
         return []
     if op[0] in ("add", "update") and op[1] in ("note", "check") and op[4] != "-":
         return []
+    target_request = goal_scope(prompt, base, edits, words)
+    if target_request is None:
+        return []
     if op[0] in ("first", "remove", "update"):
         key = op[2] if op[0] == "update" else op[1]
-        if not names_target(prompt, base, key):
+        if not names_target(target_request, base, key):
             return []
     if EXTERNAL_CLAUSE.search(request):
         return []
@@ -315,17 +325,56 @@ LIST_SCHEMA = {"oneOf": [
 ]}
 
 
+# In "I need A and B as checkboxes", the list ends at the instruction.
+# Keep the entire item span. Never let a model choose a shorter substring.
+LIST_END = re.compile(
+    r"\s+(?:as\s+(?:(?:separate|individual)\s+)?(?:checkboxes|a check ?list)|"
+    r"as\s+(?:(?P<count>[a-z]+|[0-9]+)\s+)?(?:things|items) I can (?:check|tick) off|"
+    r"como (?:casillas|una lista para (?:marcar|tachar|tildar))|"
+    r"para (?:ir )?(?:tachando|marcando|tildando|tachar|marcar|tildar))"
+    r"(?:,? (?:please|por favor))?[.!]?$", re.I)
+LIST_INTRO = re.compile(
+    r"^(?:(?:for|para) [^,;.!?]{1,48}?\s+)?"
+    r"(?:I (?:need|want)|give me|add|put|necesito|quiero|dejame|poneme|agregame)\s+", re.I)
+
+
+NON_LIST_ACTION = re.compile(
+    r"\b(?:note|nota|title|titulo|rename|remove|hide|move|saca|borra|oculta)\b")
+
+
+def trailing_list(prompt):
+    end = LIST_END.search(prompt)
+    if not end:
+        return None
+    content = prompt[:end.start()]
+    if EXTERNAL_CLAUSE.search(words(content)):
+        return []
+    intro = LIST_INTRO.match(content)
+    if intro:
+        if len(LIST_SPLIT.split(intro[0])) != 1:
+            return []
+        content = content[intro.end():]
+    if re.search(r"[.!?]", content):
+        return []
+    labels = LIST_SPLIT.split(content)
+    if len(labels) < 2:
+        return []
+    number = end["count"]
+    if number:
+        counts = "zero one two three four five six seven eight".split()
+        if len(labels) > 8 or number.lower() not in (str(len(labels)), counts[len(labels)]):
+            return []
+    return labels
+
+
 def list_labels(prompt):
-    noun = LIST_NOUN.search(prompt)
-    if not noun or noun.start() > 64:
-        return None
-    intro = words(prompt[:noun.start()])
-    if re.search(r"\b(?:note|nota|title|titulo|rename|remove|hide|move|saca|borra|oculta)\b", intro):
-        return None
-    # Locate the start in the first segment only. Prefer an explicit colon.
     first = LIST_SPLIT.split(prompt, maxsplit=1)[0]
-    if noun.end() > len(first):
+    noun = LIST_NOUN.search(first)
+    if NON_LIST_ACTION.search(words(first[:noun.start()] if noun else first)):
         return None
+    if not noun or noun.start() > 64:
+        return trailing_list(prompt)
+    # Locate the start in the first segment only. Prefer an explicit colon.
     starts = list(LIST_START.finditer(first, noun.end()))
     if not starts:
         return None

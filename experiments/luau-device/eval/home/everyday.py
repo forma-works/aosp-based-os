@@ -104,6 +104,6 @@ if __name__ == "__main__":
     files = parser.add_mutually_exclusive_group(required=True)
     files.add_argument("--out", type=Path)
     files.add_argument("--replay", type=Path)
-    parser.add_argument("--suite", choices=("everyday", "paraphrases", "transfer"), default="everyday")
+    parser.add_argument("--suite", choices=("everyday", "paraphrases", "transfer", "followup"), default="everyday")
     args = parser.parse_args()
     run(args.out or args.replay, args.replay is not None, args.suite)

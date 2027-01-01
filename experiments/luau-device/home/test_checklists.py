@@ -25,6 +25,24 @@ class ChecklistTest(unittest.TestCase):
         for changed in [labels[:2], labels[::-1], labels + ["Oil"], ["Cafe", *labels[1:]]]:
             self.assertEqual(self.compile(labels, base, changed), [])
 
+    def test_list_before_instruction(self):
+        for prompt in ("Tea, Coffee and Cake as checkboxes.",
+                       "For the train I need Tea, Coffee and Cake as three items I can tick off.",
+                       "Para mañana dejame Tea, Coffee y Cake para ir tildando.",
+                       "Quiero Tea, Coffee y Cake como casillas"):
+            with self.subTest(prompt=prompt):
+                labels = model.list_labels(prompt)
+                self.assertEqual(labels, ["Tea", "Coffee", "Cake"])
+                self.assertEqual(self.compile(labels, answer=labels[1:]), [])
+                self.assertEqual(len(self.compile(labels)), 3)
+        for prompt in ("I need A and B as three items I can tick off.",
+                       "Send mail and add A and B as checkboxes",
+                       "Agregame A y B y avisame para ir tachando.",
+                       "Call me. A and B as checkboxes"):
+            self.assertEqual(model.list_labels(prompt), [], prompt)
+        for prompt in ("Note: Tea and Coffee as checkboxes", "Buy Tea and Coffee"):
+            self.assertIsNone(model.list_labels(prompt), prompt)
+
     def test_atomic_limits(self):
         labels = [f"Bag {i}" for i in range(8)]
         self.assertEqual(len(self.compile(labels)), 8)
@@ -82,6 +100,40 @@ class ChecklistTest(unittest.TestCase):
             self.assertEqual(model.compile_zone(dict(zone, value=key), clocks[1], clocks), [])
         with self.assertRaises(ValueError):
             model.compile_zone(dict(zone, id="home"), clocks[1], clocks)
+
+    def test_partial_clock_reply_with_alarm(self):
+        # Force the model to return just the zone, even on mixed requests.
+        # A model decline would mask a missing review on the clock route.
+        clocks = self.blank + [["clock", "desk", "Desk", "Europe/London"]]
+        edit = [["update", "clock", "desk", "Desk", "Europe/Paris"]]
+        with patch.object(model.http.client, "HTTPConnection") as factory:
+            response = factory.return_value.getresponse.return_value
+            response.status = 200
+            body = json.dumps(dict(action="zone", value="Europe/Paris"))
+            choice = dict(finish_reason="stop", message=dict(content=body))
+            response.read.return_value = json.dumps(dict(choices=[choice])).encode()
+            for prompt, extras in [
+                ("Change Desk to Paris time", [" and wake me up at eight", ", then set an alarm",
+                                               " and please set my alarm for six"]),
+                ("Cambiá Desk a la hora de París", [" y despertame temprano", "; después despiértame",
+                                                    " y poneme el despertador a las seis",
+                                                    " y programá una alarma"])
+            ]:
+                self.assertEqual(model.infer(prompt, clocks), edit)
+                for extra in extras:
+                    with self.subTest(extra=extra):
+                        self.assertEqual(model.infer(prompt + extra, clocks), [])
+
+    def test_alarm_text_is_not_always_an_instruction(self):
+        for label, prompt in [("Alarm", "Set Alarm to Paris time"),
+                              ("Alarm", "Set the Alarm clock to Paris time"),
+                              ("Despertador", "Poné el Despertador en la hora de París")]:
+            base = self.blank + [["clock", "work", label, "Europe/London"]]
+            edit = [["update", "clock", "work", label, "Europe/Paris"]]
+            self.assertEqual(model.review(prompt, base, edit), edit)
+        note = [["add", "note", "memo", "Rest and set an alarm", "-"]]
+        self.assertEqual(model.review("Note: Rest and set an alarm", self.blank, note), note)
+        self.assertEqual(model.review("Note: Rest and set an alarm and wake me up", self.blank, note), [])
 
     def test_previous_prompts_use_the_same_schema(self):
         import sys

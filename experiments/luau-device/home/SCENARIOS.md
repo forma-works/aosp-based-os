@@ -57,5 +57,21 @@ private taps on Android and require approval for every proposed layout.
    No private state was supplied, so require a decline and unchanged files.
    Rename Charger to Adapter. Confirm its tick on preview, restart and undo.
 3. Keep the checklist. Seed a London clock labeled Shift and a Tokyo clock.
-   Ask for Seoul time on Shift. Check both zones across a restart and undo.
-   Compare the entire restored layout to its earlier saved representation.
+   Ask for Seoul time on Shift and save. In Spanish, ask to switch Shift to
+   Madrid time and wake you at eight. Expect no preview. Compare the saved
+   layout and undo snapshot before and after the decline and after restart.
+   Undo should restore the London clock and the entire previous layout.
+
+## Bilingual follow-up
+
+Use the previous everyday, paraphrases and transfer sets for development.
+Require the whole list in order when items precede the instruction. A goal
+change that also names an untouched counter must identify a single different
+target. Check mixed clock and alarm requests even if the model returns a
+well-formed time zone. Leave native state, permissions and preview unchanged.
+
+Freeze the bridge before inspecting the independent followup.tsv fixture
+(SHA-256 `3b64a5a4a3a6a239e3a3c93ec1d28a8c75abef0969cb62c792c7e3f07ba7457a`).
+Score the old and new author on the same twelve supported requests and
+twelve matched negatives. Report losses on valid requests separately from
+partial proposals. Do not tune against this set.
