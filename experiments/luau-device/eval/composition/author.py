@@ -55,6 +55,10 @@ def infer(data, constrained=False, port=18085, named=False):
     if constrained or named:
         del body["response_format"]
         body["grammar"] = grammar(len(data["readouts"]), len(data["buttons"]), interface)
+    return complete(body, port)
+
+
+def complete(body, port):
     if port not in (18085, 18086, 18087, 18088):
         raise ValueError("expected local lab port")
     client = http.client.HTTPConnection("127.0.0.1", port, timeout=120)

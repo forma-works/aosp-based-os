@@ -124,7 +124,7 @@ def evaluate(rows, path, cli=None, constrained=False, named=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=["controls", "blind", "fresh", "replica"])
+    parser.add_argument("suite", choices=["controls", "blind", "fresh", "replica", "scope"])
     parser.add_argument("transcript", type=Path)
     parser.add_argument("--live", action="store_true", help="create a new transcript")
     parser.add_argument("--luau", help="also check a pinned Luau CLI")

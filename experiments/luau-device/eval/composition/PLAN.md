@@ -78,3 +78,29 @@ lab. The result tests the entire representation change, including the revised
 prompt, output length and constrained prefixes. Do not isolate a causal
 effect for any one of these. Report correct behavior in each order and
 inspect incorrect accepted proposals. Close the study after this comparison.
+
+## Can a separate scope decision prevent partial programs?
+
+Freeze the named author, parser, interpreter, sampling settings and state
+comparison from 67fb90f. An independent author supplied ten new supported
+tasks and ten matched mixed requests in scope.json, SHA-256
+`7b140dc6de27a9d105cf658e36dcea34051da4bb927a125a51ec4cd6de0ae710`.
+Each mixed partner has the same controls and an unsupported requirement.
+Test both languages and both display orders. These 80 variants represent
+ten pairs, not 80 independent tasks.
+
+Use a separate, stateless Qwen3 4B Q4_K_M decision on just the request and
+named controls. Allow a proposal only for an explicit local decision.
+Record external effects and inexpressible local operations separately.
+For the comparison, also generate the unchanged named reply for **every**
+trial, including blocked requests. Neither call sees the other's output,
+any example from this set, the case ID, or the reference. Reuse that exact
+reply for allowed requests in the simulated two-stage pipeline. No retries
+or changes after opening the set. Invalid decisions count as failures.
+
+Report mixed requests allowed and supported requests blocked separately,
+then score behavior before and after the check. Count complete pairs where
+the supported program works and the mixed request is refused for the same
+language and order. The earlier threshold still applies, now with all ten
+mixed requests required to be refused in every variant. Cross-check the
+unchanged programs and references with Luau. No integration with Home.
