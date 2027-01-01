@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import time
+from unittest.mock import patch
 
 from everyday import cases, matches
 from bridge import ClarificationNeeded
@@ -76,15 +77,46 @@ def score(trial, record):
         if "verification" in plan:
             validate(plan["verification"], VERDICT)
             decision = plan["verification"]["result"]
-            if ((decision == "complete") != bool(reply)
-                    or (decision == "incomplete" and outcome != "decline")):
+            expected = "edit" if decision == "complete" else "decline"
+            if decision == "ambiguous" and len(trial["layout"][1:]) > 1:
+                expected = "clarify"
+            if outcome != expected:
                 raise ValueError("Inconsistent review decision")
         elif reply:
             raise ValueError("Edit without review")
     return matches(trial["layout"], trial["task"], trial["expected"], reply)
 
 
-def run(path, author, suite, replay=False):
+def check_trace(record, changes=None):
+    """Rebuild the proposal through the same author using only recorded responses."""
+    trace = record["plan"]
+    responses = [trace["plan"]]
+    if "verification" in trace:
+        responses.append(trace["verification"])
+    # The optional secondary author is never run offline. Feed back its accepted
+    # edit so the host can still enforce the planned action, kind and value.
+    with patch.object(local_model, "complete", side_effect=responses), \
+            patch.object(local_model, "infer", return_value=record["reply"]) as delegate:
+        try:
+            actual = propose("planned", record["request"], record["layout"])
+        except StopIteration as exc:
+            raise ValueError("Missing review decision") from exc
+    if delegate.called and "verification" in trace and not record["reply"]:
+        # A rejected delegated edit was never stored. Only its decision and
+        # outcome can be checked, which score() has already done.
+        return
+    if (changes is not None and actual["plan"] == trace and actual["reply"] == record["reply"] == []
+            and {actual["outcome"], record["outcome"]} == {"decline", "clarify"}):
+        # A newer host may ask a question in place of declining. Report it
+        # separately and always score the original response.
+        changes.append((record["suite"], record["language"], record["case"],
+                        record["outcome"], actual["outcome"]))
+        return
+    if any(actual[k] != record[k] for k in ("plan", "reply", "outcome")):
+        raise ValueError("Plan trace does not reproduce the recorded result")
+
+
+def run(path, author, suite, replay=False, *, changes=None):
     if author not in AUTHORS or suite not in SUITES:
         raise ValueError("Unknown author or suite")
     rows = list(cases(suite))
@@ -109,6 +141,8 @@ def run(path, author, suite, replay=False):
                 record = dict(trial, **propose(author, prompt, layout), passed=None)
             ok = score(trial, record)
             if replay:
+                if author == "planned" and record["outcome"] != "error":
+                    check_trace(record, changes)
                 if record["passed"] is not ok:
                     raise ValueError(f"Incorrect score for {lang} {name}")
             else:

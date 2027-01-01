@@ -16,6 +16,7 @@ on:
       - 'experiments/luau-device/eval/results/paraphrases-*.jsonl'
       - 'experiments/luau-device/eval/results/transfer-*.jsonl'
       - 'experiments/luau-device/eval/results/followup-*.jsonl'
+      - 'experiments/luau-device/eval/results/plans-*/**'
       - 'experiments/luau-device/home/local_model.py'
       - 'experiments/luau-device/home/targets.py'
       - 'experiments/luau-device/home/intent.py'

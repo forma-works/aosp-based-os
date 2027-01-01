@@ -94,6 +94,52 @@ python3 -B "$bench/everyday.py" --suite followup --replay "$results/followup-67f
 
 Use `--suite everyday --replay "$results/everyday-09aa7cb.jsonl"` to see the original 36 replies. The first list implementation is recorded in `paraphrases-first.jsonl`. For a live run with the local server, replace `--replay` and its file with `--out` and a new path. These tests give the model a public layout per request. Use the Android checks above for continuity across turns, restarts and undo.
 
+## Try whole-request planning
+
+Use this opt-in experiment with the [local model](../spending/#run-the-conversation) on a development host. Use a disposable guest with synthetic data. Start the server on loopback port 18085 and install the new APK before connecting the bridge. Run one listener at a time.
+
+~~~sh
+home=experiments/luau-device/home
+python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --planned --listen
+~~~
+
+With Reading and Walks visible as counters, ask “Set one of the counters to a goal of nine”. If the target is unclear, Home can ask **Which card do you mean? Ask again with its name.** This ends the pending request without a preview. Tap **Ask Forma** and enter a complete new request such as “Set Walks to nine and leave Reading alone”. Home has no conversational memory. Check both goals and tap **Discard**.
+
+The planner lists the requested effects, the target, any cards to preserve, the checklist labels and the proposed value. The host rejects a plan with multiple effects or an unsupported action. Adding several checkboxes together counts as one effect. The host resolves visible labels to card IDs and constructs the edits. For new clocks, new counters and expense charts it asks the existing author for the details and checks the operation type.
+
+A separate call to the same model sees the original request, public layout and compiled edits. It can accept the proposal, reject it as incomplete, or flag an ambiguous target. It cannot replace the edits. Only accepted proposals can reach the existing Luau recipe and Android preview. The model can misunderstand the same instruction twice. Check for missing items at either end of a list and make sure a card you asked to preserve has not changed.
+
+### Verify clarification on a guest
+
+Run this check separately from the interactive session. Use the same model server with the listener stopped, an empty install slot, the [built APK](#run-the-android-checks) and a new evidence directory. The test starts with one Reading session. It checks clarification, a new request naming Walks, discard, rejection of a combined edit and email request, restart and undo.
+
+~~~sh
+python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" --apk "$out/home.apk" \
+    --planned --evidence "$out/planned"
+~~~
+
+### Compare the two authors offline
+
+Replay the [recorded comparison](../research/#does-planning-improve-whole-request-edits) with Python. Each transcript records the public fixture, outcome and elapsed time. The planned arm also records the plan and the reviewer decision when reached. Replay compares stored replies with expected edits, then runs the host checks on the recorded plans and decisions. A rejected proposal from the secondary author retains only the decision and outcome. No model or Android device is required.
+
+~~~sh
+bench=experiments/luau-device/eval/home
+python3 -B "$bench/plan_report.py" --changes
+~~~
+
+To capture a new comparison on the same fixtures, start the pinned server and use a new directory. Running this again measures regression coverage. Use different prompts to evaluate generalization. The [benchmark workflow](https://github.com/forma-works/aosp-based-os/actions/workflows/author-eval.yml) can also collect both sets of transcripts with the `compare_plans` option.
+
+~~~sh
+capture=$(mktemp -d)
+for suite in everyday paraphrases transfer followup unseen; do
+    for author in baseline planned; do
+        python3 -B "$bench/plans.py" --suite "$suite" --author "$author" \
+            --out "$capture/$suite-$author.jsonl"
+    done
+done
+python3 -B "$bench/plan_report.py" --directory "$capture" --changes
+~~~
+
 ## Run the Android checks
 
 Use a clean x86_64 emulator or Cuttlefish guest with synthetic data and user 0 active. Follow the [Luau runner setup](../device-model/) and [Android build prerequisites](../reading-lab/#run-on-a-disposable-phone). The host needs a Linux Android SDK or AOSP prebuilts, Android NDK, CMake, Git, ADB, zip and JDK 21. Use the actual serial from `adb devices -l`. Leave `SDK` unset for a standalone SDK with platform 35 and build tools 35.0.0.
@@ -136,7 +182,7 @@ adb shell am start -W -n works.forma.home/.Home
 
 Use `adb uninstall works.forma.home` when you no longer need this lab's data. Uninstalling removes the layout and progress.
 
-**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. Codex receives that public layout. The general local author receives the layout with expense category IDs omitted. Explicit checklist generation sends only the request to the local model. A scoped clock change sends the request and the named clock label. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
+**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. Codex receives that public layout. The general local author receives the layout with expense category IDs omitted. In `--local` mode, explicit checklist generation sends only the request and a scoped clock change sends the request and the named clock label. In `--planned` mode the planner receives the entire public layout and the request, even for checklists. The reviewer also sees the proposed edits. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
 
 ### Check language understanding
 
@@ -188,6 +234,7 @@ Save the second preview, count once more and choose **Undo layout**. The first s
 | Boundary | Contract and failure behavior |
 | --- | --- |
 | `Home.java` → `Session.java` | Android creates a request ID. A pending request locks editing until a reply, cancellation or timeout. Apps and Settings stay accessible. |
+| `bridge.py` → `Session.java` | A ticketed `clarify` response ends the request and displays a fixed Android question. A `declined` response leaves the layout unchanged. Neither starts the recipe or writes to the journal. |
 | `bridge.py` → `compose.luau` | A model or local file supplies arrays of strings. The bridge rejects private progress fields before calling the author and quotes UTF-8 bytes as data. The existing runner evaluates one reviewed recipe on the guest. The model cannot provide executable Luau. |
 | Luau → `Layout.java` | Return one versioned layout string. Validate kinds, IDs, arguments, length and uniqueness again on Android. There is no field for live progress in the proposal. |
 | `Journal.java` → private storage | Only Save writes the preview. Commit one active layout and one undo snapshot atomically. Restore shared progress by stable ID and kind. Recover a removed card from its last snapshot on undo. |

@@ -1,0 +1,8 @@
+generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:17/CP4A.261205.010/17174557:userdebug/test-keys
+APK 51e3526c5b7acaf6abafb77998f48f67ffebcdcd965f2a61f12c1934ff8468e9
+PASS initial ('Ask Forma', 'My day')
+PASS choose-counter ('Which card do you mean? Ask again with its name.', 'Ask Forma', '1 / 5', '0 / 7')
+PASS named-counter ('PREVIEW', '1 / 5', '0 / 9', 'Discard')
+PASS incomplete-request ('No supported change. Your home is unchanged.', 'Ask Forma', '1 / 5', '0 / 7')
+PASS planned-undo ('Previous layout restored', 'My day')
+PASS

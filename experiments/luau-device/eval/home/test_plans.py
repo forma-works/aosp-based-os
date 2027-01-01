@@ -36,6 +36,9 @@ class PlanScores(unittest.TestCase):
     def read(self):
         return [json.loads(line) for line in self.path.read_text().splitlines()]
 
+    def write(self, records):
+        self.path.write_text("".join(json.dumps(r) + "\n" for r in records))
+
     def test_planned_outcomes_and_privacy(self):
         goal = dict(actions=["goal"], target="Reading", keep=[], items=[], value="6")
         ambiguous = dict(goal, actions=["ambiguous"], target="", value="")
@@ -54,9 +57,51 @@ class PlanScores(unittest.TestCase):
         self.assertEqual(records[0]["plan"]["verification"], {"result": "complete"})
         self.assertEqual(records[-1]["error"], "ValueError")
         records[0]["plan"]["verification"]["result"] = "incomplete"
-        self.path.write_text("".join(json.dumps(r) + "\n" for r in records))
+        self.write(records)
         with self.assertRaises(ValueError):
             self.measure("planned", replay=True)
+
+    def test_replay_checks_compilation_and_review_order(self):
+        goal = dict(actions=["goal"], target="Reading", keep=[], items=[], value="6")
+        stop = dict(goal, actions=["private"], target="", value="")
+        responses = [goal, {"result": "complete"}, stop, goal, {"result": "incomplete"}, stop]
+        with patch.object(plans.local_model, "complete", side_effect=responses):
+            output = self.measure("planned")
+        records = self.read()
+        with patch.object(plans.local_model.http.client, "HTTPConnection", side_effect=AssertionError):
+            self.assertEqual(self.measure("planned", replay=True), output)
+            for index, trace in [
+                (0, dict(plan=dict(goal, value="9"), verification={"result": "complete"})),
+                (0, dict(plan=stop, verification={"result": "complete"})),
+                (1, dict(plan=dict(stop, actions=["ambiguous"]))),
+                (1, dict(plan=stop, verification={"result": "incomplete"})),
+                (2, dict(plan=goal)),
+                (2, dict(plan=goal, verification={"result": "ambiguous"})),
+            ]:
+                # All recorded replies, outcomes and pass flags remain intact.
+                changed = records.copy()
+                changed[index] = dict(records[index], plan=trace)
+                self.write(changed)
+                with self.subTest(index=index, trace=trace), self.assertRaises(ValueError):
+                    self.measure("planned", replay=True)
+
+    def test_delegated_actions_never_contact_a_model_during_replay(self):
+        plan = dict(actions=["create_count"], target="", keep=[], items=[], value="6")
+        count = [["add", "count", "books", "Books", "6"]]
+        replies = [plan, {"result": "complete"}, plan, {"result": "incomplete"},
+                   plan, {"result": "ambiguous"}, plan]
+        with patch.object(plans.local_model, "complete", side_effect=replies), \
+                patch.object(plans.local_model, "infer", side_effect=[count, count, count, []]):
+            output = self.measure("planned")
+        records = self.read()
+        self.assertEqual([r["outcome"] for r in records], ["edit", "decline", "clarify", "decline"])
+        with patch.object(plans.local_model, "infer", side_effect=AssertionError), \
+                patch.object(plans.local_model.http.client, "HTTPConnection", side_effect=AssertionError):
+            self.assertEqual(self.measure("planned", replay=True), output)
+            records[0]["reply"][0][-1] = "3"
+            self.write(records)
+            with self.assertRaises(ValueError):
+                self.measure("planned", replay=True)
 
     def test_baseline_and_pairs(self):
         with patch.object(plans.local_model, "infer", side_effect=[self.edit, self.edit, [], []]) as model:
@@ -90,7 +135,7 @@ class PlanScores(unittest.TestCase):
                        dict(error="ValueError"), dict(seconds=False), dict(reply=self.edit)):
             damaged.append([dict(rows[0], **change), *rows[1:]])
         for records in damaged:
-            self.path.write_text("".join(json.dumps(r) + "\n" for r in records))
+            self.write(records)
             with self.assertRaises(ValueError):
                 self.measure(replay=True)
         self.path.write_text('{"reply": [], ' + json.dumps(rows[0])[1:] + "\n" +

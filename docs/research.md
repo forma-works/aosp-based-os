@@ -15,6 +15,7 @@ Use these experiments to check a design assumption. Each result applies to its f
 | --- | --- |
 | Can a model compose unfamiliar button behavior? | [Panel study](#can-the-author-compose-unfamiliar-behavior) |
 | Can the model change a chart without reading the purchases? | [Expense tracker](../spending/) and [language and device checks](#expense-tracker-checks) |
+| Does planning reduce partial Home edits? | [Whole-request comparison](#does-planning-improve-whole-request-edits) |
 | Can a layout change without losing taps? | [Home lab](../home-lab/) and [device evidence](#home-screen-checks) |
 | Can a saved edit move an active deadline? | [Reading lab](../reading-lab/) and [device evidence](#reading-session-checks) |
 | Bind a value or transform existing text? | [Compare three Luau APIs](../choosing-an-api/) |
@@ -169,6 +170,43 @@ We then compared the previous bridge at `67fb90f` and the revised bridge at `588
 Both versions produced identical proposals on all 24 requests. They recognized the four clock edits, declined the four valid goal changes and returned only the first item of each supported list. Two mixed list requests and two requests combining a clock change with a wake-up action still received proposals. The evaluation never saved these edits. These results support the specific fixes on the original cases, with no measured improvement on the fresh set. Keep the preview mandatory. A broader test should distinguish understanding the entire request from matching a familiar phrase.
 
 **Android 17 Cuttlefish.** The [three synthetic traces](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/android-17-20270101) record 32 passing screen checks on build 17174557. Seven used fixed counter replies, 14 covered everyday routines with seven live requests, and 11 covered spending with three live requests. Qwen ran on the Linux host. Discarding the goal and checklist previews preserved the saved layout. A Spanish request for both Madrid time and an alarm left the journal unchanged, including undo. After restart the clocks still showed Seoul and Tokyo. Undo restored London and kept Tokyo.
+
+### Does planning improve whole-request edits?
+
+**Keep planning opt-in.** On 16 fresh pairs, the existing author got both requests right in four pairs. The planner got five. It made fewer inappropriate proposals but refused more valid edits and lost 21 previously correct responses on the earlier sets.
+
+We froze the [planner and scoring rules](https://github.com/forma-works/aosp-based-os/tree/725f024b8e8bab53d4cbcfc2a0d6c879067127f0/experiments/luau-device/) before inspecting [32 independently written requests](https://github.com/forma-works/aosp-based-os/blob/9f946fd2e8ec5c4d2a457d1aff827d19b9ba9104/experiments/luau-device/eval/home/unseen.tsv). Each pair has a supported edit and a close variant that needs either clarification or a refusal. Eight pairs are in English and eight in Argentine Spanish. Each author saw the same synthetic layouts and requests once, with no retries. A correct edit had to match the complete expected change. An empty response or a clarification counted as no edit. An error always failed.
+
+| Fresh requests | Existing author | Planner |
+| --- | ---: | ---: |
+| Exact supported edits | 8/16 | 6/16 |
+| Correct no-edit outcomes | 12/16 | 15/16 |
+| Proposals when no edit was appropriate | 4 | 1 |
+| Clarifications across all requests | 0 | 3 |
+| Both requests correct, English | 2/8 | 3/8 |
+| Both requests correct, Argentine Spanish | 2/8 | 2/8 |
+| **Both requests correct, combined** | **4/16** | **5/16** |
+| **Individual requests correct** | **20/32** | **21/32** |
+
+**Where it helped.** The planner kept all three items in the English beach list and correctly changed Walks while preserving Reading. It asked which clock to put first in both languages when neither was named. It also asked unnecessarily when the Spanish request named Tokio. On the other two ambiguous requests, both about renaming a checkbox, it simply declined.
+
+**Where it failed.** A Spanish request asked for three checkboxes and for the list to be sent to someone. The plan omitted sending. The second model call accepted all seven fresh proposals it reviewed, including that incomplete one. The benchmark only scored edits. It sent no messages and wrote no layouts. On valid requests the planner sometimes invented an extra rename or listed unrelated cards as protected. The host then rejected the entire plan. Mandatory preview remains important. A second call to the same model can repeat the first mistake.
+
+| Earlier requests, rerun together | Existing author | Planner |
+| --- | ---: | ---: |
+| Everyday | 36/36 | 23/36 |
+| Checklist paraphrases | 8/8 | 8/8 |
+| Transfer | 16/16 | 11/16 |
+| Follow-up | 12/24 | 18/24 |
+| **Total** | **72/84** | **60/84** |
+
+The planner gained nine earlier responses and lost 21. On follow-ups it improved complete pairs from 2/12 to 6/12. One Spanish mixed request failed validation before producing a plan. The criteria for making planning the default also required zero fresh partial proposals and retaining every previously correct response. This sample fails both criteria.
+
+**Timing and replay.** On January 1, 2027, both authors used Qwen3 4B Q4_K_M under llama.cpp b13735 on an x86_64 Linux host. The median time per fresh request was 7.59 seconds for the existing author and 6.35 for the planner, including review when reached. Only seven of 32 plans reached review. Concurrent workers shared the host, so these numbers cannot establish a speed advantage or predict phone latency. [Replay the 232 recorded responses](../home-lab/#compare-the-two-authors-offline) to see every gain and loss. These prompts are now regression cases.
+
+**Android 17 Cuttlefish.** The [two device traces](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/plans-9f946fd) cover 29 fixed checks and five live checks on build 17174557. The first live attempt declined an unnamed counter change because the model invented a card to preserve. After the comparison, we [fixed target resolution](https://github.com/forma-works/aosp-based-os/commit/8e02034d0ce071c9694fa46f115c3d3d2d3f6728) so the host asks when there are multiple eligible cards and the request names none. On replay, four earlier declines became questions. No edit, score or fresh outcome changed. The table retains the original results.
+
+The same live test then passed. Home asked for a card name. A new request naming Walks previewed 0/9 and kept Reading at 1/5. Discard restored 0/7. A request to change Walks and email the result produced no preview. Restart preserved the saved layout and undo restored the original one. Android retained its original launcher. Inference still ran on the development host.
 
 ## Home screen checks
 
