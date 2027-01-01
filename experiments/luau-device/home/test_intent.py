@@ -71,6 +71,14 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(intent.compile_plan("Change Here to Paris time", self.clocks,
                                             plan("zone", target="Here", value="../bad")), [])
 
+    def test_invented_constraint_cannot_hide_missing_target(self):
+        for target, kept in (("laps", "jog"), ("Swimming", "Running")):
+            p = plan("goal", target=target, keep=[kept], value="8")
+            with patch.object(model, "complete", return_value=p) as call:
+                with self.assertRaises(ClarificationNeeded):
+                    intent.infer("I'd like a new goal of eight for one counter", self.goals)
+                call.assert_called_once()
+
     def test_labels_are_verbatim_in_order_without_gaps(self):
         items = ["Mate", "Café", "Yerba"]
         text = "Mate, Café y Yerba van en tres casillas"

@@ -90,7 +90,7 @@ def resolve(prompt, base, plan, kind=None):
     peers = [row for row in base[1:] if kind is None or row[0] == kind]
     named = [row for row in peers if mentioned(row[2], prompt)]
     candidates = [row for row in peers if row[2] == plan["target"]]
-    if len(peers) > 1 and not named and not plan["keep"]:
+    if len(peers) > 1 and not named:
         raise ClarificationNeeded()
     if len(candidates) != 1 or candidates[0] not in named:
         return None
