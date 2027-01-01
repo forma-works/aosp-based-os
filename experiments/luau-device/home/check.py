@@ -330,8 +330,12 @@ if __name__ == "__main__":
     parser.add_argument("--everyday", action="store_true", help="Run counters, or goal, checklist and clock requests with --live")
     parser.add_argument("--live", action="store_true", help="Use the local model for spending or everyday requests")
     parser.add_argument("--record", action="store_true", help="Capture the full synthetic screen")
+    parser.add_argument("--planned", action="store_true", help="Run the live intent and clarification journey")
+    args = parser.parse_args()
+    if args.planned and (args.everyday or args.live):
+        parser.error("--planned is a separate live journey")
     try:
-        exercise(parser.parse_args())
+        exercise(args)
     except subprocess.CalledProcessError as error:
         print(error.stdout, error.stderr, file=sys.stderr)
         raise

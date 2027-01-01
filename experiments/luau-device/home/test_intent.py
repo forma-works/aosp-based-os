@@ -1,6 +1,9 @@
 """Plan resolution, missing obligations, and trust boundaries. No server needed."""
 from copy import deepcopy
 import json
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -17,6 +20,16 @@ class PlanTest(unittest.TestCase):
     empty = [["v1", "blue", "Home"]]
     goals = empty + [["count", "laps", "Swimming", "3"], ["count", "jog", "Running", "4"]]
     clocks = empty + [["clock", "a", "Here", "Europe/London"], ["clock", "b", "Away", "Asia/Tokyo"]]
+
+    def test_device_checker_arguments(self):
+        checker = Path(__file__).with_name("check.py")
+        cmd = [sys.executable, "-B", str(checker)]
+        self.assertIn("--planned", subprocess.check_output(cmd + ["--help"], text=True))
+        for flag in ("--live", "--everyday"):
+            result = subprocess.run(cmd + ["--serial", "synthetic", "--apk", "none", "--evidence",
+                                            "unused", "--planned", flag], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("--planned is a separate live journey", result.stderr)
 
     def test_incomplete_or_extra_actions_stop_before_compilation(self):
         for other in (*intent.UNSUPPORTED, "ambiguous", "zone", "goal"):
