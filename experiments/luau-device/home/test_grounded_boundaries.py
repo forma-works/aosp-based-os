@@ -55,3 +55,47 @@ class GroundedBoundaries(unittest.TestCase):
         text = "Call Jo and email Sam"
         self.assertEqual(self.propose(f"Add a note saying “{text}”", "note", text=text),
                          [["add", "note", "calljoand", text, "-"]])
+
+    def test_only_a_proven_preservation_clause_can_skip_review(self):
+        for prompt in ("Set Walks to nine and leave Reading alone",
+                       "No me toques Reading. Subí Walks a nueve",
+                       "Set Walks to nine and log a walk",
+                       "Set Walks to nine and leave Walks alone",
+                       "Set Walks to nine and leave Reading alone. Email Pat."):
+            amount = "nueve" if "nueve" in prompt else "nine"
+            replies = [dict(action="goal"), dict(action="goal", target="Walks", amount=amount),
+                       dict(effect="progress")]
+            with self.subTest(prompt=prompt), patch.object(local_model, "complete", side_effect=replies) as call:
+                result = grounded.infer(prompt, self.counters)
+                if prompt.startswith("No me") or prompt.endswith("Reading alone"):
+                    self.assertEqual(result, [["update", "count", "walk", "Walks", "9"]])
+                    self.assertEqual(call.call_count, 2)
+                else:
+                    self.assertEqual(result, [])
+
+    def test_changing_a_protected_card_or_both_counters_is_never_an_edit(self):
+        for prompt in ("Set Walks to 9 without touching Reading", "Subí Walks a 9 sin tocar Reading",
+                       "Set both Walks and Reading to 9", "Set Walks and Reading to 9",
+                       "Do not set Reading to 9", "Don’t change Reading to 9", "No subas Reading a 9"):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(self.propose(prompt, "goal", target="Reading", amount="9"), [])
+        mixed = self.counters + [["check", "train", "Train", "-"]]
+        for prompt in ("Do not remove Train", "Remove Walks but leave Train alone", "No borres Train"):
+            replies = [dict(action="remove"), dict(action="remove", target="Train"), dict(effect="layout_only")]
+            with self.subTest(prompt=prompt), patch.object(local_model, "complete", side_effect=replies):
+                self.assertEqual(grounded.infer(prompt, mixed), [])
+
+    def test_relative_changes_are_not_absolute_goals(self):
+        for prompt in ("Increase Reading by two", "Bajá la meta de Reading en dos",
+                       "Give Reading two more", "Subí Reading dos más"):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(self.propose(prompt, "goal", target="Reading", amount="2"), [])
+        self.assertEqual(self.propose("Bajá Reading a dos", "goal", target="Reading", amount="2"),
+                         [["update", "count", "read", "Reading", "2"]])
+
+    def test_list_items_cannot_mask_progress_changes(self):
+        for prompt, items in (("Shopping list: Apples and mark them as bought", ["Apples", "mark them as bought"]),
+                              ("Lista de compras: Pan y marcalo como comprado", ["Pan", "marcalo como comprado"])):
+            with self.subTest(prompt=prompt), patch.object(local_model, "complete", return_value=dict(
+                    action="checklist", items=items)):
+                self.assertEqual(grounded.infer(prompt, self.empty), [])

@@ -11,13 +11,14 @@ on:
       - 'experiments/luau-device/home/routines.py'
       - 'experiments/luau-device/home/targets.py'
       - 'experiments/luau-device/home/intent.py'
+      - 'experiments/luau-device/home/grounded.py'
       - 'experiments/luau-device/home/outcomes.py'
 permissions:
   contents: read
 jobs:
   conversation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -36,6 +37,12 @@ jobs:
               --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence/everyday" --live --everyday
             python3 -B "$home/check.py" --serial emulator-5554 \
               --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence/planned" --planned
+            python3 -B "$home/check.py" --serial emulator-5554 \
+              --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence/grounded" --grounded
+            bench=experiments/luau-device/eval/home/grounded_eval.py
+            trace="$RUNNER_TEMP/evidence/transfer-grounded.jsonl"
+            python3 -B "$bench" --suite transfer --author grounded --out "$trace"
+            python3 -B "$bench" --suite transfer --author grounded --replay "$trace"
           '
       - name: Save synthetic evidence
         if: always()

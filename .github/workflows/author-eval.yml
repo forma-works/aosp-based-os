@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       compare_plans:
-        description: Compare both authors on the five synthetic Home suites
+        description: Compare all three authors on the six synthetic Home suites
         required: false
         default: false
         type: boolean
@@ -17,6 +17,8 @@ on:
       - 'experiments/luau-device/eval/results/transfer-*.jsonl'
       - 'experiments/luau-device/eval/results/followup-*.jsonl'
       - 'experiments/luau-device/eval/results/plans-*/**'
+      - 'experiments/luau-device/eval/results/grounded-*/**'
+      - 'experiments/luau-device/home/grounded.py'
       - 'experiments/luau-device/home/local_model.py'
       - 'experiments/luau-device/home/targets.py'
       - 'experiments/luau-device/home/intent.py'
@@ -53,27 +55,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [everyday, paraphrases, transfer, followup, unseen]
+        suite: [everyday, paraphrases, transfer, followup, unseen, independent]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Check both authors and the scorer
+      - name: Check all three authors and the scorer
         run: |
           python3 -B -m unittest discover -s experiments/luau-device/home
           python3 -B -m unittest discover -s experiments/luau-device/eval/home
-      - name: Run both authors on the same synthetic layouts
+      - name: Run all three authors on the same synthetic layouts
         env:
           SUITE: ${{ matrix.suite }}
         run: |
           mkdir "$RUNNER_TEMP/plans"
           bash experiments/luau-device/home/run-local.sh bash -eu -c '
-            for author in baseline planned; do
-              python3 -B experiments/luau-device/eval/home/plans.py --author "$author" \
-                --suite "$SUITE" --out "$RUNNER_TEMP/plans/$SUITE-$author.jsonl"
+            for author in baseline planned grounded; do
+              file="$RUNNER_TEMP/plans/$SUITE-$author.jsonl"
+              bench=experiments/luau-device/eval/home/grounded_eval.py
+              python3 -B "$bench" --author "$author" --suite "$SUITE" --out "$file"
+              python3 -B "$bench" --author "$author" --suite "$SUITE" --replay "$file" >/dev/null
             done
           '
-      - name: Preserve both transcripts including any incomplete run
+      - name: Preserve all transcripts including any incomplete run
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

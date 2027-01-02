@@ -154,6 +154,24 @@ def summary(suite, author, rows):
         print(suite, author, lang, *metrics, wrong, *detail, sep="\t")
 
 
+def report(directory):
+    """Use either a full rerun or the eight new transcripts plus archived controls."""
+    controls = {directory / f"{suite}-{author}.jsonl"
+                for suite in plans.SUITES for author in plans.AUTHORS}
+    supplied = {path for path in controls if path.exists()}
+    if supplied and supplied != controls:
+        missing = ", ".join(sorted(path.name for path in controls - supplied))
+        raise ValueError(f"Supply all earlier baseline and planned transcripts or none. Missing {missing}")
+    for suite in SUITES:
+        for author in AUTHORS:
+            path = directory / f"{suite}-{author}.jsonl"
+            if not supplied and path in controls:
+                rows = plan_report.read(plan_report.RESULTS, suite, author, changes=[])
+            else:
+                rows = run(path, author, suite, replay=True)
+            summary(suite, author, rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--author", choices=AUTHORS)
@@ -161,7 +179,8 @@ def main():
     files = parser.add_mutually_exclusive_group(required=True)
     files.add_argument("--out", type=Path)
     files.add_argument("--replay", type=Path)
-    files.add_argument("--report", type=Path, help="Directory containing the eight new transcripts")
+    files.add_argument("--report", type=Path,
+                       help="Directory containing the eight new transcripts or all 18 from a rerun")
     args = parser.parse_args()
     if args.report and (args.author or args.suite):
         parser.error("--report takes a directory alone")
@@ -171,13 +190,7 @@ def main():
           "clarified", "errors", "median-s", "all-wrong-edits", "needed-clarifications",
           "wrong-questions", "refused-ambiguous", "strict", "strict-pairs", sep="\t")
     if args.report:
-        for suite in SUITES:
-            for author in AUTHORS:
-                if suite in plans.SUITES and author in plans.AUTHORS:
-                    rows = plan_report.read(plan_report.RESULTS, suite, author, changes=[])
-                else:
-                    rows = run(args.report / f"{suite}-{author}.jsonl", author, suite, replay=True)
-                summary(suite, author, rows)
+        report(args.report)
     else:
         rows = run(args.out or args.replay, args.author, args.suite, replay=args.replay is not None)
         summary(args.suite, args.author, rows)

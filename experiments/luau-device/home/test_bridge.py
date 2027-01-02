@@ -13,12 +13,13 @@ import local_model
 
 
 @contextmanager
-def planned_cli(*options):
-    argv = ["bridge.py", "--serial", "synthetic", "--planned", *options]
+def author_cli(*options, mode="planned"):
+    argv = ["bridge.py", "--serial", "synthetic", "--" + mode, *options]
     planner = Mock()
+    module = "intent" if mode == "planned" else "grounded"
     with tempfile.TemporaryDirectory() as work, patch.object(Path, "home", return_value=Path(work)), \
             patch.object(sys, "argv", argv), patch.object(sys, "path", sys.path.copy()), \
-            patch.dict(sys.modules, {"guest": Mock(), "intent": planner}), \
+            patch.dict(sys.modules, {"guest": Mock(), module: planner}), \
             patch("sys.stdout", io.StringIO()), patch("sys.stderr", io.StringIO()):
         yield planner
 
@@ -128,7 +129,7 @@ class AuthorTest(unittest.TestCase):
                 return Mock(stdout=props[command[-1]])
             return Mock(stdout=request if "cat" in command else b"")
 
-        with planned_cli() as planner, patch.object(subprocess, "run", side_effect=adb) as shell:
+        with author_cli() as planner, patch.object(subprocess, "run", side_effect=adb) as shell:
             planner.infer.side_effect = bridge.ClarificationNeeded("do not display")
             runpy.run_path(str(bridge.HERE / "bridge.py"), run_name="__main__")
         planner.infer.assert_called_once()
@@ -137,16 +138,17 @@ class AuthorTest(unittest.TestCase):
         targets = [call.args[0][-1] for call in shell.call_args_list if "mv" in call.args[0]]
         self.assertEqual(targets, ["files/reply-" + ticket.decode()])
 
-    def test_planner_listener_and_exclusive_modes(self):
-        with patch.object(bridge, "Guest") as guest:
-            with planned_cli("--listen") as planner, patch.object(bridge, "listen") as listen:
-                bridge.main()
-                self.assertIs(listen.call_args.args[-1], planner.infer)
-            for other in [("--local",), ("--codex",), ("--edits", "file")]:
-                with planned_cli(*other), self.assertRaises(SystemExit) as invalid:
+    def test_experimental_listeners_and_exclusive_modes(self):
+        for mode, conflict in (("planned", "--grounded"), ("grounded", "--planned")):
+            with self.subTest(mode=mode), patch.object(bridge, "Guest") as guest:
+                with author_cli("--listen", mode=mode) as author, patch.object(bridge, "listen") as listen:
                     bridge.main()
-                self.assertEqual(invalid.exception.code, 2)
-            guest.assert_called_once_with("synthetic")
+                    self.assertIs(listen.call_args.args[-1], author.infer)
+                for other in [(conflict,), ("--local",), ("--codex",), ("--edits", "file")]:
+                    with author_cli(*other, mode=mode), self.assertRaises(SystemExit) as invalid:
+                        bridge.main()
+                    self.assertEqual(invalid.exception.code, 2)
+                guest.assert_called_once_with("synthetic")
 
     def test_manual_adapter_without_inference(self):
         def answer(args, **kw):

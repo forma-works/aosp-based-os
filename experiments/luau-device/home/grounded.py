@@ -164,6 +164,40 @@ def numeric_evidence(text, amount, current):
     return number, m
 
 
+# In a multi-card request, a nearby number can belong to a different
+# counter. Inspect the clause containing the proposed target before accepting it.
+NEGATION = re.compile(r"\b(?:do not|don['’]t|not|never|no|nunca)\b")
+PROTECT = re.compile(r"\b(?:without (?:touching|changing|moving)|sin (?:tocar|cambiar|mover)|"
+                     r"leave|keep|retain|conserva|mantene)\b")
+CLAUSE = re.compile(r"[.!?;,]+|\b(?:and|but|then|y|pero|despues)\b")
+PROGRESS_ITEM = re.compile(
+    r"(?:(?:please|then|also|despues|tambien)\s+)*(?:"
+    r"(?:mark|tick|check)\s+(?:them|it|these|those|off|the first|all)\b|"
+    r"(?:marca|tilda|tacha)(?:lo|la|los|las|me(?:lo|la|los|las)?)\b)")
+
+
+def target_allowed(prompt, cards, card, action):
+    if len(cards) > 1 and action != "goal":
+        return False
+    text = model.words(prompt)
+    for match in occurrences(text, card[2]):
+        before = CLAUSE.split(text[:match.start()])[-1]
+        after = CLAUSE.split(text[match.end():], maxsplit=1)[0]
+        if NEGATION.search(before) or re.match(r"\s+(?:should not|must not|no|never)\b", after):
+            return False
+        if PROTECT.search(before) and not re.search(r"\b(?:name|label|nombre)\b", before):
+            return False
+        if re.match(r"\s+(?:alone|unchanged|untouched|as (?:it )?is|tal cual)\b", after):
+            return False
+    if len(cards) > 1:
+        # Never turn a joint instruction into a change to just one card.
+        spans = sorted(m.span() for c in cards for m in occurrences(text, c[2]))
+        if any(re.fullmatch(r"\s*(?:and|y|&|,|or|o)\s*", text[end:start])
+               for (_, end), (start, _) in zip(spans, spans[1:])):
+            return False
+    return True
+
+
 def goal(prompt, base, card, amount):
     """Bind the new goal to a spoken or numeric value near the named counter."""
     text = model.words(prompt)
@@ -172,6 +206,11 @@ def goal(prompt, base, card, amount):
     if not evidence or evidence[0] == card[3]:
         return []
     number, value = evidence
+    # Relative changes need separate semantics. Never treat a delta as an absolute target.
+    if (re.search(r"\bby\s*$", text[:value.start()])
+            or re.search(r"\b(?:subi|baja|aumenta|reduci)\w*\b[^.!?;]*\ben\s*$", text[:value.start()])
+            or re.match(r"\s+(?:more|less|fewer|mas|menos)\b", text[value.end():])):
+        return []
     # A number quoted from another clause or across a different counter is
     # not evidence for changing this one. Handle either word order.
     labels = [(m, row) for row in base[1:] if row[0] == "count"
@@ -184,9 +223,7 @@ def goal(prompt, base, card, amount):
         if (left.end() > right.start() or re.search(r"[.!?;]|\b(?:and|but|y|pero)\b", gap)
                 or any(left.end() <= m.start() < right.start() for m, _ in labels)):
             continue
-        edits = [["update", *card[:3], number]]
-        if goal_scope(prompt, base, edits, model.words) is not None:
-            return edits
+        return [["update", *card[:3], number]]
     return []
 
 
@@ -198,9 +235,13 @@ def compile_args(prompt, base, cards, spec):
     if action == "decline":
         return []
     if action == "checklist":
+        if any(PROGRESS_ITEM.match(model.words(item)) for item in spec["items"]):
+            return []
         return model.compile_list(spec, list_span(prompt, spec["items"]), base)
     if action in KINDS:
         card = next(row for row in cards if row[2] == spec["target"])
+        if not target_allowed(prompt, cards, card, action):
+            return []
         if action == "goal":
             return goal(prompt, base, card, spec["amount"])
         if action == "zone":
@@ -304,7 +345,7 @@ def infer(prompt, base):
         return []
     if action == "first" and len(cards) == 1:
         # A move has no text to generate. The host already has its only argument.
-        if extra_effect(prompt, route):
+        if not target_allowed(prompt, cards, cards[0], action) or extra_effect(prompt, route):
             return []
         return model.review(prompt, base, [["first", cards[0][1]]])
     schema = arguments(action, cards)
@@ -320,6 +361,8 @@ def infer(prompt, base):
     edits = compile_args(prompt, base, cards, spec)
     if edits:
         program(base, edits)
-        if extra_effect(prompt, spec):
+        # A proven instruction to leave a different counter alone is not a second task.
+        scope = goal_scope(prompt, base, edits, model.words) if action == "goal" else prompt
+        if scope is None or extra_effect(scope, spec):
             return []
     return edits

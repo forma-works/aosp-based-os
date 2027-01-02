@@ -97,3 +97,52 @@ class GroundedComparison(unittest.TestCase):
             synthetic[0], synthetic[1] = synthetic[1], synthetic[0]
             with self.assertRaises(ValueError):
                 bench.trials("independent")
+
+
+class ReportSources(unittest.TestCase):
+    directory = Path("synthetic")
+
+    def setUp(self):
+        self.files = {(suite, author): self.directory / f"{suite}-{author}.jsonl"
+                      for suite in bench.SUITES for author in bench.AUTHORS}
+        self.controls = [path for (suite, author), path in self.files.items()
+                         if suite != "independent" and author != "grounded"]
+
+    def test_archived_or_complete_rerun(self):
+        for supplied in ([], self.controls):
+            with self.subTest(count=len(supplied)), \
+                    patch.object(Path, "exists", lambda path: path in supplied), \
+                    patch.object(bench.plan_report, "read") as archived, \
+                    patch.object(bench, "run") as replay, patch.object(bench, "summary") as summary:
+                bench.report(self.directory)
+                self.assertEqual(summary.call_count, 18)
+                self.assertEqual(archived.call_count, 0 if supplied else 10)
+                self.assertEqual(replay.call_count, 18 if supplied else 8)
+                for (suite, author), path in self.files.items():
+                    if not supplied and path in self.controls:
+                        archived.assert_any_call(bench.plan_report.RESULTS, suite, author, changes=[])
+                    else:
+                        replay.assert_any_call(path, author, suite, replay=True)
+
+    def test_partial_controls_fail_before_replay(self):
+        for n in range(1, len(self.controls)):
+            with self.subTest(count=n), \
+                    patch.object(Path, "exists", lambda path: path in self.controls[:n]), \
+                    patch.object(bench.plan_report, "read") as archived, patch.object(bench, "run") as replay:
+                with self.assertRaisesRegex(ValueError, "all earlier"):
+                    bench.report(self.directory)
+                archived.assert_not_called()
+                replay.assert_not_called()
+
+
+class IndependentFixture(unittest.TestCase):
+    def test_pinned_requests(self):
+        import hashlib
+        data = Path(__file__).with_name("independent.tsv").read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "8b1cd83cc237a891fa67b34946d024a9b6465147f6bd6b8339506187f8d0de50")
+        independent = bench.trials("independent")
+        self.assertEqual(len(independent), 40)
+        for lang, name, layout, task, expected, prompt in independent:
+            self.assertEqual(bench.plans.matches(layout, task, expected, []), task == "decline")
+            self.assertLessEqual(len(prompt), 240)
