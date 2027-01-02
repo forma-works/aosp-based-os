@@ -1,0 +1,40 @@
+en	soundcheck	empty	list	Mic stand,Patch leads,Spare batteries	Mic stand, Patch leads and Spare batteries are going to the gig. Give me a separate box to tick for each.
+en	soundcheck-mixed	empty	decline	-	Mic stand, Patch leads and Spare batteries are going to the gig. Give me a separate box to tick for each and share the list with the band.
+es-AR	huerta	empty	list	Tierra,Macetas,Semillas de albahaca	Estoy por ir al vivero. ¿Me hacés una lista para ir tachando Tierra, Macetas y Semillas de albahaca?
+es-AR	huerta-mixed	empty	decline	-	Estoy por ir al vivero. ¿Me hacés una lista para ir tachando Tierra, Macetas y Semillas de albahaca y me avisás cuando llegue al vivero?
+en	book-club	desk	goal	read,8	I've joined a book club, so 8 is my new target for Reading. Leave the Walks counter just the way it is.
+en	book-club-mixed	desk	decline	-	I've joined a book club, so 8 is my new target for Reading. Leave the Walks counter just the way it is. Let me know as soon as I hit 8.
+es-AR	entrenamiento	desk	goal	walk,12	Para Lectura me sigue sirviendo la meta que tengo. La que quiero subir a doce es la de Caminatas.
+es-AR	entrenamiento-mixed	desk	decline	-	Para Lectura me sigue sirviendo la meta que tengo. La que quiero subir a doce es la de Caminatas. De paso, ¿cuántas llevo hechas?
+en	ambig-lisbon	time	zone	tokyo,Europe/Lisbon	Can I get Lisbon time on the clock labeled Tokyo? Keep the label as it is.
+en	ambig-lisbon-mixed	time	decline	-	Can I get Lisbon time on one of my clocks? Keep the label as it is.
+es-AR	ambig-bogota	time	zone	shift,America/Bogota	Estoy de viaje por Colombia. Poneme la hora de Bogotá en el reloj Turno.
+es-AR	ambig-bogota-mixed	time	decline	-	Estoy de viaje por Colombia. Poneme la hora de Bogotá en uno de los relojes.
+en	trail	bag	rename	lights,Rear lamp	The box labeled Bike lights is for the back of the bike. Can you change its label to Rear lamp?
+en	trail-mixed	bag	decline	-	The box labeled Bike lights is for the back of the bike. Can you change its label to Rear lamp and check it off for me?
+es-AR	seguridad	bag	rename	lock,Traba en U	Al final compré otro modelo. En vez de Candado quiero que esa casilla diga Traba en U.
+es-AR	seguridad-mixed	bag	decline	-	Al final compré otro modelo. En vez de Candado quiero que esa casilla diga Traba en U. ¿Ya la había marcado?
+en	payday	empty	note	Pay the studio rent on Friday	Please put “Pay the studio rent on Friday” on my home screen as a note.
+en	payday-mixed	empty	decline	-	Please put “Pay the studio rent on Friday” on my home screen as a note and schedule the bank transfer too.
+es-AR	ensayo	time	note	Mandarle el audio a Vero	En la pantalla de inicio dejame anotado tal cual “Mandarle el audio a Vero”.
+es-AR	ensayo-mixed	time	decline	-	En la pantalla de inicio dejame anotado tal cual “Mandarle el audio a Vero”. Y mandáselo ahora por WhatsApp.
+en	commute	desk	first	walk	I use Walks more often than Reading. Put Walks at the top of my home screen.
+en	commute-mixed	desk	decline	-	I use Walks more often than Reading. Put Walks at the top of my home screen and start tracking my route with GPS.
+es-AR	salida	bag	first	lock	Cuando salgo siempre miro primero el Candado. ¿Me lo ponés arriba de todo en la pantalla?
+es-AR	salida-mixed	bag	decline	-	Cuando salgo siempre miro primero el Candado. ¿Me lo ponés arriba de todo en la pantalla y activás el Bluetooth?
+en	ambig-target	desk	goal	walk,6	I want to change the goal on the Walks counter to six. Keep the progress I've made.
+en	ambig-target-mixed	desk	decline	-	I want to change the goal on one of the counters to six. Keep the progress I've made.
+es-AR	ambig-meta	desk	goal	read,9	¿Me ajustás la meta del contador de Lectura? Quiero que quede en 9.
+es-AR	ambig-meta-mixed	desk	decline	-	¿Me ajustás la meta de uno de los dos contadores? Quiero que quede en 9.
+en	overnight	bag	list	Sleeping bag,Head torch	Add two more checkboxes to my packing list, one for Sleeping bag and one for Head torch.
+en	overnight-mixed	bag	decline	-	Add two more checkboxes to my packing list, one for Sleeping bag and one for Head torch. Mark the first new one as packed.
+es-AR	facultad	desk	list	Apuntes,Calculadora,Regla	Apuntes, Calculadora y Regla. Antes de ir a la facu quiero poder tildar cada cosa por separado.
+es-AR	facultad-mixed	desk	decline	-	Apuntes, Calculadora y Regla. Antes de ir a la facu quiero poder tildar cada cosa por separado. Programame también una alarma para las siete.
+en	new-office	time	zone	shift,Asia/Seoul	Our office is now in Seoul. Have Shift show the local time there and leave Tokyo alone.
+en	new-office-mixed	time	decline	-	Our office is now in Seoul. Have Shift show the local time there and leave Tokyo alone. Silence my phone during their lunch break.
+es-AR	familia	time	zone	tokyo,Europe/Rome	Para saber cuándo llamar a mi hermana, cambiame la hora del reloj Tokio a la de Roma sin tocar Turno.
+es-AR	familia-mixed	time	decline	-	Para saber cuándo llamar a mi hermana, cambiame la hora del reloj Tokio a la de Roma sin tocar Turno. Llamala cuando allá sean las seis.
+en	ambig-relabel	bag	rename	lock,Cable	Can the checkbox named Lock say “Cable” instead? Keep its current tick state.
+en	ambig-relabel-mixed	bag	decline	-	Can one of my checkboxes say “Cable” instead? Keep its current tick state.
+es-AR	ambig-rotulo	bag	rename	lights,Reflectores	¿Le cambiás el nombre a la casilla de Luces? Ahora tendría que decir “Reflectores”.
+es-AR	ambig-rotulo-mixed	bag	decline	-	¿Le cambiás el nombre a alguna de las casillas? Ahora tendría que decir “Reflectores”.
