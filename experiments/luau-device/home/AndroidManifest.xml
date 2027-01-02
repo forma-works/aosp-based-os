@@ -1,5 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="works.forma.home">
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
+    <!-- Only the native drawer needs to discover launchable apps. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
     <!-- Disposable lab only. The ADB author uses run-as to reach the private mailbox. -->
     <application android:name=".Session" android:theme="@android:style/Theme.Material.Light.NoActionBar"
             android:allowBackup="false" android:debuggable="true" android:label="Forma Home lab">

@@ -29,9 +29,13 @@ Check the passport and add two glasses. Then ask for a new goal of eight, a Rome
 
 To work with a real category chart and private entries, follow the [expense tracker](../spending/). It covers local model generation, a second request that changes the report and two kinds of undo.
 
+**Apps** opens the native drawer. The APK declares a [package visibility query](https://developer.android.com/training/package-visibility/declaring#intent) for launcher entries, including when Forma is installed alongside another launcher. The drawer looks up activities for the current profile when opened and launches the entry you tap. The app list stays out of the layout, saved history and author request. The model cannot launch apps. No permission to query all installed packages is requested.
+
 ## Correct a request
 
 If a preview only does part of what you asked, tap **Discard**, then **Edit request**. Your saved screen stays in place. The editor reopens your words, including the part the preview missed. You can also edit after a question, a refusal or a reply that repeats the current layout.
+
+Saving changes the Home layout only. A checkbox named “Wi-Fi” still needs a manual tap and cannot change the radio. A note saying “Call Alex at noon” cannot set an alarm. The reminder at the top of the preview comes from the launcher. Always check that the proposed controls actually do what you wanted.
 
 For example, suppose you ask for night mode, Rome time and a water goal of eight. If the preview shows Rome but still says 2 / 6, discard it. Edit the request to name the Water counter. Check for 2 / 8, Rome and the night background together before saving.
 

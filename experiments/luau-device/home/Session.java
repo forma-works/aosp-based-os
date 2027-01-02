@@ -162,7 +162,8 @@ public final class Session extends Application {
         // Repeating the current layout gives the user nothing to review.
         if (body.equals("declined") || body.equals(journal.context())) return DECLINED;
         journal.propose(body);
-        return "Review this layout before saving.";
+        // A label like "Wi-Fi" does not make a checkbox a system toggle.
+        return "Saving changes Home only. Apps, alerts and device settings stay as they are.";
     }
 
     void cancel() {
