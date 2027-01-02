@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Home · Android 17 lab</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  font: 16px/1.5 "Helvetica Neue", Arial, sans-serif;
+  color: #13161c;
+  --blue: #245bfa;
+  --muted: #565d69;
+  --line: #dce1ea;
+  --header: clamp(56px, 8vh, 78px);
+  -webkit-font-smoothing: antialiased;
+}
+body, h1, h2, p { margin: 0 }
+button, textarea { font: inherit; color: inherit }
+button {
+  cursor: pointer; border: 0; background: transparent; padding: 0;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  touch-action: manipulation;
+}
+button:disabled { cursor: default; opacity: .48 }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+button:active:enabled { transform: translateY(1px) }
+button svg {
+  width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor;
+  stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7;
+}
+header {
+  height: var(--header); padding: 0 clamp(20px,4vw,70px); display: flex; align-items: center;
+  gap: 20px; font-size: 14px; letter-spacing: -.01em; border-bottom: 1px solid var(--line);
+}
+.brand { width: 94px }
+.lab { border-left: 1px solid var(--line); padding-left: 20px }
+.notice { margin-left: auto; color: var(--muted) }
+#status { display: flex; align-items: center; gap: 9px; font-weight: 500 }
+#status::before {
+  content: ""; background: #d49220; width: 8px; height: 8px;
+  border-radius: 50%; box-shadow: 0 0 0 4px #fcf4e3;
+}
+#status.live::before { background: #139260; box-shadow: 0 0 0 4px #e2f5ea }
+main { display: grid; grid-template-columns: 54% 46% }
+.device {
+  background: radial-gradient(ellipse at 50% 30%, #f6f9ff, #e1ebff);
+  height: calc(100vh - var(--header)); height: calc(100dvh - var(--header));
+  position: sticky; top: 0; display: grid; grid-template-rows: 1fr auto;
+  justify-items: center; padding: 28px 14px 18px; gap: 27px;
+}
+.stage { width: 100%; min-height: 0; display: grid; place-items: center; container-type: size }
+.phone {
+  position: relative; width: min(100cqw, calc(100cqh * var(--ratio, .53412463)));
+  border-radius: clamp(12px, 4.5cqh, 36px);
+  background: #14171c; box-shadow: 0 0 0 6px #191c24, 0 0 0 7px #646771,
+    0 20px 36px -8px #2a426b42, 0 7px 10px #182f551a;
+}
+canvas {
+  display: block; width: 100%; height: auto; border-radius: inherit;
+  cursor: pointer; touch-action: none; user-select: none; -webkit-touch-callout: none;
+}
+#waiting {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  padding: 14px; color: white; font-size: 14px; text-align: center;
+  background: #101520b8; border-radius: inherit;
+}
+#waiting[hidden] { display: none }
+.controls {
+  display: flex; border: 1px solid #d6deed; border-radius: 24px; padding: 3px;
+  background: #ffffffeb; box-shadow: 0 3px 6px #394f7410;
+}
+.controls button {
+  min-height: 38px; border-radius: 22px; padding: 0 clamp(8px,.85vw,17px);
+  font-size: 13px; font-weight: 500;
+}
+.controls [data-key="FORMA"] { background: #e9efff; color: #184ae0; font-weight: 550 }
+.controls [data-key="FORMA"] svg { fill: currentColor; stroke: none }
+.copy { width: min(80%, 444px); margin: auto; padding: 32px 0 }
+h1 { font-size: clamp(36px,4.2vw,64px); letter-spacing: -.06em; line-height: 1.06; font-weight: 500 }
+.guide { margin: 18px 0 26px; font-size: 17px; line-height: 1.55; color: var(--muted); text-wrap: pretty }
+strong { color: #17191f; font-weight: 550 }
+.compose { border: 1px solid #c5ccda; border-radius: 16px; padding: 14px; box-shadow: 0 2px 6px #15233a08 }
+.compose:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #245bfa16 }
+textarea {
+  display: block; width: 100%; resize: none; padding: 1px 3px; border: 0;
+  outline: 0; line-height: 1.45; font-size: 17px;
+}
+textarea::placeholder { color: #757c87 }
+.actions { margin-top: 12px; display: flex; gap: 4px }
+.actions button { height: 40px; min-width: 40px; border-radius: 10px; color: var(--muted) }
+#send { padding: 0 15px; color: white; background: var(--blue); margin-left: auto; font-size: 14px; font-weight: 500 }
+.hint { display: flex; justify-content: space-between; gap: 12px; margin: 8px 3px 0; color: var(--muted); font-size: 13px }
+#feedback.error { color: #b02d20 }
+#count { white-space: nowrap; font-variant-numeric: tabular-nums }
+h2 { font-size: 14px; font-weight: 550; margin: 34px 0 8px }
+.examples button {
+  width: 100%; padding: 15px 0; border-top: 1px solid var(--line);
+  font-size: 15px; line-height: 1.4; text-align: left; gap: 12px; justify-content: flex-start;
+}
+.examples button svg:first-child { color: var(--blue); width: 21px; height: 21px }
+.examples button svg:last-child { margin-left: auto; color: #7b8494; width: 16px }
+@media (hover: hover) {
+  button[data-key]:hover:enabled { background: #e9effb; color: var(--blue) }
+  #send:hover:enabled { background: #1549e2 }
+  .examples button:hover { color: var(--blue) }
+}
+@media (max-width: 950px) {
+  main { grid-template-columns: 50% 50% }
+  .copy { width: 86% }
+  .controls button { gap: 4px; padding: 0 7px }
+}
+@media (max-height: 730px), (max-width: 950px) {
+  .copy { padding: 18px 0 }
+  h1 { font-size: 38px }
+  .guide { margin: 12px 0 16px; font-size: 15px }
+  h2 { margin-top: 20px }
+  .examples button { padding: 12px 0 }
+  .device { gap: 20px; padding-top: 19px; padding-bottom: 12px }
+}
+@media (max-width: 740px) and (orientation: portrait), (max-width: 575px) {
+  :root { --header: 50px }
+  header { gap: 10px; padding: 0 14px; font-size: 12px }
+  .lab { padding-left: 10px }
+  .brand { width: 68px }
+  main { display: block }
+  .device { position: relative; height: max(265px, calc(100svh - 285px)); padding: 18px 5px 8px; gap: 18px }
+  .copy { width: min(92%,460px); padding: 13px 0 28px }
+  h1 { font-size: 24px }
+  .guide { margin: 6px 0 10px; font-size: 14px; line-height: 1.35 }
+  .compose { padding: 8px }
+  .actions { margin-top: 4px }
+  textarea { font-size: 16px; line-height: 1.25 }
+  .hint { margin-top: 5px; font-size: 12px }
+}
+@media (max-width: 395px) {
+  header { gap: 8px; font-size: 11px }
+  .brand { width: 58px }
+  .notice { width: 47px; line-height: 1.15 }
+}
+@media (max-width: 865px) {
+  .controls { width: min(100%, 365px) }
+  .controls button { flex: 1; padding: 0 3px; font-size: 12px }
+  .controls svg { width: 16px }
+}
+@media (max-width: 755px) and (orientation: landscape), (max-width: 370px) {
+  .controls button { flex-direction: column; font-size: 11px; gap: 1px }
+}
+</style>
+</head>
+<body>
+<header>
+  <svg class="brand" role="img" aria-label="Forma" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 52">
+    <g fill="none" stroke="#211d23" stroke-width="8">
+      <path d="M10 50V18Q10 5 24 5H29M0 21H26"/>
+      <path d="M73 50V15M73 34Q73 18 90 18M99 50V15M99 31C99 13 123 12 123 30V50M123 31C123 13 147 12 147 30V50"/>
+      <circle cx="174" cy="33" r="14"/><path d="M188 15V50"/>
+    </g>
+    <path fill="#211d23" fill-rule="evenodd" d="M46 15C55 8 68 20 63 29C72 37 61 53 51 49C43 57 27 47 30 37C20 29 32 10 46 15ZM46 24a8.5 8.5 0 1 0 .01 0"/>
+  </svg>
+  <span class="lab">Android 17 lab</span>
+  <span class="notice">Test data only</span>
+  <span id="status" role="status">Connecting</span>
+</header>
+<main>
+  <section class="device" aria-label="Android phone">
+    <div class="stage">
+      <div class="phone">
+        <canvas id="screen" width="720" height="1348" aria-label="Android display. Tap or drag to swipe."></canvas>
+        <div id="waiting">Connecting to Android…</div>
+      </div>
+    </div>
+    <div role="group" aria-label="Android controls" class="controls">
+      <button disabled data-key="FORMA" title="Open Forma Home"><svg viewBox="23 11 47 45"><path fill-rule="evenodd" d="M46 15C55 8 68 20 63 29C72 37 61 53 51 49C43 57 27 47 30 37C20 29 32 10 46 15ZM46 24a8.5 8.5 0 1 0 .01 0"/></svg>Forma</button>
+      <button disabled data-key="BACK"><svg viewBox="0 0 24 24"><path d="M17 4 5 12l12 8Z"/></svg>Back</button>
+      <button disabled data-key="HOME" title="Open the Android launcher"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Home</button>
+      <button disabled data-key="APP_SWITCH"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Recents</button>
+      <button disabled data-key="WAKEUP"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.5a9 9 0 1 0 11 0"/></svg>Wake</button>
+    </div>
+  </section>
+  <section class="copy">
+    <h1>Forma Home</h1>
+    <p class="guide">On the phone, tap <strong>Ask Forma</strong>, then the text field. Type a request below or pick an example. Once it appears on the phone, tap <strong>Request preview</strong>.</p>
+    <div class="compose">
+      <textarea id="draft" rows="2" maxlength="240" aria-label="Text to type on the phone" aria-describedby="feedback" placeholder="What would you like on your home screen?" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+      <div class="actions">
+        <button disabled data-key="DEL" title="Backspace on phone" aria-label="Backspace on phone"><svg viewBox="0 0 24 24"><path d="M9 5h12v14H9l-7-7zM11 9l6 6m0-6-6 6"/></svg></button>
+        <button disabled data-key="ENTER" title="Enter on phone" aria-label="Enter on phone"><svg viewBox="0 0 24 24"><path d="M20 5v10H4m5-5-5 5 5 5"/></svg></button>
+        <button disabled id="send">Type on phone<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="hint"><span id="feedback" role="status">Printable ASCII only</span><span id="count">0 / 240</span></div>
+    <div class="examples">
+      <h2>Try a request</h2>
+      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Add a clock for Tokyo<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+      <button><svg viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/><path d="M8.5 14.5q.5 2.5 3 3"/></svg>Give me a counter for six glasses of water<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+      <button><svg viewBox="0 0 24 24"><path d="M3 19h18M5 15v-4m7 4V4m7 11V8"/></svg>Track peso expenses by Food and Transit<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const screenView = document.getElementById("screen");
+const context = screenView.getContext("2d", {alpha: false});
+const statusLabel = document.getElementById("status");
+const waiting = document.getElementById("waiting");
+const draft = document.getElementById("draft");
+const send = document.getElementById("send");
+const feedback = document.getElementById("feedback");
+const keys = document.querySelectorAll("[data-key]");
+let live = false, typing = false, gesture = null;
+
+function message(text, error = false) {
+  feedback.textContent = text;
+  feedback.classList.toggle("error", error);
+}
+function validText() {
+  return /^[ -~]{1,240}$/.test(draft.value);
+}
+function updateButtons() {
+  for (const key of keys) key.disabled = !live;
+  send.disabled = !live || typing || !validText();
+}
+function edit() {
+  document.getElementById("count").textContent = draft.value.length + " / 240";
+  if (draft.value && !validText()) message("Use printable ASCII without line breaks.", true);
+  else message("Printable ASCII only");
+  updateButtons();
+}
+function connection(connected) {
+  if (live === connected && statusLabel.textContent !== "Connecting") return;
+  live = connected;
+  statusLabel.textContent = live ? "Live" : "Reconnecting";
+  statusLabel.classList.toggle("live", live);
+  waiting.hidden = live;
+  if (!live) {
+    gesture = null;
+    waiting.textContent = "Reconnecting to Android…";
+  }
+  updateButtons();
+}
+
+// Keep a single screenshot in flight and slow down when the phone is idle.
+let timer, capturing = false, failures = 0, lastStart = -Infinity;
+let activeUntil = performance.now() + 8000;
+function schedule() {
+  clearTimeout(timer);
+  if (capturing || document.hidden) return;
+  const interval = failures ? Math.min(5000, 1000 * failures) :
+    performance.now() < activeUntil ? 400 : 4000;
+  timer = setTimeout(capture, Math.max(0, lastStart + interval - performance.now()));
+}
+function interact() {
+  activeUntil = performance.now() + 12000;
+  schedule();
+}
+async function capture() {
+  if (document.hidden || capturing) return;
+  capturing = true;
+  lastStart = performance.now();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let url;
+  try {
+    const response = await fetch("/screen", {cache: "no-store", signal: controller.signal});
+    if (!response.ok) throw new Error();
+    const frame = new Image();
+    url = URL.createObjectURL(await response.blob());
+    frame.src = url;
+    await frame.decode();
+    if (screenView.width !== frame.naturalWidth || screenView.height !== frame.naturalHeight) {
+      gesture = null;
+      screenView.width = frame.naturalWidth;
+      screenView.height = frame.naturalHeight;
+      screenView.parentNode.style.setProperty("--ratio", screenView.width / screenView.height);
+    }
+    context.drawImage(frame, 0, 0);
+    failures = 0;
+    connection(true);
+  } catch {
+    failures++;
+    connection(false);
+  } finally {
+    clearTimeout(timeout);
+    if (url) URL.revokeObjectURL(url);
+    capturing = false;
+    schedule();
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  gesture = null;
+  if (document.hidden) clearTimeout(timer);
+  else interact();
+});
+
+// Never replay a tap or text after a timeout. It may have reached Android.
+let pending = Promise.resolve();
+function input(event) {
+  interact();
+  pending = pending.then(async () => {
+    if (!live) return false;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("/input", {
+        method: "POST", headers: {"Content-Type": "application/json", "X-Forma": "1"},
+        body: JSON.stringify(event), signal: controller.signal
+      });
+      if (!response.ok || !(await response.json()).ok) throw new Error();
+      return true;
+    } catch {
+      message("Input unconfirmed. Check the phone before retrying.", true);
+      return false;
+    } finally {
+      clearTimeout(timeout);
+      interact();
+    }
+  });
+  return pending;
+}
+function point(event) {
+  const box = screenView.getBoundingClientRect();
+  const clamp = n => Math.max(0, Math.min(1, n));
+  return {x: clamp((event.clientX - box.left) / box.width),
+          y: clamp((event.clientY - box.top) / box.height)};
+}
+screenView.addEventListener("pointerdown", event => {
+  if (!live || !event.isPrimary || event.button !== 0 || gesture) return;
+  screenView.setPointerCapture(event.pointerId);
+  gesture = {id: event.pointerId, start: point(event), time: event.timeStamp,
+             x: event.clientX, y: event.clientY};
+  interact();
+});
+screenView.addEventListener("pointerup", event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const {start, time, x, y} = gesture;
+  gesture = null;
+  const end = point(event);
+  const duration = Math.max(80, Math.min(2000, Math.round(event.timeStamp - time)));
+  if (Math.hypot(event.clientX - x, event.clientY - y) < 5 && duration < 500) {
+    input({action: "tap", ...start});
+  } else {
+    input({action: "swipe", ...start, endX: end.x, endY: end.y, duration});
+  }
+});
+screenView.addEventListener("lostpointercapture", event => {
+  if (gesture && gesture.id === event.pointerId) gesture = null;
+});
+screenView.addEventListener("contextmenu", event => event.preventDefault());
+for (const key of keys) {
+  key.addEventListener("click", () => input({action: "key", key: key.dataset.key}));
+}
+for (const example of document.querySelectorAll(".examples button")) {
+  example.addEventListener("click", () => {
+    draft.value = example.textContent.trim();
+    edit();
+    if (matchMedia("(pointer:fine)").matches) draft.focus();
+    else draft.scrollIntoView({block: "nearest"});
+  });
+}
+draft.addEventListener("input", edit);
+draft.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing) {
+    event.preventDefault();
+    if (!event.repeat) send.click();
+  }
+});
+send.addEventListener("click", async () => {
+  const text = draft.value;
+  typing = true;
+  updateButtons();
+  message("Typing on phone…");
+  const sent = await input({action: "text", text});
+  typing = false;
+  if (sent && draft.value === text) {
+    draft.value = "";
+    edit();
+    message("Sent. Check the text on the phone.");
+  }
+  updateButtons();
+});
+edit();
+capture();
+</script>
+</body>
+</html>
