@@ -170,10 +170,12 @@ def main():
     choice.add_argument("--local", action="store_true", help="Use llama.cpp on loopback port 18085")
     choice.add_argument("--planned", action="store_true",
                         help="Use the experimental intent planner with llama.cpp on loopback port 18085")
+    choice.add_argument("--grounded", action="store_true",
+                        help="Check request scope and extract source-backed arguments with llama.cpp")
     choice.add_argument("--edits", type=Path, help="Local JSON edit list instead of a model call")
     args = parser.parse_args()
     if args.listen and args.edits:
-        parser.error("--listen requires --local, --planned or --codex")
+        parser.error("--listen requires --local, --planned, --grounded or --codex")
     guest = Guest(args.serial)
     requested = None if args.listen else guest.request()
     sys.path.insert(0, str(HERE.parent / "eval"))
@@ -188,6 +190,8 @@ def main():
                 from local_model import infer as author
             elif args.planned:
                 from intent import infer as author
+            elif args.grounded:
+                from grounded import infer as author
             elif args.codex:
                 author = codex
             else:
@@ -196,6 +200,8 @@ def main():
                 target = "Codex" if args.codex else "local llama.cpp"
                 if args.planned:
                     target += " with experimental intent planning"
+                if args.grounded:
+                    target += " with experimental source checks"
                 print(f"Connected. Requests and layouts go to {target}. Ctrl+C to stop.", flush=True)
                 listen(guest, remote, author)
             else:

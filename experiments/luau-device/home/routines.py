@@ -150,8 +150,18 @@ def clocks(d):
 
 
 def planned(d):
-    """Ask, clarify, rephrase, preview and discard against the same saved state."""
     from intent import infer
+    _counter_journey(d, infer)
+
+
+def _ask(d, infer, prompt):
+    ticket, base = d.ask(prompt)
+    require(all(len(row) == 4 for row in base[1:]), "Private taps reached the author")
+    return d.respond(d.remote, infer, (ticket, prompt, base))
+
+
+def _counter_journey(d, infer):
+    """Ask, clarify, rephrase, preview and discard against the same saved state."""
     d.propose("Add Reading and Walks", [
         ["add", "count", "read", "Reading", "5"],
         ["add", "count", "walk", "Walks", "7"]])
@@ -160,20 +170,15 @@ def planned(d):
     d.screen("1 / 5", "0 / 7", "Ask Forma")
     saved = d.saved()
 
-    def ask(prompt):
-        ticket, base = d.ask(prompt)
-        require(all(len(row) == 4 for row in base[1:]), "Private taps reached the planner")
-        d.respond(d.remote, infer, (ticket, prompt, base))
-
-    ask("Set one of the counters to a goal of nine")
+    _ask(d, infer, "Set one of the counters to a goal of nine")
     d.screen("Which card do you mean? Ask again with its name.", "Ask Forma", "1 / 5", "0 / 7",
              absent=["PREVIEW", "Save layout"], capture="choose-counter")
     require(d.saved() == saved and d.pending() is None, "Ambiguous request changed state")
-    ask("Set Walks to nine and leave Reading alone")
+    _ask(d, infer, "Set Walks to nine and leave Reading alone")
     d.tap("Discard", d.screen("PREVIEW", "1 / 5", "0 / 9", "Discard", capture="named-counter"))
     d.screen("Discarded", "1 / 5", "0 / 7", "Undo layout")
     require(d.saved() == saved, "Discard changed state")
-    ask("Set Walks to nine and email the result to Pat")
+    _ask(d, infer, "Set Walks to nine and email the result to Pat")
     d.screen("No supported change. Your home is unchanged.", "Ask Forma", "1 / 5", "0 / 7",
              absent=["PREVIEW", "Save layout"], capture="incomplete-request")
     require(d.saved() == saved, "Partial request changed state")
@@ -181,3 +186,29 @@ def planned(d):
     d.tap("Undo layout", d.screen("Undo layout", "1 / 5", "0 / 7"))
     d.screen("Previous layout restored", "My day", absent=["Reading", "Walks", "Undo layout"],
              capture="planned-undo")
+
+
+def grounded(d):
+    """Check that the same list is proposed alone and declined with a send request."""
+    from grounded import infer
+    _counter_journey(d, infer)
+    saved = d.saved()
+    prompt = "Mate y Termo en dos casillas separadas"
+    result = _ask(d, infer, prompt)
+    nodes = d.screen("PREVIEW", "Mate", "Termo", "Discard", "Save layout", capture="grounded-list")
+    rows = result.decode().splitlines()
+    require(rows[0] == saved and [row.split("\t")[2] for row in rows[1:]] == ["Mate", "Termo"],
+            "Expected only the two items in the requested order")
+    for label in ("mate", "termo"):
+        box = nodes[label]
+        require(box.get("class") == "android.widget.CheckBox" and box.get("enabled") == "false"
+                and box.get("checked") == "false", "Expected an unchecked, disabled preview box")
+    require(d.saved() == saved, "Checklist was saved before approval")
+    d.tap("Discard", nodes)
+    d.screen("Discarded", "Ask Forma", absent=["Mate", "Termo", "Undo layout"], capture="grounded-discard")
+    require(d.saved() == saved, "Discard changed the saved layout")
+
+    _ask(d, infer, prompt + " y mandale la lista a Nora")
+    d.screen("No supported change. Your home is unchanged.", "Ask Forma", "My day",
+             absent=["PREVIEW", "Save layout", "Mate", "Termo", "Undo layout"], capture="grounded-mixed")
+    require(d.pending() is None and d.saved() == saved, "A mixed request changed state or stayed pending")

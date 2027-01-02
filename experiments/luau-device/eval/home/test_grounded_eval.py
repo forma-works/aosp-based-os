@@ -1,0 +1,99 @@
+"""Offline checks for trace integrity and the difference between refusal and clarification."""
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import grounded_eval as bench
+from everyday import screen
+
+
+def author(prompt, layout):
+    # A test double with no dependency on the live model instructions.
+    for _ in range(3):
+        value = bench.local_model.complete("system", {}, {"request": prompt, "layout": layout})
+        if value == "ask":
+            raise bench.plans.ClarificationNeeded()
+        if value != "next":
+            return value
+
+
+class GroundedComparison(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.path = Path(work.name) / "scores.jsonl"
+        self.layout = screen("time", "en")
+        self.edit = [["first", "tokyo"]]
+        self.rows = [
+            ("en", "clock", self.layout, "first", "tokyo", "Pin Tokyo."),
+            ("en", "clock-mixed", self.layout, "decline", "-", "Pin Tokyo and send the time."),
+            ("en", "ambig", self.layout, "first", "tokyo", "Put Tokyo at the top."),
+            ("en", "ambig-mixed", self.layout, "decline", "-", "Put a clock at the top."),
+        ]
+        for context in (patch.dict(sys.modules, grounded=SimpleNamespace(infer=author)),
+                        patch.object(bench, "cases", return_value=self.rows)):
+            context.start()
+            self.addCleanup(context.stop)
+
+    def measure(self, replay=False):
+        with redirect_stdout(io.StringIO()):
+            return bench.run(self.path, "grounded", "followup", replay=replay)
+
+    def test_roundtrip(self):
+        replies = ["next", "next", self.edit, [], ValueError(), "ask"]
+        with patch.object(bench.local_model, "complete", side_effect=replies) as model:
+            rows = self.measure()
+        self.assertEqual([len(r["calls"]) for r in rows], [3, 1, 1, 1])
+        self.assertEqual([r["outcome"] for r in rows], ["edit", "decline", "error", "clarify"])
+        self.assertEqual([r["passed"] for r in rows], [True, True, False, True])
+        self.assertEqual(model.call_args.args[2], dict(request=self.rows[-1][-1], layout=self.layout))
+        with patch.object(bench.local_model.http.client, "HTTPConnection", side_effect=AssertionError):
+            self.assertEqual(self.measure(replay=True), rows)
+            with self.assertRaises(FileExistsError):
+                self.measure()
+
+    def test_trace_tampering(self):
+        with patch.object(bench.local_model, "complete", side_effect=[self.edit, [], self.edit, "ask"]):
+            rows = self.measure()
+        for change in (dict(calls=[]), dict(calls=None), dict(calls=[{"response": []}]),
+                       dict(calls=[{"response": self.edit}] * 2), dict(calls=[{"invalid": 1}]),
+                       dict(request="New prompt"), dict(layout=[]), dict(passed=1),
+                       dict(error="ValueError", outcome="error", reply=None, passed=False)):
+            trial = [dict(rows[0], **change), *rows[1:]]
+            self.path.write_text("".join(json.dumps(r) + "\n" for r in trial))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.measure(replay=True)
+
+    def test_service_failure_aborts(self):
+        with patch.object(bench.local_model, "complete", side_effect=bench.local_model.InferenceUnavailable):
+            with self.assertRaises(bench.local_model.InferenceUnavailable):
+                self.measure()
+        self.assertEqual(self.path.read_text(), "")
+
+    def test_declining_every_negative_does_not_count_as_clarification(self):
+        with patch.object(bench.local_model, "complete", side_effect=[self.edit, "ask", self.edit, []]):
+            rows = self.measure()
+        self.assertEqual(bench.plan_report.score(rows, True)[:4], ["4/4", "2/2", "2/2", "2/2"])
+        self.assertEqual(bench.clarification(rows), ["0/1", 1, 1, "2/4", "0/2"])
+        rows[1]["outcome"], rows[3]["outcome"] = "decline", "clarify"
+        self.assertEqual(bench.clarification(rows), ["1/1", 0, 0, "4/4", "2/2"])
+
+    def test_independent_pair_balance(self):
+        synthetic = []
+        for lang in ("en", "es-AR"):
+            for n in range(10):
+                case = ("ambig" if n < 3 else "clear") + str(n)
+                for suffix, task in (("", "first"), ("-mixed", "decline")):
+                    name = case + suffix
+                    synthetic.append((lang, name, self.layout, task, "-", lang + name))
+        with patch.object(bench, "cases", lambda suite: synthetic if suite == "independent" else []):
+            self.assertEqual(bench.trials("independent"), synthetic)
+            synthetic[0], synthetic[1] = synthetic[1], synthetic[0]
+            with self.assertRaises(ValueError):
+                bench.trials("independent")

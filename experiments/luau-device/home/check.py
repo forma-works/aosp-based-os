@@ -279,10 +279,13 @@ def exercise(args):
             d.screen(package="com.android.settings")
             d.shell("input", "keyevent", "KEYCODE_HOME")
             d.screen("My day", "Ask Forma", capture="system-home")
-        if args.planned:
+        if args.journey:
             import routines
-            with d.capture(args.record, "planned"):
-                routines.planned(d)
+            with d.capture(args.record, args.journey):
+                if args.journey == "grounded":
+                    routines.grounded(d)
+                else:
+                    routines.planned(d)
         elif args.everyday:
             import routines
             with d.capture(args.record, "everyday"):
@@ -321,7 +324,7 @@ def exercise(args):
     d.log("PASS")
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True)
     parser.add_argument("--apk", required=True, type=Path)
@@ -330,10 +333,19 @@ if __name__ == "__main__":
     parser.add_argument("--everyday", action="store_true", help="Run counters, or goal, checklist and clock requests with --live")
     parser.add_argument("--live", action="store_true", help="Use the local model for spending or everyday requests")
     parser.add_argument("--record", action="store_true", help="Capture the full synthetic screen")
-    parser.add_argument("--planned", action="store_true", help="Run the live intent and clarification journey")
-    args = parser.parse_args()
-    if args.planned and (args.everyday or args.live):
-        parser.error("--planned is a separate live journey")
+    journeys = parser.add_mutually_exclusive_group()
+    journeys.add_argument("--planned", dest="journey", action="store_const", const="planned",
+                          help="Run the live intent and clarification journey")
+    journeys.add_argument("--grounded", dest="journey", action="store_const", const="grounded",
+                          help="Run live clarification, protected goal and bilingual checklist checks")
+    args = parser.parse_args(argv)
+    if args.journey and (args.everyday or args.live):
+        parser.error(f"--{args.journey} is a separate live journey")
+    return args
+
+
+if __name__ == "__main__":
+    args = parse_args()
     try:
         exercise(args)
     except subprocess.CalledProcessError as error:

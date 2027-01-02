@@ -98,3 +98,19 @@ Compare time per request, including the second pass. Keep the planner opt-in
 unless it improves complete pairs, produces no fresh partial proposals and
 preserves all previously correct regression responses. Inspect failures
 without tuning on the new set. Always require preview and approval.
+
+## Grounding study
+
+Use the five earlier Home suites (116 synthetic requests) for development.
+Before opening independent.tsv, freeze the author, model prompts, host gates
+and scoring rules. The separately authored file has SHA-256
+`8b1cd83cc237a891fa67b34946d024a9b6465147f6bd6b8339506187f8d0de50`.
+
+Run each author once on the same 20 new matched pairs, ten per language.
+In addition to full edits, no-edit outcomes and complete pairs, require
+a clarification on the six ambiguous negatives and a refusal on the other
+fourteen. Count errors as misses. The model never sees the pair IDs or
+expected answers. Record raw parsed replies for offline host verification.
+Keep this mode experimental unless it increases complete pairs, avoids all
+new inappropriate proposals and retains previously correct responses.
+Do not tune on the independent cases. Always require preview and approval.
