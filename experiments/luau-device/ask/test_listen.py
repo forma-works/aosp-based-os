@@ -146,12 +146,18 @@ class Relay(unittest.TestCase):
                     packet(apps=[""]), packet(history=[turn]*4), packet(history=["hello"]),
                     packet(history=[{**turn, "extra": True}]), packet(history=[dict(turn, answer="x"*4001)]),
                     packet(history=[dict(turn, user=None)]), packet(private="other"),
+                    packet(history=[dict(turn, proposal="Clock")]),
                     packet() + b"\xff", packet() + b" " * listen.MAX_BYTES]:
             self.files["files/ask"] = raw
             with self.assertRaises(ValueError):
                 self.guest.poll(self.route)
         self.route.assert_not_called()
         self.assertEqual(list(self.files), ["files/ask"])
+
+    def test_accept_only_known_proposal_categories(self):
+        for value in ("open", "notifications", "settings"):
+            turn = dict(user="Open Clock", answer="Open Clock?", proposal=value)
+            self.assertEqual(listen.parse_request(packet(history=[turn]))[1]["history"], [turn])
 
     def test_atomic_reply_and_no_duplicate_on_restart(self):
         self.guest.poll(self.route)

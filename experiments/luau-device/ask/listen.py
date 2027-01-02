@@ -75,8 +75,11 @@ def parse_request(raw):
     if not isinstance(history, list) or len(history) > 3 or not isinstance(apps, list) or len(apps) > 80:
         raise ValueError("Invalid context")
     for turn in history:
-        if not isinstance(turn, dict) or turn.keys() != {"user", "answer"}:
+        if not isinstance(turn, dict) or turn.keys() not in (
+                {"user", "answer"}, {"user", "answer", "proposal"}):
             raise ValueError("Invalid history")
+        if "proposal" in turn and turn["proposal"] not in ("open", "settings", "notifications"):
+            raise ValueError("Invalid correction context")
         field(turn["user"], 500)
         field(turn["answer"], 4000)
     for label in apps:

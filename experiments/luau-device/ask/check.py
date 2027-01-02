@@ -138,6 +138,10 @@ class Phone(viewer.Guest):
         corrected = self.screen("Open Wi-Fi settings", CLOSE)
         if original.casefold() in corrected:
             raise RuntimeError("The previous proposal was still actionable after a correction")
+        self.type_question("Actually, Bluetooth")
+        corrected = self.screen("Open Bluetooth settings", CLOSE)
+        if "open wi-fi settings" in corrected:
+            raise RuntimeError("The shorter correction did not replace Wi-Fi")
         self.capture("corrected-destination")
         self.dismiss(corrected, SETTINGS)
         print("PASS replaced an app-specific shortcut with a different destination", flush=True)

@@ -27,20 +27,18 @@ def turn(prompt, app, shared, history):
     apps = APPS if app.casefold() in {name.casefold() for name in APPS} else [*APPS, app]
     # Use the same two paths as router.route, but surface a broken model as a
     # failed smoke test, distinct from a legitimate unsupported request.
-    result = router.direct(prompt, app, apps)
-    if result is None:
-        try:
-            result = router.converse(dict(prompt=prompt, app=app, shared=shared,
-                                          history=history[:], apps=apps))
-        except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError,
-                IndexError, RecursionError):
-            print("Local model unavailable or invalid reply. Check llama.cpp at 127.0.0.1:18085.",
-                  file=sys.stderr)
-            return 3
+    try:
+        result = router.resolve(dict(prompt=prompt, app=app, shared=shared,
+                                     history=history[:], apps=apps))
+    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError,
+            IndexError, RecursionError):
+        print("Local model unavailable or invalid reply. Check llama.cpp at 127.0.0.1:18085.",
+              file=sys.stderr)
+        return 3
     kind = result["kind"]
     label = {"answer": "Forma", "unsupported": "Unsupported"}.get(kind, "Proposal only")
     print(f"{label} › {plain(result['text'])}")
-    history.append({"user": prompt, "answer": result["text"]})
+    history.append(router.remember(prompt, result))
     del history[:-3]
     return 0
 

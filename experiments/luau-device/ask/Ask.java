@@ -362,11 +362,15 @@ public final class Ask extends Activity {
         pending.setText(answer);
         pending.setTextColor(INK);
         pending.setTextIsSelectable(true);
+        suggestion = action(kind, target);
         try {
-            history.add(new JSONObject().put("user", question).put("answer", answer));
+            JSONObject turn = new JSONObject().put("user", question).put("answer", answer);
+            if (suggestion != null && "open".equals(kind)) turn.put("proposal", "open");
+            if (suggestion != null && "settings".equals(kind))
+                turn.put("proposal", "notifications".equals(target) ? "notifications" : "settings");
+            history.add(turn);
             if (history.size() > 3) history.remove(0);
         } catch (JSONException ignored) { }
-        suggestion = action(kind, target);
         // Keep only recent turns on screen. Long answers stay scrollable from the top.
         while (thread.getChildCount() > 14) thread.removeViewAt(0);
         scroll.post(() -> scroll.smoothScrollTo(0, pending.getTop() - dp(50)));

@@ -29,3 +29,13 @@ class Trials(unittest.TestCase):
         self.assertEqual(score(record), (False, True, True))
         record["replies"][0] = {"kind": "answer", "target": ""}
         self.assertEqual(score(record), (False, True, False))
+
+    def test_trial_passes_proposal_type_without_the_answer_key(self):
+        requests = []
+        def ask(request):
+            requests.append(request)
+            return {"kind": "open", "target": "Calendar", "text": "Open Calendar?"}
+        measure(dict(app="Files", shared="", first="Open Calendar", correction="Actually Clock",
+                     expected="open", target="Clock"), ask)
+        self.assertEqual(requests[1]["history"], [
+            {"user": "Open Calendar", "answer": "Open Calendar?", "proposal": "open"}])

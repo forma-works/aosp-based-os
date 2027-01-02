@@ -5,13 +5,13 @@ from pathlib import Path
 import time
 
 from chat import APPS
-from router import route
+from router import remember, resolve
 
 DECK = Path(__file__).with_suffix(".jsonl")
 ACTIONS = {"open", "app_info", "app_notifications", "settings", "home"}
 
 
-def measure(case, ask=route):
+def measure(case, ask=resolve):
     history, replies = [], []
     for key in ("first", "correction"):
         prompt = case[key]
@@ -19,7 +19,7 @@ def measure(case, ask=route):
         result = ask(dict(prompt=prompt, app=case["app"], shared=case["shared"],
                           apps=APPS, history=list(history)))
         replies.append(dict(result, seconds=round(time.monotonic() - start, 2)))
-        history.append(dict(user=prompt, answer=result["text"]))
+        history.append(remember(prompt, result))
     return {"case": case, "replies": replies}
 
 
@@ -33,12 +33,13 @@ def score(record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--deck", type=Path, default=DECK, help="Synthetic scenarios in JSON Lines format")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--out", type=Path, help="Record both turns with a running local model")
     source.add_argument("--replay", type=Path, help="Read a complete recording for this exact deck")
     parser.add_argument("--review", action="store_true", help="Print both answers and the human rubric")
     args = parser.parse_args()
-    cases = [json.loads(line) for line in DECK.read_text().splitlines()]
+    cases = [json.loads(line) for line in args.deck.read_text(encoding="utf-8").splitlines()]
     if args.out:
         records = []
         with args.out.open("x", encoding="utf-8") as file:
