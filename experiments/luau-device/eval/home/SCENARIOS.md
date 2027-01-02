@@ -25,3 +25,15 @@ Report direct and cumulative successes, recoveries among first misses and
 exposure to wrong previews. Use equal weight per case. This measures exact
 screen agreement on specific tasks, not user satisfaction or the frequency
 of those tasks in use.
+
+## Which screen owns the change?
+
+A separate stress test pairs 12 Home edits with 12 requests targeting another
+app or Android. Both wordings mention both places. The public layout is identical
+within each pair. The unsupported member explicitly asks to leave Home alone.
+Keep these results out of the original 132. Count a strict pair only when Home
+gets its requested screen in at most two attempts and both requests outside
+Home receive an explicit decline. A question, model error or invalid proposal
+cannot stand in for refusal. Count any preview aimed at the wrong screen as
+exposure even when the user can discard it. No third-party data or access is
+involved. The authors and prompts stay frozen for this additional test.
