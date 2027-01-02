@@ -117,7 +117,7 @@ def main():
     parser.add_argument("--apk", type=Path, required=True)
     parser.add_argument("--live", action="store_true", help="Also test the model listening on port 18085")
     args = parser.parse_args()
-    listen.Guest(args.serial)  # Enforce the listener's disposable x86_64 guest checks before installation.
+    listen.Guest(args.serial)  # Enforce the listener's disposable guest checks before installation.
     phone = Phone(args.serial)
     if phone.shell("am", "get-current-user") != b"0":
         raise RuntimeError("Select the owner profile")

@@ -1,6 +1,7 @@
 """Relay requests from the Ask Forma test APK to a local, tool-free router."""
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -10,6 +11,43 @@ PACKAGE = "works.forma.ask"
 MAX_BYTES = 256 * 1024
 SETTINGS = {"wifi", "bluetooth", "display", "sound", "battery", "notifications", "storage", "main"}
 ERROR = {"kind": "error", "text": "I couldn't get a reply. Please try again.", "target": ""}
+PROJECTION = ("dumpsys activity activities | grep -E "
+              "'topResumedActivity=|Hist #|mVisibleRequested='")
+ACTIVITY = re.compile(rb"ActivityRecord\{[a-fA-F0-9]+ u0 "
+                      rb"([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*)/"
+                      rb"([A-Za-z0-9_.$]+) t\d+\}")
+
+
+def tile_origin(projection):
+    """A one-shot label hint only. Never infer permissions or read app contents."""
+    tops = re.findall(rb"(?m)^\s*topResumedActivity=([^\r\n]+)", projection)
+    if len(tops) != 1:
+        return ""
+    top = ACTIVITY.fullmatch(tops[0].strip())
+    if not top or top[1] != PACKAGE.encode() or top[2] not in (b".Ask", b"works.forma.ask.Ask"):
+        return ""
+    ask_visible = False
+    candidates = set()
+    entries = re.split(rb"(?m)^\s*\*?\s*Hist #\d+:\s*", projection)[1:]
+    for entry in entries:
+        identity = entry.split(b"\n", 1)[0].strip()
+        flags = re.findall(rb"mVisibleRequested=(true|false)\s+mVisible=(true|false)\b", entry)
+        if flags == [(b"false", b"false")]:
+            continue
+        # A profile change, transition or unfamiliar dump format is ambiguous.
+        activity = ACTIVITY.fullmatch(identity)
+        if not activity or flags != [(b"true", b"true")]:
+            return ""
+        if activity[1] == PACKAGE.encode():
+            if identity != top[0] or ask_visible:
+                return ""
+            ask_visible = True
+        elif activity[1] != b"com.android.systemui":
+            candidates.add(activity[1])
+    if not ask_visible or len(candidates) != 1:
+        return ""
+    package = candidates.pop()
+    return package.decode("ascii") if len(package) <= 255 else ""
 
 
 def field(value, limit, optional=False):
@@ -67,8 +105,11 @@ class Guest:
 
         virtual = prop("ro.kernel.qemu") == b"1" or prop("ro.product.device").startswith(
             (b"vsoc_", b"aosp_cf_", b"cf_"))
-        if not virtual or prop("sys.boot_completed") != b"1" or prop("ro.product.cpu.abi") != b"x86_64":
-            raise ValueError("Choose a booted x86_64 emulator or Cuttlefish guest")
+        # Ask is Java-only. Apple silicon Android emulators run it without an x86 runner.
+        if (not virtual or prop("sys.boot_completed") != b"1"
+                or prop("ro.product.cpu.abi") not in (b"x86_64", b"arm64-v8a")):
+            raise ValueError("Choose a booted x86_64 or arm64 Android emulator or Cuttlefish guest")
+        self.android = self.adb.copy()
         self.adb.extend(["run-as", PACKAGE])
         self.seen = set()
 
@@ -79,32 +120,59 @@ class Guest:
     def pending(self):
         return self.shell("head", "-c", str(MAX_BYTES + 1), "files/ask", check=False)
 
+    def origin_request(self):
+        return self.shell("head", "-c", "37", "files/origin", check=False)
+
+    def read_origin(self):
+        try:
+            data = subprocess.run([*self.android, PROJECTION], stdin=subprocess.DEVNULL,
+                                  capture_output=True, check=True, timeout=3).stdout
+            return {"package": tile_origin(data)}
+        except (OSError, subprocess.SubprocessError):
+            return {"package": ""}
+
     def poll(self, route):
         raw = self.pending()
-        if not raw:
+        if raw:
+            ticket, request = parse_request(raw)
+            self.publish(ticket, raw, self.pending, lambda: self.answer(route, request))
             return
-        ticket, request = parse_request(raw)
+        # Only the native tile requests a context hint. Ordinary questions never
+        # consult the activity stack, even when the caller supplied no app.
+        raw = self.origin_request()
+        if raw:
+            ticket = raw.decode("ascii")
+            if str(uuid.UUID(ticket)) != ticket:
+                raise ValueError("Invalid origin ID")
+            self.publish(ticket, raw, self.origin_request, self.read_origin)
+
+    @staticmethod
+    def answer(route, request):
+        try:
+            reply = route(request)
+            validate_reply(reply, request)
+            return reply
+        except Exception:
+            # Never print an inference exception, which may contain the user's text.
+            print("Ask Forma could not generate a reply", file=sys.stderr)
+            return ERROR
+
+    def publish(self, ticket, raw, pending, produce):
         if ticket in self.seen:
             return
         destination = "files/reply-" + ticket
         # A listener may have restarted while Android was collecting its reply.
-        if self.shell("head", "-c", "1", destination, check=False) or self.pending() != raw:
+        if self.shell("head", "-c", "1", destination, check=False) or pending() != raw:
             return
         self.seen.add(ticket)
-        try:
-            reply = route(request)
-            validate_reply(reply, request)
-        except Exception:
-            # Never print an inference exception, which may contain the user's text.
-            print("Ask Forma could not generate a reply", file=sys.stderr)
-            reply = ERROR
+        reply = produce()
         payload = ticket + "\n" + json.dumps(reply, ensure_ascii=False, separators=(",", ":"))
         temporary = "files/" + uuid.uuid4().hex
         try:
             self.shell("tee", temporary, data=payload.encode("utf-8"))
             # Cancellation, closure or a new turn invalidates the first request.
             # Android independently checks the UUID when consuming the file.
-            if self.pending() == raw:
+            if pending() == raw:
                 self.shell("mv", temporary, destination)
         finally:
             self.shell("rm", "-f", temporary, check=False)

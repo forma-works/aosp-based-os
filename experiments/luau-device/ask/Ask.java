@@ -51,16 +51,20 @@ public final class Ask extends Activity {
     private ScrollView scroll;
     private EditText input;
     private Button submit, suggestion;
-    private TextView pending;
+    private TextView pending, source;
     private String question;
     private boolean busy;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         mailbox = new Mailbox(getFilesDir());
-        getWindow().setDecorFitsSystemWindows(false);
+        // The lab runs edge-to-edge by default on API 35 and later.
+        if (android.os.Build.VERSION.SDK_INT < 35) edgeToEdge();
         start(getIntent());
     }
+
+    @SuppressWarnings("deprecation")
+    private void edgeToEdge() { getWindow().setDecorFitsSystemWindows(false); }
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
@@ -118,6 +122,22 @@ public final class Ask extends Activity {
         }
         for (String label : duplicate) apps.remove(label);
         render();
+        if (AskTile.consume(intent)) {
+            // Only a tile tap requests the identity of the still-visible app underneath.
+            // If ambiguous or unavailable, keep the general assistant usable.
+            mailbox.source(result -> {
+                if (result == null || busy || !history.isEmpty() || isFinishing()) return;
+                String visible = result.optString("package");
+                for (Map.Entry<String, LauncherActivityInfo> entry : apps.entrySet()) {
+                    if (entry.getValue().getComponentName().getPackageName().equals(visible)) {
+                        origin = visible;
+                        app = entry.getKey();
+                        showSuggestions();
+                        break;
+                    }
+                }
+            });
+        }
     }
 
     private int dp(int value) {
@@ -200,8 +220,7 @@ public final class Ask extends Activity {
         close.setBackground(shape(PAPER, 24));
         close.setTextColor(INK);
         close.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44)));
-        String context = !shared.isEmpty() ? "Shared text" : app.isEmpty() ? "General" : app;
-        TextView source = text(sheet, context + "   ·   Local model on the lab host", 13, MUTED);
+        source = text(sheet, "", 13, MUTED);
         source.setPadding(dp(2), dp(2), 0, dp(6));
         source.setMaxLines(2);
 
@@ -211,25 +230,7 @@ public final class Ask extends Activity {
         thread.setPadding(dp(1), dp(4), dp(1), dp(10));
         scroll.addView(thread, FULL, WRAP);
         sheet.addView(scroll, new LinearLayout.LayoutParams(FULL, WRAP, 1));
-        if (!shared.isEmpty()) {
-            TextView excerpt = text(thread, shared, 15, INK);
-            excerpt.setBackground(shape(PAPER, 14));
-            excerpt.setPadding(dp(12), dp(10), dp(12), dp(10));
-            excerpt.setOnClickListener(v -> excerpt.setMaxLines(excerpt.getMaxLines() == 3 ? Integer.MAX_VALUE : 3));
-            excerpt.setMaxLines(3);
-            example("Summarize this text", "Summarize this text");
-            example("Explain in simple terms", "Explain this in simple terms");
-        } else {
-            text(thread, app.isEmpty() ? "Ask a question or open an app."
-                    : "I know the app name. Share text to ask about its contents.", 15, MUTED);
-            if (!app.isEmpty()) {
-                example("What app am I in?", "What app am I in?");
-                example("Notification settings", "Show notification settings for this app");
-            } else {
-                example("Open Clock", "Open Clock");
-                example("Open Wi-Fi settings", "Open Wi-Fi settings");
-            }
-        }
+        showSuggestions();
 
         LinearLayout composer = group(true);
         composer.setPadding(dp(3), dp(4), dp(4), dp(4));
@@ -261,6 +262,31 @@ public final class Ask extends Activity {
         });
         setContentView(root);
         input.requestFocus();
+    }
+
+    private void showSuggestions() {
+        thread.removeAllViews();
+        String context = !shared.isEmpty() ? "Shared text" : app.isEmpty() ? "General" : app;
+        source.setText(context + "   ·   Local model on the lab host");
+        if (!shared.isEmpty()) {
+            TextView excerpt = text(thread, shared, 15, INK);
+            excerpt.setBackground(shape(PAPER, 14));
+            excerpt.setPadding(dp(12), dp(10), dp(12), dp(10));
+            excerpt.setOnClickListener(v -> excerpt.setMaxLines(excerpt.getMaxLines() == 3 ? Integer.MAX_VALUE : 3));
+            excerpt.setMaxLines(3);
+            example("Summarize this text", "Summarize this text");
+            example("Explain in simple terms", "Explain this in simple terms");
+        } else {
+            text(thread, app.isEmpty() ? "Ask a question or open an app."
+                    : "I know the app name. Share text to ask about its contents.", 15, MUTED);
+            if (!app.isEmpty()) {
+                example("What app am I in?", "What app am I in?");
+                example("Notification settings", "Show notification settings for this app");
+            } else {
+                example("Open Clock", "Open Clock");
+                example("Open Wi-Fi settings", "Open Wi-Fi settings");
+            }
+        }
     }
 
     private void example(String label, String value) {

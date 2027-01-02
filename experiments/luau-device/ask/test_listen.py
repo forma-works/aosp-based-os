@@ -12,6 +12,17 @@ TICKET = str(uuid.uuid4())
 DEST = "files/reply-" + TICKET
 REQUEST = dict(prompt="Which app is this?", app="Clock", history=[], apps=["Clock", "Calculator"])
 ANSWER = dict(kind="answer", text="Clock ⏱", target="")
+TOP = b"ActivityRecord{47415443 u0 works.forma.ask/.Ask t18}"
+CLOCK = b"ActivityRecord{215856598 u0 com.android.deskclock/.DeskClock t14}"
+VISIBLE = b"mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true"
+HIDDEN = VISIBLE.replace(b"true", b"false")
+
+
+def entry(record, flags=VISIBLE):
+    return b"    * Hist #0: " + record + b"\n       " + flags + b"\n"
+
+
+STACK = b"  topResumedActivity=" + TOP + b"\n" + entry(TOP) + entry(CLOCK)
 
 
 def packet(ticket=TICKET, **fields):
@@ -49,11 +60,78 @@ class Relay(unittest.TestCase):
         self.assertEqual(self.guest.adb, ["adb", "-s", "synthetic", "shell", "-T",
                                           "run-as", "works.forma.ask"])
         for key, value in [("ro.product.device", b"physical"), ("sys.boot_completed", b"0"),
-                           ("ro.product.cpu.abi", b"arm64-v8a")]:
+                           ("ro.product.cpu.abi", b"x86")]:
             with patch.dict(self.props, {key: value}), self.assertRaises(ValueError):
                 listen.Guest("other")
         self.props.update({"ro.kernel.qemu": b"1", "ro.product.device": b"other"})
         listen.Guest("emulator")
+
+    def test_arm64_emulator_only(self):
+        self.props.update({"ro.kernel.qemu": b"1", "ro.product.device": b"emu64a",
+                           "ro.product.cpu.abi": b"arm64-v8a"})
+        listen.Guest("emulator")
+        self.props["ro.kernel.qemu"] = b"0"
+        with self.assertRaises(ValueError):
+            listen.Guest("physical")
+
+    def test_one_visible_owner_package(self):
+        other = CLOCK.replace(b"deskclock", b"calendar")
+        system = CLOCK.replace(b"deskclock", b"systemui")
+        self.assertEqual(listen.tile_origin(STACK + entry(other, HIDDEN) + entry(system)),
+                         "com.android.deskclock")
+        self.assertEqual(listen.tile_origin(STACK + entry(CLOCK)), "com.android.deskclock")
+        for ambiguous in (b"", STACK.replace(TOP, CLOCK, 1), STACK.replace(entry(TOP), b""),
+                          STACK.replace(entry(TOP), entry(TOP, HIDDEN)), STACK + STACK,
+                          STACK + entry(other), STACK + entry(other.replace(b"u0", b"u10")),
+                          STACK.replace(CLOCK, system), STACK.replace(CLOCK, CLOCK.replace(b"u0", b"u10")),
+                          STACK.replace(entry(CLOCK), entry(CLOCK, HIDDEN)),
+                          STACK.replace(b"deskclock", b"bad;command"),
+                          STACK.replace(b"mVisible=true", b"mVisible=false"),
+                          STACK.replace(entry(CLOCK), entry(CLOCK, b""))):
+            with self.subTest(stack=ambiguous):
+                self.assertEqual(listen.tile_origin(ambiguous), "")
+
+    @patch("listen.subprocess.run")
+    def test_origin_requires_exact_new_id_and_no_inference(self, run):
+        self.guest.poll(self.route)
+        self.files.clear()
+        self.guest.poll(self.route)
+        self.route.reset_mock()
+        for malformed in (b"\xff", TICKET.upper().encode(), TICKET.encode() + b"\n", b"bad"):
+            self.files["files/origin"] = malformed
+            with self.assertRaises(ValueError):
+                self.guest.poll(self.route)
+        run.assert_not_called()
+        ticket = str(uuid.uuid4())
+        self.files["files/origin"] = ticket.encode()
+        run.return_value.stdout = STACK
+        self.guest.poll(self.route)
+        self.guest.poll(self.route)
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0], ["adb", "-s", "synthetic", "shell", "-T", listen.PROJECTION])
+        self.route.assert_not_called()
+        self.assertEqual(self.files["files/reply-" + ticket],
+                         ticket.encode() + b'\n{"package":"com.android.deskclock"}')
+
+    def test_tile_cancel_before_and_during_lookup(self):
+        self.files.clear()
+        ticket = TICKET.encode()
+        self.guest.origin_request = Mock(side_effect=[ticket, b"", ticket, ticket, b""])
+        with patch("listen.subprocess.run") as run:
+            run.return_value.stdout = STACK
+            self.guest.poll(self.route)
+            run.assert_not_called()
+            self.guest.poll(self.route)
+            run.assert_called_once()
+        self.route.assert_not_called()
+        self.assertEqual(self.files, {})
+
+    def test_tile_projection_failure_falls_back_to_general(self):
+        self.files = {"files/origin": TICKET.encode()}
+        with patch("listen.subprocess.run", side_effect=subprocess.TimeoutExpired("adb", 3)):
+            self.guest.poll(self.route)
+        self.assertEqual(self.files[DEST], TICKET.encode() + b'\n{"package":""}')
+        self.route.assert_not_called()
 
     def test_bad_request_never_reaches_router(self):
         turn = dict(user="hello", answer="hello")

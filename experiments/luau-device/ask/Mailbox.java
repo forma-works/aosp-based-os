@@ -21,12 +21,13 @@ final class Mailbox {
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final File dir;
-    private final AtomicFile request;
+    private final AtomicFile request, origin;
     private volatile String current;
 
     Mailbox(File files) {
         dir = files;
         request = new AtomicFile(new File(dir, "ask"));
+        origin = new AtomicFile(new File(dir, "origin"));
         clear();
     }
 
@@ -35,25 +36,35 @@ final class Mailbox {
         main.removeCallbacksAndMessages(null);
         IO.execute(() -> {
             request.delete();
+            origin.delete();
             File[] stale = dir.listFiles((d, name) -> name.startsWith("reply-"));
             if (stale != null) for (File file : stale) file.delete();
         });
     }
 
     void send(JSONObject question, Callback callback) {
+        clear();
+        post(request, "\n" + question, 105_000, callback);
+    }
+
+    void source(Callback callback) {
+        post(origin, "", 4_000, callback);
+    }
+
+    private void post(AtomicFile box, String payload, int timeout, Callback callback) {
         String ticket = UUID.randomUUID().toString();
         current = ticket;
-        long deadline = SystemClock.elapsedRealtime() + 105_000;
+        long deadline = SystemClock.elapsedRealtime() + timeout;
         IO.execute(() -> {
             if (!ticket.equals(current)) return;
             try {
-                byte[] data = (ticket + "\n" + question).getBytes(StandardCharsets.UTF_8);
-                FileOutputStream out = request.startWrite();
+                byte[] data = (ticket + payload).getBytes(StandardCharsets.UTF_8);
+                FileOutputStream out = box.startWrite();
                 try {
                     out.write(data);
-                    request.finishWrite(out);
+                    box.finishWrite(out);
                 } catch (IOException e) {
-                    request.failWrite(out);
+                    box.failWrite(out);
                     throw e;
                 }
                 poll(ticket, deadline, callback);
@@ -84,6 +95,7 @@ final class Mailbox {
 
     private void finish(String ticket, JSONObject reply, Callback callback) {
         request.delete();
+        origin.delete();
         main.post(() -> {
             if (ticket.equals(current)) {
                 current = null;
