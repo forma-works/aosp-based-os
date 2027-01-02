@@ -19,6 +19,15 @@ class GroundedDevice(unittest.TestCase):
             self.assertEqual(args.journey, name)
             self.assertTrue(args.record)
 
+    def test_app_switch_needs_a_disposable_home_journey(self):
+        args = self.args + ["--app-switch"]
+        self.assertTrue(parse_args(args + ["--as-home"]).app_switch)
+        for flags in ([], ["--as-home", "--live"], ["--as-home", "--everyday"],
+                      ["--as-home", "--planned"], ["--as-home", "--grounded"]):
+            with self.subTest(flags=flags), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    parse_args(args + flags)
+
     def test_grounded_conflicts(self):
         for flag in ("--live", "--everyday", "--planned"):
             with self.subTest(flag=flag), redirect_stderr(io.StringIO()) as err:

@@ -11,7 +11,7 @@ import time
 import uuid
 from xml.etree import ElementTree
 
-from bridge import ClarificationNeeded, Guest, HERE, PACKAGE, program
+from bridge import ClarificationNeeded, Guest, HERE, PACKAGE
 from probes import check_recipe
 
 sys.path.insert(0, str(HERE.parent / "eval"))
@@ -112,6 +112,25 @@ class Device(Guest):
         require(actual == prompt, f"Input mismatch: {actual!r} vs {prompt!r}")
         return ticket, base
 
+    def revise(self, prior, revised, saved, capture):
+        require(re.fullmatch("[a-zA-Z0-9 ]+", revised), "Use synthetic input only")
+        ticket, prompt, context = prior
+        self.tap("Edit request")
+        draft = self.screen(prompt, "Request preview", "Cancel", capture=capture)
+        require(draft["android.widget.edittext"].get("text") == prompt, "Wrong draft")
+        require(self.pending() is None and self.saved() == saved, "Opening the draft changed state")
+        self.tap("android.widget.EditText", draft)
+        append = revised.startswith(prompt)
+        self.shell("input", "keycombination", "KEYCODE_CTRL_LEFT",
+                   "KEYCODE_MOVE_END" if append else "KEYCODE_A")
+        text = revised[len(prompt):] if append else revised
+        self.shell("input", "text", text.replace(" ", "%s"))
+        self.tap("Request preview", self.screen(revised, "Request preview"))
+        self.screen("Cancel request", absent=["Edit request"])
+        fresh, actual, layout = self.request()
+        require(fresh != ticket and actual == revised and layout == context, "Wrong revised request")
+        return fresh, actual, layout
+
     def propose(self, prompt, edits):
         self.ask(prompt)
         def author(actual, base):
@@ -155,7 +174,33 @@ class Device(Guest):
                 self.shell("rm", "-f", mp4, pid, check=False)
 
 
-def journey(d):
+def app_round_trip(d, previous=None):
+    """Use only the system apps on the fresh, account-free emulator."""
+    d.tap("Apps")
+    # Only a test driver uses the drawer. No package or app content goes to the author.
+    packages = {"Clock": "deskclock", "Calculator": "calculator2", "Files": "documentsui",
+                "Contacts": "contacts", "Calendar": "calendar"}
+    until = time.monotonic() + 15
+    while True:
+        nodes = d.screen("All apps", "Back to home")
+        label = next((name for name in packages if name != previous and name.casefold() in nodes), None)
+        if label:
+            break
+        require(time.monotonic() < until, "Need two distinct visible stock apps")
+    d.tap(label, nodes)
+    package = r"com\.(?:google\.)?android\." + packages[label]
+    until = time.monotonic() + 15
+    while not re.search(r"mCurrentFocus=.*\b" + package + "/",
+                        d.shell("dumpsys", "window").decode(errors="replace")):
+        require(time.monotonic() < until, "Did not reach " + label)
+        time.sleep(.3)
+    d.shell("input", "keyevent", "KEYCODE_HOME")
+    d.screen("Apps", "Settings")
+    d.log("PASS returned from " + label + " using system Home")
+    return label
+
+
+def journey(d, app_switch=False):
     d.propose(FIRST, TRAVEL)
     nodes = d.screen("PREVIEW", "Viaje", "Buenos Aires", "0 / 6", "Discard", capture="preview")
     require(nodes["add water"].get("enabled") == "false", "Preview is interactive")
@@ -187,32 +232,42 @@ def journey(d):
             "Clarification left a pending request or changed progress or undo")
 
     # The user can fix the request without retyping it or silently resending it.
-    d.tap("Edit request", nodes)
-    draft = d.screen(prompt, "Request preview", "Cancel", capture="revise")
-    require(d.pending() is None and d.saved() == before, "Opening the draft sent a request")
-    d.tap("android.widget.EditText", draft)
-    d.shell("input", "keyevent", "KEYCODE_MOVE_END")
-    d.shell("input", "text", "%snamely%sPassport")
-    revised = prompt + " namely Passport"
-    d.tap("Request preview", d.screen(revised, "Request preview"))
-    d.screen("Cancel request", absent=["Edit request"])
-    fresh, actual, layout = d.request()
-    require(fresh != ticket and actual == revised and layout == context, "Wrong revised request")
-    d.respond(d.remote, lambda *_: [["first", "passport"]], (fresh, actual, layout))
+    revised = d.revise((ticket, prompt, context), prompt + " namely Passport", before, "revise")
+    d.respond(d.remote, lambda *_: [["first", "passport"]], revised)
     nodes = d.screen("PREVIEW", "Passport", "2 / 6", "Discard", absent=["Edit request"], capture="revised")
     require(nodes["passport"].get("checked") == "true" and d.saved() == before, "Revision changed state")
     d.tap("Discard", nodes)
-    d.screen("Discarded", "Ask Forma", absent=["Edit request"])
+    d.screen("Discarded", "Ask Forma", "Edit request", absent=["PREVIEW", "Save layout"])
     require(d.pending() is None and d.saved() == before, "Discarding a revision changed state")
 
     ticket, context = d.ask(EDIT)
     require(all(len(row) == 4 for row in context[1:]), "Live values leaked to author")
-    candidate = d.shell(d.remote, data=program(context, NIGHT), timeout=5)
-    d.deliver(ticket, candidate)
-    nodes = d.screen("PREVIEW", "2 / 8", "Rome", "Buenos Aires", "Passport", capture="refined")
+    # A legitimate-looking partial result omits the goal change. Only the
+    # original request, never this proposed layout, should survive Discard.
+    incomplete = d.respond(d.remote, lambda *_: [NIGHT[0], NIGHT[2]], (ticket, EDIT, context))
+    nodes = d.screen("PREVIEW", "2 / 6", "Rome", "Passport", "Discard",
+                     absent=["Edit request"], capture="partial-preview")
+    if app_switch:
+        previous = app_round_trip(d)
+        nodes = d.screen("PREVIEW", "2 / 6", "Rome", "Passport", "Discard", capture="returned-preview")
+        require(d.saved() == before and not d.pending(), "App switch committed the preview")
+    d.tap("Discard", nodes)
+    if app_switch:
+        app_round_trip(d, previous)
+    d.screen("Discarded", "Edit request", "Ask Forma", "2 / 6", "Passport",
+             absent=["Rome", "Save layout", "PREVIEW"], capture="correctable")
+    corrected = d.revise((ticket, EDIT, context), EDIT + " with Water at eight", before, "correct")
+    d.deliver(ticket, incomplete)
+    d.screen("Cancel request", "2 / 6", absent=["Rome", "Save layout", "Edit request"])
+    require(d.pending() == corrected and d.saved() == before, "Old proposal replaced the correction")
+    d.respond(d.remote, lambda *_: NIGHT, corrected)
+    nodes = d.screen("PREVIEW", "2 / 8", "Rome", "Buenos Aires", "Passport", absent=["Edit request"],
+                     capture="refined")
     require(before == d.saved() and nodes["passport"].get("checked") == "true", "Preview changed progress")
     d.tap("Save layout", nodes)
-    d.tap("Add Water", d.screen("2 / 8", "Add Water", "Saved on this device"))
+    nodes = d.screen("2 / 8", "Add Water", "Saved on this device", "Passport", absent=["Edit request"])
+    require(nodes["passport"].get("checked") == "true", "Correction dropped a tick")
+    d.tap("Add Water", nodes)
     d.screen("3 / 8", "Rome", capture="night")
     require(d.saved().startswith("v1\tnight\tViaje\n"), "Wrong saved theme")
     d.shell("am", "force-stop", PACKAGE)
@@ -229,11 +284,17 @@ def recovery(d):
     before = d.saved()
     old, _ = d.ask("Make it blue")
     d.tap("Cancel request")
+    d.screen("Request cancelled", "Ask Forma", absent=["Edit request", "PREVIEW"])
     fresh, _ = d.ask("Read my messages")
     d.deliver(old, b"v1\tblue\tStale")
     d.screen("Cancel request", "3 / 6", absent=["Stale", "Save layout"], capture="late")
     d.deliver(fresh, b"v1\tblue\tBad\nmessages\tprivate\tAll\t-")
     d.screen("This change is unsupported. Your home is unchanged.", "3 / 6", capture="invalid")
+    ticket, context = d.ask("Set Water to nine")
+    d.respond(d.remote, lambda *_: [["update", "count", "water", "Water", "6"]],
+              (ticket, "Set Water to nine", context))
+    d.screen("No supported change. Your home is unchanged.", "3 / 6", "Edit request",
+             absent=["PREVIEW", "Save layout"], capture="unchanged")
     d.propose("Call my friends", [])
     nodes = d.screen("No supported change. Your home is unchanged.", "3 / 6", "Edit request", capture="declined")
     d.tap("Edit request", nodes)
@@ -241,6 +302,9 @@ def recovery(d):
     d.screen("Ask Forma", "Edit request", absent=["PREVIEW", "Cancel request"])
     require(d.pending() is None, "Cancelling a draft sent a request")
     require(before == d.saved(), "Failed proposals wrote to disk")
+    d.shell("am", "force-stop", PACKAGE)
+    d.launch()
+    d.screen("Ask Forma", "3 / 6", "Passport", absent=["Edit request", "PREVIEW"])
     d.propose("Plum study board with chapters and review note",
               [["title", "Study"], ["theme", "plum"], ["remove", "ba"], ["remove", "passport"],
                ["remove", "water"], ["add", "note", "memo", "Review today's notes", "-"],
@@ -322,7 +386,7 @@ def exercise(args):
             import spending
             if not args.live:
                 with d.capture(args.record):
-                    journey(d)
+                    journey(d, args.app_switch)
                 recovery(d)
                 check_recipe(d)
             with d.capture(args.record, "expenses"):
@@ -353,6 +417,8 @@ def parse_args(argv=None):
     parser.add_argument("--apk", required=True, type=Path)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--as-home", action="store_true", help="Temporarily assign HOME on a disposable guest")
+    parser.add_argument("--app-switch", action="store_true",
+                        help="Return from two stock apps on an account-free test image with --as-home")
     parser.add_argument("--everyday", action="store_true", help="Run counters, or goal, checklist and clock requests with --live")
     parser.add_argument("--live", action="store_true", help="Use the local model for spending or everyday requests")
     parser.add_argument("--record", action="store_true", help="Capture the full synthetic screen")
@@ -362,6 +428,8 @@ def parse_args(argv=None):
     journeys.add_argument("--grounded", dest="journey", action="store_const", const="grounded",
                           help="Run live clarification, protected goal and bilingual checklist checks")
     args = parser.parse_args(argv)
+    if args.app_switch and (not args.as_home or args.journey or args.everyday or args.live):
+        parser.error("--app-switch needs the fixed --as-home journey")
     if args.journey and (args.everyday or args.live):
         parser.error(f"--{args.journey} is a separate live journey")
     return args

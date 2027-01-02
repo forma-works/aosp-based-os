@@ -170,11 +170,16 @@ def _counter_journey(d, infer):
     d.screen("1 / 5", "0 / 7", "Ask Forma")
     saved = d.saved()
 
-    _ask(d, infer, "Set one of the counters to a goal of nine")
+    prompt = "Set one of the counters to a goal of nine"
+    ticket, context = d.ask(prompt)
+    require(all(len(row) == 4 for row in context[1:]), "Private taps reached the author")
+    original = (ticket, prompt, context)
+    d.respond(d.remote, infer, original)
     d.screen("Which card do you mean? Include its name.", "Edit request", "Ask Forma", "1 / 5", "0 / 7",
              absent=["PREVIEW", "Save layout"], capture="choose-counter")
     require(d.saved() == saved and d.pending() is None, "Ambiguous request changed state")
-    _ask(d, infer, "Set Walks to nine and leave Reading alone")
+    revised = d.revise(original, "Set Walks to nine and leave Reading alone", saved, "revise-counter")
+    d.respond(d.remote, infer, revised)
     d.tap("Discard", d.screen("PREVIEW", "1 / 5", "0 / 9", "Discard", capture="named-counter"))
     d.screen("Discarded", "1 / 5", "0 / 7", "Undo layout")
     require(d.saved() == saved, "Discard changed state")

@@ -35,7 +35,7 @@ jobs:
       - name: Verify the launcher and its saved revisions
         run: |
           python3 -B experiments/luau-device/home/check.py --serial emulator-5554 \
-            --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --as-home \
+            --apk "$RUNNER_TEMP/lab/home.apk" --evidence "$RUNNER_TEMP/evidence" --as-home --app-switch \
             ${{ matrix.api == '35' && '--record' || '' }}
       - name: Diagnose the disposable guest on failure
         if: failure()

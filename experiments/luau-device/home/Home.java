@@ -242,9 +242,11 @@ public final class Home extends Activity {
                     .setMessage("Erase this damaged layout and its progress?")
                     .setNegativeButton("Cancel", null)
                     .setPositiveButton("Reset", (d,w) -> session.reset()).show());
-        } else if (preview || busy) {
-            action(bar, preview ? "Discard" : "Cancel request", false, session::cancel);
-            if (preview) action(bar, "Save layout", true, session::save);
+        } else if (preview) {
+            action(bar, "Discard", false, session::discard);
+            action(bar, "Save layout", true, session::save);
+        } else if (busy) {
+            action(bar, "Cancel request", false, session::cancel);
         } else {
             if (undo) action(bar, "Undo layout", false, session::undo);
             action(bar, "Ask Forma", true, () -> ask(""));

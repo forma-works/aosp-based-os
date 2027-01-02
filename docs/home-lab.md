@@ -31,9 +31,13 @@ To work with a real category chart and private entries, follow the [expense trac
 
 ## Correct a request
 
-If Home asks a question or declines, **Edit request** reopens your last submitted text. Name the card you meant, remove an unsupported action or simplify the wording. **Cancel** closes the editor without sending anything. **Ask Forma** still starts with a blank field.
+If a preview only does part of what you asked, tap **Discard**, then **Edit request**. Your saved screen stays in place. The editor reopens your words, including the part the preview missed. You can also edit after a question, a refusal or a reply that repeats the current layout.
 
-Only **Request preview** sends the edited text and current public layout. It creates a new request ID. The author receives no conversation history. After the reply, Home keeps the draft in memory while it displays the question or refusal. Saving a layout, changing progress or restarting the process does not store the draft in your layout. Always check the preview before saving.
+For example, suppose you ask for night mode, Rome time and a water goal of eight. If the preview shows Rome but still says 2 / 6, discard it. Edit the request to name the Water counter. Check for 2 / 8, Rome and the night background together before saving.
+
+**Request preview** sends the entire edited request and the current public layout under a fresh ID. Include everything you still want. The author sees no conversation history or discarded preview. **Cancel** closes the editor without sending. **Ask Forma** opens a blank field.
+
+Home keeps one submitted draft in memory during review and correction. Saving, changing progress, cancelling a pending request or restarting the process clears it. The draft stays out of the saved layout and undo history.
 
 Here is the [Android 15 check](https://github.com/forma-works/aosp-based-os/actions/runs/53299247080) with fixed replies. The first request leaves the card unspecified. After the user adds “namely Passport”, the preview moves the checked card to the top. Water stays at two of six.
 
@@ -47,6 +51,24 @@ Here is the [Android 15 check](https://github.com/forma-works/aosp-based-os/acti
     <figcaption>Review the new order before saving</figcaption>
   </figure>
 </div>
+
+### Measure one correction
+
+The [132 scenarios](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/home/SCENARIOS.md) include ordinary Home edits, ambiguous targets, app actions written as literal text, compound layouts and unsupported app or Android features. Each has two complete requests written in advance. The model sees only the current wording and the original public layout. Supply only synthetic data.
+
+For a new run, start the [local model server](../spending/#run-the-conversation) on port 18085. Use a JDK with Java 11 support, Python 3.10+, Git, CMake and a C++17 compiler. From the repository root, build the trusted recipe runner and check the archived responses against the same code after each run.
+
+~~~sh
+bench=experiments/luau-device/eval/home
+work=$(mktemp -d)
+bash "$bench/build-probe.sh" "$work/probe"
+for author in local grounded; do
+  python3 -B "$bench/one_correction.py" --author "$author" --probe "$work/probe" --out "$work/$author.jsonl"
+  python3 -B "$bench/one_correction.py" --author "$author" --probe "$work/probe" --replay "$work/$author.jsonl"
+done
+~~~
+
+The probe uses the pinned Luau revision without device bindings, the Home recipe and the app’s Java layout and journal code. Before inference, every target must survive a save, reopen and undo. Candidate previews undergo the same checks in memory, including discard and preservation of seeded ticks and counts. Run the Android checks below for the actual controls and app lifecycle. Replay without a probe checks the recorded model outputs and applies accepted edits in Python, trusting the recorded decision about which proposals reached preview.
 
 ## Run without a phone
 
@@ -238,6 +260,7 @@ Check the guest screen after each cold boot. Android can report a completed boot
 
 The checker requires an empty install slot. It installs its own APK, runs known edit lists through the device Luau runner, checks the rendered controls and saved data and removes the app. It deliberately damages its own saved record to test recovery. A successful trace ends with `PASS`. The screens and prompts in this test are synthetic. CI never needs Codex credentials.
 
+- `--app-switch` with `--as-home` opens two stock apps from the drawer on a fresh account-free emulator. The test presses the system Home button during review and again after discard. It checks the original progress, draft and new request ID before accepting a corrected layout.
 - `--as-home` temporarily switches the Home role for user 0. Use only on a fresh, single-user test guest. The test visits Settings, presses Home, checks the foreground screen and checks the role again after cleanup.
 - `--record` captures the whole display in separate travel and spending recordings. Screenshots are taken even without this flag. Keep personal information off the guest.
 - [Home on Android](https://github.com/forma-works/aosp-based-os/actions/workflows/home.yml) retains test evidence for seven days. It does not publish an APK.

@@ -26,6 +26,7 @@ public final class Session extends Application {
     private String requestText;
     private static final String CLARIFY = "Which card do you mean? Include its name.";
     private static final String DECLINED = "No supported change. Your home is unchanged.";
+    private static final String DISCARDED = "Discarded";
     private long expires;
     private Home screen;
     private final Runnable poll = () -> submit(this::receive);
@@ -106,8 +107,8 @@ public final class Session extends Application {
             boolean undo = !broken && journal.canUndo();
             boolean waiting = pending != null;
             boolean canRevise = !waiting && !broken && !review
-                    && (CLARIFY.equals(message) || DECLINED.equals(message));
-            if (!waiting && !canRevise) requestText = null;
+                    && (CLARIFY.equals(message) || DECLINED.equals(message) || DISCARDED.equals(message));
+            if (!waiting && !review && !canRevise) requestText = null;
             String revision = canRevise ? requestText : null;
             main.post(() -> {
                 if (screen == null) return;
@@ -158,16 +159,26 @@ public final class Session extends Application {
         String body = text.substring(pending.length() + 1);
         clearRequest();
         if (body.equals("clarify")) return CLARIFY;
-        if (body.equals("declined")) return DECLINED;
+        // Repeating the current layout gives the user nothing to review.
+        if (body.equals("declined") || body.equals(journal.context())) return DECLINED;
         journal.propose(body);
         return "Review this layout before saving.";
     }
 
     void cancel() {
         submit(() -> {
+            // Cancel was tapped while waiting, even if a reply just won the race.
             clearRequest();
             if (journal != null) journal.discard();
-            return "Discarded";
+            return "Request cancelled";
+        });
+    }
+
+    void discard() {
+        submit(() -> {
+            if (journal == null || !journal.reviewing()) return null;
+            journal.discard();
+            return DISCARDED;
         });
     }
 
