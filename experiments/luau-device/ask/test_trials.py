@@ -6,6 +6,21 @@ from trials import DECK, measure, score
 
 
 class Trials(unittest.TestCase):
+    def test_recorded_scores_can_be_reproduced_offline(self):
+        for revision, name, totals in [
+                ("00d4e46", "development", (6, 8, 0)),
+                ("0f1a1cd", "development", (14, 15, 0)),
+                ("0f1a1cd", "challenges", (12, 14, 0)),
+                ("9ef9ca5", "challenges", (14, 15, 0))]:
+            with self.subTest(revision=revision, cases=name):
+                deck = DECK if name == "development" else DECK.with_name("challenges.jsonl")
+                source = DECK.parent / "results" / f"{revision}-{name}.jsonl"
+                cases = [json.loads(row) for row in deck.read_text(encoding="utf-8").splitlines()]
+                runs = [json.loads(row) for row in source.read_text(encoding="utf-8").splitlines()]
+                self.assertEqual([run["case"] for run in runs], cases)
+                self.assertTrue(all(len(run["replies"]) == 2 for run in runs))
+                self.assertEqual(tuple(map(sum, zip(*(score(run) for run in runs)))), totals)
+
     def test_prompts_never_include_reference_answers(self):
         requests = []
         def ask(request):

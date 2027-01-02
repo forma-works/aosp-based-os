@@ -29,8 +29,8 @@ trap 'exit 129' HUP
 
 matches() {
     local sum
-    sum=$(shasum -a 256 < "$1") || return 1
-    [[ ${sum%% *} == "$2" ]]
+    sum=$(/usr/bin/openssl dgst -sha256 < "$1") || return 1
+    [[ ${sum##* } == "$2" ]]
 }
 
 fetch() {

@@ -1,13 +1,13 @@
 # Ask Forma on Apple silicon
 
-Use the Mac to try questions, follow-ups and proposed actions without a VM. The command-line client simulates the current app. It cannot change a phone or open an app. From the repository root, use Python 3.9+ and run the following in a terminal.
+Use the Mac to try questions, follow-ups and proposed actions without a VM. The command-line client simulates the current app. It cannot change a phone or open an app. Use Python 3.9+ and open `scripts/Ask-Forma.command` in Finder or run the following from the repository root.
 
 ~~~sh
 ask=experiments/luau-device/ask
 bash "$ask/mac-model.sh" python3 -B "$ask/chat.py" --app Clock
 ~~~
 
-Try “Why is the sky blue?” and “How would you explain that to a child?” Then enter `/app Files` and ask “Show notification settings for this app”. Use `/share` followed by a line of sample text to give Forma something to summarize. Enter `/clear` to remove prior turns and shared text, or `/quit` to stop.
+Try “Open Calendar” and “Actually, Files”. The proposal changes while the simulated foreground app stays the same. Enter `/app Files` and ask “Show notification settings for this app”. Use `/share` followed by a line of sample text to give Forma something to summarize. While an excerpt is attached, Forma can only reply with text. Enter `/clear` to remove prior turns and shared text, or `/quit` to stop.
 
 For a single question, append `--prompt "Why is the sky blue?"` to the launch command. To use the Android interface instead, follow the [native APK build](MAC-NATIVE.md). Once the Ask APK is running on an attached disposable emulator, replace the chat command with the lab listener.
 
