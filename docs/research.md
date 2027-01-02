@@ -248,6 +248,10 @@ The earlier comparison uses archived results for the first two authors. The new 
 
 **Device finding and replay.** Android 17 Cuttlefish asked for a counter name, then rejected “Set Walks to nine and leave Reading alone.” The final call mistook the instruction to preserve Reading for a progress edit. A [subsequent change](https://github.com/forma-works/aosp-based-os/commit/c572431349b5d08ce7eb2b161af4f4ef56e636e4) excludes that clause only after verifying a single edit and a different, uniquely identified protected counter. Checks for negation, relative goals and competing targets also reject some proposals earlier. [Replay the original 236 responses](../home-lab/#replay-the-three-authors) to see the five final checks the current host skips. One earlier transfer refusal becomes a correct edit. No independent outcome changes. The tables keep the original scores.
 
+**After the fix.** The [live Android 15 conversation](https://github.com/forma-works/aosp-based-os/actions/runs/53299246988) passed all eight checks with inference on the Linux runner. The preview showed Walks at 0/9 and Reading at 1/5. Discard brought Walks back to 0/7. Adding an email request produced no preview. Home also proposed two separate checkboxes in Spanish and declined when asked to send the list as well. A fresh run of the earlier transfer suite scored 13/16, up from 12/16. Only the English Walks outcome changed.
+
+The [Android 15 and 17 tests with fixed replies](https://github.com/forma-works/aosp-based-os/actions/runs/53299247080) each passed 33 checks. They exercised [editing the original request](../home-lab/#correct-a-request), sending a new request ID, previewing a reorder, discarding it and cancelling the editor. Both restored the original Home app. See the [device traces and transfer responses](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/android-b3bc08a).
+
 ## Home screen checks
 
 See [how to run the Home lab](../home-lab/#run-the-android-checks). Compare the layout and the progress separately. The goal belongs to the layout. Taps belong to the person using it.

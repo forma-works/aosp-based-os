@@ -35,6 +35,19 @@ If Home asks a question or declines, **Edit request** reopens your last submitte
 
 Only **Request preview** sends the edited text and current public layout. It creates a new request ID. The author receives no conversation history. After the reply, Home keeps the draft in memory while it displays the question or refusal. Saving a layout, changing progress or restarting the process does not store the draft in your layout. Always check the preview before saving.
 
+Here is the [Android 15 check](https://github.com/forma-works/aosp-based-os/actions/runs/53299247080) with fixed replies. The first request leaves the card unspecified. After the user adds “namely Passport”, the preview moves the checked card to the top. Water stays at two of six.
+
+<div class="fixture-pair">
+  <figure>
+    <img width="1080" height="2400" src="../assets/home-revise.png" alt="The editor retains the request to move one of my cards to the top">
+    <figcaption>Edit the original wording</figcaption>
+  </figure>
+  <figure>
+    <img width="1080" height="2400" src="../assets/home-revised.png" alt="Passport is checked and first in the preview, with the Buenos Aires clock and Water at two of six below it">
+    <figcaption>Review the new order before saving</figcaption>
+  </figure>
+</div>
+
 ## Run without a phone
 
 Use Python 3.10+ and a JDK with Java 11 support from the repository root.

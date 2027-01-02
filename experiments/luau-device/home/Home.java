@@ -210,7 +210,10 @@ public final class Home extends Activity {
         LinearLayout feedback = revision == null ? panel : row(panel);
         TextView status = text(feedback, broken ? "Could not read the saved layout." : message, 14, false);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        if (revision != null) action(feedback, "Edit request", false, () -> ask(revision));
+        if (revision != null) {
+            feedback.setPadding(0, dp(8), 0, 0);
+            action(feedback, "Edit request", false, () -> ask(revision));
+        }
         scroll = new ScrollView(this);
         cards = new LinearLayout(this);
         cards.setOrientation(LinearLayout.VERTICAL);

@@ -1,0 +1,11 @@
+google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+APK 4da61b1541173f3474ce72197c743b7164499d2f3d4940746abff544dfd2086a
+PASS initial ('Ask Forma', 'My day')
+PASS choose-counter ('Which card do you mean? Include its name.', 'Edit request', 'Ask Forma', '1 / 5', '0 / 7')
+PASS named-counter ('PREVIEW', '1 / 5', '0 / 9', 'Discard')
+PASS incomplete-request ('No supported change. Your home is unchanged.', 'Ask Forma', '1 / 5', '0 / 7')
+PASS planned-undo ('Previous layout restored', 'My day')
+PASS grounded-list ('PREVIEW', 'Mate', 'Termo', 'Discard', 'Save layout')
+PASS grounded-discard ('Discarded', 'Ask Forma')
+PASS grounded-mixed ('No supported change. Your home is unchanged.', 'Ask Forma', 'My day')
+PASS
