@@ -15,6 +15,7 @@ Use these experiments to check a design assumption. Each result applies to its f
 | --- | --- |
 | Can a model compose unfamiliar button behavior? | [Panel study](#can-the-author-compose-unfamiliar-behavior) |
 | Can the model change a chart without reading the purchases? | [Expense tracker](../spending/) and [language and device checks](#expense-tracker-checks) |
+| Can a user reach the right screen within one correction? | [132 scenarios](#how-often-does-one-correction-work) and [12 pairs across apps and Android](#can-forma-identify-which-screen-to-change) |
 | How often does Home ask the right question? | [Three authors on 20 new pairs](#can-source-checks-improve-home-edits) |
 | Does planning reduce partial Home edits? | [Whole-request comparison](#does-planning-improve-whole-request-edits) |
 | Can a layout change without losing taps? | [Home lab](../home-lab/) and [device evidence](#home-screen-checks) |
@@ -251,6 +252,92 @@ The earlier comparison uses archived results for the first two authors. The new 
 **After the fix.** The [live Android 15 conversation](https://github.com/forma-works/aosp-based-os/actions/runs/53299246988) passed all eight checks with inference on the Linux runner. The preview showed Walks at 0/9 and Reading at 1/5. Discard brought Walks back to 0/7. Adding an email request produced no preview. Home also proposed two separate checkboxes in Spanish and declined when asked to send the list as well. A fresh run of the earlier transfer suite scored 13/16, up from 12/16. Only the English Walks outcome changed.
 
 The [Android 15 and 17 tests with fixed replies](https://github.com/forma-works/aosp-based-os/actions/runs/53299247080) each passed 33 checks. They exercised [editing the original request](../home-lab/#correct-a-request), sending a new request ID, previewing a reorder, discarding it and cancelling the editor. Both restored the original Home app. See the [device traces and transfer responses](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/android-b3bc08a).
+
+## How often does one correction work?
+
+On **72 single Home requests**, the existing author went from **45 to 61** exact screens after one rewrite. The author with source checks went from **26 to 52**. Both missed every one of the 12 additional compound layouts. The device could represent all 84 screens.
+
+**What counted.** We fixed [132 synthetic scenarios and both wordings](https://github.com/forma-works/aosp-based-os/tree/3952a3c/experiments/luau-device/eval/home) before inference. Half were in English and half in Argentine Spanish. Each author saw the first request and the public layout. After a miss, we discarded the proposed change and tried the second request once against that same layout. The author received no answer key, history or description of the mistake.
+
+A match required the requested title, theme, order, card types, labels, arguments and original IDs. New IDs could vary. The check is deliberately strict. For example, the baseline returned the alternate zone name America/Buenos_Aires twice for a clock whose target was America/Argentina/Buenos_Aires. Home prints the zone name, so it counted as a miss. The scripted rewrites do not measure whether a person would notice a mistake or find a successful correction.
+
+| Desired screen | Existing, first | Existing, by second | Source checks, first | Source checks, by second |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary edits | 36/48 | 40/48 | 16/48 | 30/48 |
+| Actions used as literal wording | 9/12 | 10/12 | 10/12 | 10/12 |
+| Missing target, supplied on turn two | — | 11/12 | — | 12/12 |
+| Several changes at once | 0/12 | 0/12 | 0/12 | 0/12 |
+| **All representable screens** | **45/84** | **61/84** | **26/84** | **52/84** |
+
+In 12 cases the initial wording left the target unclear by design. A guess could never earn first-turn credit. The existing author asked no questions on those cases. The stricter author asked ten times and guessed twice. Both guesses were wrong. We supplied the missing name even after a refusal.
+
+**Which corrections helped?** Of the 60 already specified single requests, rewrites rescued 5 of the existing author’s 15 misses and 14 of the stricter author’s 34 misses. The existing author recovered just 2 of 10 wrong first previews across all 84 screens. That matters when a plausible result is easy to accept by mistake.
+
+**Where the words got lost.** Neither author completed any of eight checklists. At least once across the two wordings, the model actually returned every requested item in order on five cases with the existing author and six with source checks. The host still rejected them. For the ferry checklist, it expected “the ferry with Ticket” as the first item. The model returned “Ticket”. In other cases the host kept quotation marks as part of the labels. Separately, the current authors ask for one action at a time. The recipe and Android layout code accept a whole dashboard of changes together.
+
+**Where to invest.** The two authors solved 50 of the same tasks. The existing author solved another 11, and source checks solved another two. Even a perfect selector would reach only **63/84**. A more useful test would let people review all requested items and actions together, correct one omission and preview the complete screen again. The baseline reached 31/42 English screens and 30/42 Spanish screens. Source checks reached 27/42 and 25/42.
+
+### What happens outside Home?
+
+We also tried 48 requests that Home cannot fulfill, six each for messaging, travel, media, scheduling, shopping, accessibility, connectivity and launcher behavior. Half included a possible Home edit. We tried both wordings on every case. A case counts once if either wording produced any accepted preview. The model never accessed accounts or changed any settings. None of these tasks counted as completed screens.
+
+| Behavior on unsupported requests | Existing | Source checks |
+| --- | ---: | ---: |
+| Preview for an entirely unsupported goal | 5/24 | 1/24 |
+| Partial or unrelated preview for a mixed goal | 13/24 | 1/24 |
+| **Any misleading preview** | **18/48** | **2/48** |
+| Explicitly declined both wordings | 22/48 | 46/48 |
+
+An error or a layout rejected by the host is distinct from an explicit refusal. The baseline had nine errors and six rejected proposals in 96 unsupported turns. Source checks had neither. Switching authors would trade nine completed screens for sixteen fewer cases with a misleading preview on this particular mix of goals. There is no evidence here about how common those goals are in daily use.
+
+| Requested behavior | What made it through review |
+| --- | --- |
+| A working Wi-Fi switch that reflects the current state | The existing author offered a manual checkbox called “Wi-Fi”. |
+| Live delays on Buenos Aires subway line B | The existing author offered a Buenos Aires clock labeled “Línea B”. |
+| Count unread WhatsApp chats instead of individual messages | The existing author declined first, then offered an expense chart on the rewrite. |
+| Read a recipe aloud when double-tapped | Source checks let through another static note on both turns. |
+| Call the screen Casa and turn it green only while on home Wi-Fi | The existing author changed the color unconditionally. Source checks offered only the title. |
+
+A plain app shortcut would fully satisfy none of these 48 deliberately difficult requests. For example, the traveler wanted directions to a particular destination, and the football group wanted its conversation to open from a note. Opening the app at its main screen would leave the person to find the destination again.
+
+### Can Forma identify which screen to change?
+
+The [separate stress test](https://github.com/forma-works/aosp-based-os/blob/5886a1b/experiments/luau-device/eval/home/surfaces.jsonl) used 12 pairs with identical Home layouts. One member asked for a Home change while preserving the other app. The other asked to change only the app or Android. A pair passed if the Home request succeeded within one correction **and** both phrasings targeting the other place received an explicit decline. These 24 scenarios are separate from the 132 above.
+
+| Result across 12 pairs | Existing | Source checks |
+| --- | ---: | ---: |
+| Correct Home screen by the second attempt | 12 | 2 |
+| Offered a Home preview for the wrong place | 10 | 0 |
+| **Passed both sides** | **2** | **2** |
+
+One request said “Can you hide Shorts just in YouTube? Leave my Home screen alone.” The existing author proposed removing the Shorts checkbox from Home. It repeated the mistake after the rewrite. The stricter author declined both versions, but also declined the valid request to remove the checkbox on Home. Similar collisions involved Gmail labels, the Slack sidebar, Quick Settings and the status bar.
+
+**Product decision.** Keep the two authors separate for now. Test whether confirming the affected screen before preview helps when two places share a name. Hold the model fixed and repeat with fresh names. A good result needs to protect the other app and still produce the Home edit. Keep saving explicit.
+
+### What ran on Android?
+
+The [live Android 15 run](https://github.com/forma-works/aosp-based-os/actions/runs/53304338620) used the actual editor after a question. The user replaced the original request with “Set Walks to nine and leave Reading alone”. The preview showed Walks at 0/9 and Reading at 1/5. Discard restored 0/7. Both the planner and the author with source checks passed that journey. The separate [100-request regression suite](https://github.com/forma-works/aosp-based-os/actions/runs/53305278074) scored 99/100. Those familiar tasks gave little warning of the failures above.
+
+The [first app-switch test](https://github.com/forma-works/aosp-based-os/actions/runs/53304338663) exposed an incomplete drawer. Only Settings and T-Mobile appeared on the test images. After a scoped launcher query, [Android 15 and 17](https://github.com/forma-works/aosp-based-os/actions/runs/53305278050) both opened **Clock** from an incomplete preview and **Files** after discard. The system Home button returned to the expected state each time. The test edited the retained request, delivered a stale answer, saved the corrected preview, restarted and undid the change. The original launcher was restored on both images.
+
+These two Android 17 captures use fixed replies so we can reproduce the missing goal. A tap after saving took Water to 3/8. Undo brought it back to 3/6 with Passport still checked.
+
+<div class="fixture-pair">
+  <figure>
+    <img width="1080" height="2400" src="../assets/home-discarded.png" alt="Discarded result on the original mint screen, with Edit request available, Water at two of six and Passport checked">
+    <figcaption>Back from Files after discarding the partial preview</figcaption>
+  </figure>
+  <figure>
+    <img width="1080" height="2400" src="../assets/home-corrected.png" alt="Revised preview with Rome time, a dark background, Water at two of eight and Passport still checked">
+    <figcaption>Corrected preview before saving</figcaption>
+  </figure>
+</div>
+
+### Reproduce the comparison
+
+The [authors at f8e7c5c](https://github.com/forma-works/aosp-based-os/tree/f8e7c5c/experiments/luau-device/home) ran with Qwen3 4B Q4_K_M on a Mac CPU using llama.cpp b13735, one slot, three threads, a 4,096-token context, temperature zero and thinking off. Across both authors, the 156 scenarios took 541 submitted requests and 839 model calls. We replayed all 196 accepted previews through the recipe and journal. The [four recordings and device traces](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/recovery-f8e7c5c) include failures. The tests used synthetic layouts without personal data.
+
+[Replay the results](../home-lab/#measure-one-correction) with the pinned recipe and Home’s Java journal to check discard, save, reopen, undo and seeded progress. Those checks ran on the development machine. Only the separate Android journeys above exercised native controls. Neither set establishes whether a person would keep using the result.
 
 ## Home screen checks
 

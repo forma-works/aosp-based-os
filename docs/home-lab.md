@@ -60,7 +60,19 @@ Here is the [Android 15 check](https://github.com/forma-works/aosp-based-os/acti
 
 The [132 scenarios](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/eval/home/SCENARIOS.md) include ordinary Home edits, ambiguous targets, app actions written as literal text, compound layouts and unsupported app or Android features. Each has two complete requests written in advance. The model sees only the current wording and the original public layout. Supply only synthetic data.
 
-For a new run, start the [local model server](../spending/#run-the-conversation) on port 18085. Use a JDK with Java 11 support, Python 3.10+, Git, CMake and a C++17 compiler. From the repository root, build the trusted recipe runner and check the archived responses against the same code after each run.
+[See the results](../research/#how-often-does-one-correction-work) or replay the four recordings from the repository root with Python. The separate `surfaces` set gives the same name to a Home card and something in another app or Android. A pair passes if the author builds the right Home screen and explicitly declines both wordings targeting the other place.
+
+~~~sh
+bench=experiments/luau-device/eval/home
+results=experiments/luau-device/eval/results/recovery-f8e7c5c
+(cd "$results" && shasum -a 256 -c SHA256SUMS)
+for author in local grounded; do
+  python3 -B "$bench/one_correction.py" --author "$author" --replay "$results/$author.jsonl"
+  python3 -B "$bench/one_correction.py" --author "$author" --suite surfaces --replay "$results/surfaces-$author.jsonl"
+done
+~~~
+
+For a new run, start the [local model server](../spending/#run-the-conversation) on port 18085. Use a JDK with Java 11 support, Python 3.10+, Git, CMake and a C++17 compiler. From the repository root, build the trusted recipe runner and check the responses against the same code after each run. To repeat the app comparison, add `--suite surfaces` to both commands and use fresh output paths.
 
 ~~~sh
 bench=experiments/luau-device/eval/home
