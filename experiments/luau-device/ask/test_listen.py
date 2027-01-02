@@ -80,6 +80,11 @@ class Relay(unittest.TestCase):
         self.assertEqual(listen.tile_origin(STACK + entry(other, HIDDEN) + entry(system)),
                          "com.android.deskclock")
         self.assertEqual(listen.tile_origin(STACK + entry(CLOCK)), "com.android.deskclock")
+        # Android 17 aligns the history index. Test the device-side filter too.
+        padded = STACK.replace(b"Hist #", b"Hist  #")
+        projection = subprocess.run(["sh", "-c", listen.PROJECTION.partition(" | ")[2]],
+                                    input=padded, capture_output=True, check=True).stdout
+        self.assertEqual(listen.tile_origin(projection), "com.android.deskclock")
         for ambiguous in (b"", STACK.replace(TOP, CLOCK, 1), STACK.replace(entry(TOP), b""),
                           STACK.replace(entry(TOP), entry(TOP, HIDDEN)), STACK + STACK,
                           STACK + entry(other), STACK + entry(other.replace(b"u0", b"u10")),

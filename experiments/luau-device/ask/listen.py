@@ -12,7 +12,7 @@ MAX_BYTES = 256 * 1024
 SETTINGS = {"wifi", "bluetooth", "display", "sound", "battery", "notifications", "storage", "main"}
 ERROR = {"kind": "error", "text": "I couldn't get a reply. Please try again.", "target": ""}
 PROJECTION = ("dumpsys activity activities | grep -E "
-              "'topResumedActivity=|Hist #|mVisibleRequested='")
+              "'topResumedActivity=|Hist[[:space:]]+#|mVisibleRequested='")
 ACTIVITY = re.compile(rb"ActivityRecord\{[a-fA-F0-9]+ u0 "
                       rb"([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*)/"
                       rb"([A-Za-z0-9_.$]+) t\d+\}")
@@ -28,7 +28,7 @@ def tile_origin(projection):
         return ""
     ask_visible = False
     candidates = set()
-    entries = re.split(rb"(?m)^\s*\*?\s*Hist #\d+:\s*", projection)[1:]
+    entries = re.split(rb"(?m)^\s*\*?\s*Hist[ \t]+#\d+:\s*", projection)[1:]
     for entry in entries:
         identity = entry.split(b"\n", 1)[0].strip()
         flags = re.findall(rb"mVisibleRequested=(true|false)\s+mVisible=(true|false)\b", entry)
