@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forma Home · Android 17 lab</title>
+<title>Ask Forma · Android 17 lab</title>
 <style>
 * { box-sizing: border-box }
 :root {
@@ -45,6 +45,7 @@ header {
 main { display: grid; grid-template-columns: 54% 46% }
 .device {
   background: radial-gradient(ellipse at 50% 30%, #f6f9ff, #e1ebff);
+  container-type: inline-size;
   height: calc(100vh - var(--header)); height: calc(100dvh - var(--header));
   position: sticky; top: 0; display: grid; grid-template-rows: 1fr auto;
   justify-items: center; padding: 28px 14px 18px; gap: 27px;
@@ -71,11 +72,24 @@ canvas {
   background: #ffffffeb; box-shadow: 0 3px 6px #394f7410;
 }
 .controls button {
-  min-height: 38px; border-radius: 22px; padding: 0 clamp(8px,.85vw,17px);
-  font-size: 13px; font-weight: 500;
+  min-height: 40px; border-radius: 22px; padding: 0 clamp(8px,.85vw,17px);
+  font-size: 13px; font-weight: 500; white-space: nowrap;
 }
-.controls [data-key="FORMA"] { background: #e9efff; color: #184ae0; font-weight: 550 }
-.controls [data-key="FORMA"] svg { fill: currentColor; stroke: none }
+.controls [data-key="ASK"] { background: var(--blue); color: white; font-weight: 550 }
+.controls [data-key="ASK"] svg { fill: currentColor; stroke: none }
+@container (max-width: 555px) {
+  .controls { width: min(100%, 424px); border-radius: 21px }
+  .controls button {
+    flex: 1; padding: 5px 4px; flex-direction: column; border-radius: 18px;
+    gap: 2px; font-size: 12px; line-height: 1.3;
+  }
+  .controls button[data-key="ASK"] { padding-inline: 9px }
+  .controls svg { width: 18px; height: 18px }
+}
+@container (max-width: 352px) {
+  .controls button { font-size: 11px }
+  .controls button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
 .copy { width: min(80%, 444px); margin: auto; padding: 32px 0 }
 h1 { font-size: clamp(36px,4.2vw,64px); letter-spacing: -.06em; line-height: 1.06; font-weight: 500 }
 .guide { margin: 18px 0 26px; font-size: 17px; line-height: 1.55; color: var(--muted); text-wrap: pretty }
@@ -102,13 +116,12 @@ h2 { font-size: 14px; font-weight: 550; margin: 34px 0 8px }
 .examples button svg:last-child { margin-left: auto; color: #7b8494; width: 16px }
 @media (hover: hover) {
   button[data-key]:hover:enabled { background: #e9effb; color: var(--blue) }
-  #send:hover:enabled { background: #1549e2 }
+  #send:hover:enabled, button[data-key="ASK"]:hover:enabled { background: #1549e2; color: white }
   .examples button:hover { color: var(--blue) }
 }
 @media (max-width: 950px) {
   main { grid-template-columns: 50% 50% }
   .copy { width: 86% }
-  .controls button { gap: 4px; padding: 0 7px }
 }
 @media (max-height: 730px), (max-width: 950px) {
   .copy { padding: 18px 0 }
@@ -138,14 +151,6 @@ h2 { font-size: 14px; font-weight: 550; margin: 34px 0 8px }
   .brand { width: 58px }
   .notice { width: 47px; line-height: 1.15 }
 }
-@media (max-width: 865px) {
-  .controls { width: min(100%, 365px) }
-  .controls button { flex: 1; padding: 0 3px; font-size: 12px }
-  .controls svg { width: 16px }
-}
-@media (max-width: 755px) and (orientation: landscape), (max-width: 370px) {
-  .controls button { flex-direction: column; font-size: 11px; gap: 1px }
-}
 </style>
 </head>
 <body>
@@ -171,18 +176,19 @@ h2 { font-size: 14px; font-weight: 550; margin: 34px 0 8px }
       </div>
     </div>
     <div role="group" aria-label="Android controls" class="controls">
-      <button disabled data-key="FORMA" title="Open Forma Home"><svg viewBox="23 11 47 45"><path fill-rule="evenodd" d="M46 15C55 8 68 20 63 29C72 37 61 53 51 49C43 57 27 47 30 37C20 29 32 10 46 15ZM46 24a8.5 8.5 0 1 0 .01 0"/></svg>Forma</button>
-      <button disabled data-key="BACK"><svg viewBox="0 0 24 24"><path d="M17 4 5 12l12 8Z"/></svg>Back</button>
-      <button disabled data-key="HOME" title="Open the Android launcher"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Home</button>
-      <button disabled data-key="APP_SWITCH"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Recents</button>
-      <button disabled data-key="WAKEUP"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.5a9 9 0 1 0 11 0"/></svg>Wake</button>
+      <button disabled data-key="ASK" title="Ask about the active app or anything else"><svg viewBox="23 11 47 45"><path fill-rule="evenodd" d="M46 15C55 8 68 20 63 29C72 37 61 53 51 49C43 57 27 47 30 37C20 29 32 10 46 15ZM46 24a8.5 8.5 0 1 0 .01 0"/></svg>Ask Forma</button>
+      <button disabled data-key="FORMA" title="Open Forma Home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 10h18M10 10v11"/></svg>Forma Home</button>
+      <button disabled data-key="BACK" title="Go back"><svg viewBox="0 0 24 24"><path d="M17 4 5 12l12 8Z"/></svg><span>Back</span></button>
+      <button disabled data-key="HOME" title="Open the Android launcher"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Home</span></button>
+      <button disabled data-key="APP_SWITCH" title="Recent apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span>Recents</span></button>
+      <button disabled data-key="WAKEUP" title="Wake the phone"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.5a9 9 0 1 0 11 0"/></svg><span>Wake</span></button>
     </div>
   </section>
   <section class="copy">
-    <h1>Forma Home</h1>
-    <p class="guide">On the phone, tap <strong>Ask Forma</strong>, then the text field. Type a request below or pick an example. Once it appears on the phone, tap <strong>Request preview</strong>.</p>
+    <h1>Ask Forma</h1>
+    <p class="guide">Open any app and press <strong>Ask Forma</strong> below the phone. Write here or pick an example, then press <strong>Type on phone</strong>. Tap <strong>Ask</strong> on Android. Dismiss the assistant to return to the app.</p>
     <div class="compose">
-      <textarea id="draft" rows="2" maxlength="240" aria-label="Text to type on the phone" aria-describedby="feedback" placeholder="What would you like on your home screen?" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="draft" rows="2" maxlength="240" aria-label="Text to type on the phone" aria-describedby="feedback" placeholder="Ask a question or describe a task" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
       <div class="actions">
         <button disabled data-key="DEL" title="Backspace on phone" aria-label="Backspace on phone"><svg viewBox="0 0 24 24"><path d="M9 5h12v14H9l-7-7zM11 9l6 6m0-6-6 6"/></svg></button>
         <button disabled data-key="ENTER" title="Enter on phone" aria-label="Enter on phone"><svg viewBox="0 0 24 24"><path d="M20 5v10H4m5-5-5 5 5 5"/></svg></button>
@@ -191,10 +197,11 @@ h2 { font-size: 14px; font-weight: 550; margin: 34px 0 8px }
     </div>
     <div class="hint"><span id="feedback" role="status">Printable ASCII only</span><span id="count">0 / 240</span></div>
     <div class="examples">
-      <h2>Try a request</h2>
-      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Add a clock for Tokyo<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
-      <button><svg viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/><path d="M8.5 14.5q.5 2.5 3 3"/></svg>Give me a counter for six glasses of water<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
-      <button><svg viewBox="0 0 24 24"><path d="M3 19h18M5 15v-4m7 4V4m7 11V8"/></svg>Track peso expenses by Food and Transit<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+      <h2>Try these in different apps</h2>
+      <button><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>What app am I in?<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+      <button><svg viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0M12 2v1"/></svg>Show notification settings for this app<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Open Clock<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
+      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Why is the sky blue?<svg viewBox="0 0 24 24"><path d="M19 19 5 5m0 11V5h11"/></svg></button>
     </div>
   </section>
 </main>
@@ -306,7 +313,13 @@ function input(event) {
         method: "POST", headers: {"Content-Type": "application/json", "X-Forma": "1"},
         body: JSON.stringify(event), signal: controller.signal
       });
-      if (!response.ok || !(await response.json()).ok) throw new Error();
+      const result = await response.json();
+      if (event.key === "ASK" && response.status === 409) {
+        message(result.error, true);
+        return false;
+      }
+      if (!response.ok || !result.ok) throw new Error();
+      if (event.key === "ASK") message("Forma can use the current app’s name.");
       return true;
     } catch {
       message("Input unconfirmed. Check the phone before retrying.", true);

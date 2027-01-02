@@ -21,6 +21,22 @@ CONVERT = shutil.which("magick") or shutil.which("convert")
 KEYS = {"BACK", "HOME", "APP_SWITCH", "ENTER", "DEL", "WAKEUP"}
 LOCAL = re.compile(r"(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]{1,5})?")
 PREVIEW = re.compile(r"8080-[a-z0-9-]+(?:\.cs-[a-z0-9-]+)?\.cloudshell\.dev(?::443)?")
+FOCUS = re.compile(
+    rb"mCurrentFocus=Window\{[a-fA-F0-9]+ u0 "
+    rb"([a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)+)/[.a-zA-Z0-9_$]+\}"
+)
+
+
+class AskUnavailable(Exception):
+    """Android could not launch the separate Ask Forma APK."""
+
+
+def foreground_package(focus):
+    """Use a user-0 activity component only. Ignore window titles and other profiles."""
+    match = FOCUS.fullmatch(focus.strip())
+    if not match or len(match[1]) > 255 or match[1] == b"com.android.systemui":
+        return None
+    return match[1].decode("ascii")
 
 
 def input_command(event, size):
@@ -106,7 +122,28 @@ class Guest:
 
     def send(self, event):
         with self.inputs:
+            if isinstance(event, dict) and event.get("action") == "key" and event.get("key") == "ASK":
+                self.ask()
+                return
             self.run("shell", "-T", input_command(event, self.size))
+
+    def ask(self):
+        # Sample focus only when the tester invokes Ask. Never accept a package
+        # from the browser or pass the window dump to the assistant.
+        focus = self.run("shell", "-T", "dumpsys window | grep -m 1 'mCurrentFocus=' || true")
+        package = foreground_package(focus)
+        if package == "works.forma.ask":
+            return  # Keep the current conversation and its original app.
+        command = "am start -W -n works.forma.ask/.Ask"
+        if package:
+            command += " --es origin " + package
+        try:
+            result = self.run("shell", "-T", command)
+        except subprocess.CalledProcessError as error:
+            raise AskUnavailable from error
+        # Some am versions return exit code zero even for an unknown activity.
+        if b"Status: ok" not in result.splitlines():
+            raise AskUnavailable
 
 
 def allowed(headers, navigation=False):
@@ -180,6 +217,8 @@ class Viewer(BaseHTTPRequestHandler):
             self.server.guest.send(json.loads(self.rfile.read(size).decode("utf-8")))
         except (TypeError, ValueError, RecursionError):
             return self.error(400, "Invalid input")
+        except AskUnavailable:
+            return self.error(409, "Ask Forma unavailable. Check the assistant APK on the guest.")
         except (OSError, subprocess.SubprocessError):
             return self.error(503, "Guest unavailable")
         self.reply(200, "application/json", b'{"ok":true}')

@@ -24,6 +24,38 @@ class Input(unittest.TestCase):
     def test_return_to_forma(self):
         self.assertEqual(self.command(action="key", key="FORMA"), "am start -n works.forma.home/.Home")
 
+    def test_foreground_component(self):
+        self.assertEqual(viewer.foreground_package(
+            b"  mCurrentFocus=Window{2baba u0 com.android.settings/.Settings$DisplaySettingsActivity}\n"),
+            "com.android.settings")
+        for value in (b"null", b"Window{1 u0 NotificationShade}",
+                      b"Window{1 u0 com.android.systemui/.Panel}", b"Window{1 u10 example.other/.Work}",
+                      b"Window{1 u0 example.app;cmd/.Screen}", b"Window{1 u0 example.app/.Screen} extra"):
+            with self.subTest(value=value):
+                self.assertIsNone(viewer.foreground_package(b"mCurrentFocus=" + value))
+
+    @patch.object(viewer.Guest, "run")
+    def test_ask_uses_live_focus_only(self, run):
+        run.side_effect = [
+            b"vsoc_x86_64", b"Physical size: 720x1348",
+            b"mCurrentFocus=Window{2ba u0 example.clock/.Clock}", b"Status: ok\nComplete\n",
+            b"mCurrentFocus=Window{abc u0 works.forma.ask/.Ask}",
+            b"mCurrentFocus=null", b"Status: ok\n",
+            b"mCurrentFocus=null", b"Error type 3",
+        ]
+        guest = viewer.Guest("virtual")
+        event = {"action": "key", "key": "ASK", "origin": "untrusted.example"}
+        start = "am start -W -n works.forma.ask/.Ask"
+        guest.send(event)
+        run.assert_called_with("shell", "-T", start + " --es origin example.clock")
+        before = run.call_count
+        guest.send(event)
+        self.assertEqual(run.call_count, before + 1)  # Already open. No relaunch.
+        guest.send(event)
+        run.assert_called_with("shell", "-T", start)
+        with self.assertRaises(viewer.AskUnavailable):
+            guest.send(event)
+
     def test_text_stays_one_argument(self):
         text = """It's "A & B"!  $HOME $(echo unsafe); echo > x | cat # \\"""
         self.assertEqual(shlex.split(self.command(action="text", text=text)), ["input", "text", text])
@@ -67,10 +99,10 @@ class Input(unittest.TestCase):
             worker = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": .03})
             worker.start()
             try:
-                def post(**headers):
+                def post(key="BACK", **headers):
                     client = http.client.HTTPConnection(*server.server_address, timeout=3)
                     try:
-                        client.request("POST", "/input", b'{"action":"key","key":"BACK"}', headers)
+                        client.request("POST", "/input", json.dumps(dict(action="key", key=key)), headers)
                         reply = client.getresponse()
                         return reply.status, json.loads(reply.read())["ok"]
                     finally:
@@ -83,6 +115,8 @@ class Input(unittest.TestCase):
                 server.guest.send.assert_not_called()
                 self.assertEqual(post(**headers), (200, True))
                 server.guest.send.assert_called_once_with({"action": "key", "key": "BACK"})
+                server.guest.send.side_effect = viewer.AskUnavailable
+                self.assertEqual(post(key="ASK", **headers), (409, False))
             finally:
                 server.shutdown()
                 worker.join()

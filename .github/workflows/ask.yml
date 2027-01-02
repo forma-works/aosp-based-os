@@ -1,0 +1,45 @@
+name: Ask Forma on Android 17
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Also answer a general question with the local Qwen model
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ask.yml'
+      - 'experiments/luau-device/ask/**'
+      - 'experiments/luau-device/viewer/**'
+      - 'experiments/luau-device/home/run-local.sh'
+      - 'experiments/luau-device/start-emulator.sh'
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test the router, relay and viewer
+        run: |
+          python3 -B -m unittest discover -s experiments/luau-device/ask
+          python3 -B -m unittest discover -s experiments/luau-device/viewer
+      - name: Build Ask Forma
+        run: bash experiments/luau-device/ask/build.sh "$RUNNER_TEMP/ask"
+      - name: Boot Android 17
+        run: bash experiments/luau-device/start-emulator.sh 37.0
+      - name: Ask from two apps and return to each one
+        env:
+          LIVE: ${{ inputs.live }}
+        run: |
+          test=(python3 -B experiments/luau-device/ask/check.py --serial emulator-5554 --apk "$RUNNER_TEMP/ask/ask.apk")
+          if [[ "$LIVE" == true ]]; then
+            bash experiments/luau-device/home/run-local.sh "${test[@]}" --live
+          else
+            "${test[@]}"
+          fi
