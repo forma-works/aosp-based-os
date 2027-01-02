@@ -1,7 +1,11 @@
 #!/bin/bash
-# Compile and verify Ask Forma on Apple silicon without a system SDK or JDK.
+# Compile and verify the lab APKs on Apple silicon without a system SDK or JDK.
 set -euo pipefail
 umask 077
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --all ) ]]; then
+    echo "Usage: bash mac-check.sh [--all]" >&2
+    exit 2
+fi
 if [[ $(uname -sm) != "Darwin arm64" ]]; then
     echo "This build check requires an Apple silicon Mac." >&2
     exit 2
@@ -59,13 +63,45 @@ tar -xzf "$cache/jdk.tar.gz" --strip-components=1 -C "$work/jdk"
 unset SDK
 export JAVA_HOME="$work/jdk/Contents/Home" ANDROID_HOME="$cache"
 export PATH="$JAVA_HOME/bin:$PATH"
+
+verify_apk() {
+    local file=$1 package=$2
+    java -jar "$tools/lib/apksigner.jar" verify --verbose "$file"
+    unzip -tq "$file" classes.dex >/dev/null
+    "$tools/aapt2" dump badging "$file" > "$work/badging"
+    grep -Fq "package: name='$package'" "$work/badging"
+    "$tools/aapt2" dump xmltree "$file" --file AndroidManifest.xml > "$work/manifest"
+}
+
 bash "$here/build.sh" "$cache/lab"
 apk=$cache/lab/ask.apk
-java -jar "$tools/lib/apksigner.jar" verify --verbose "$apk"
-"$tools/aapt2" dump badging "$apk" > "$work/badging"
+verify_apk "$apk" works.forma.ask
 grep -F "launchable-activity: name='works.forma.ask.Ask'" "$work/badging"
-"$tools/aapt2" dump xmltree "$apk" --file AndroidManifest.xml > "$work/manifest"
 for entry in android.intent.action.{ASSIST,PROCESS_TEXT,SEND} android.service.quicksettings.action.QS_TILE; do
     grep -Fq "\"$entry\"" "$work/manifest" || { echo "Missing $entry" >&2; exit 1; }
 done
 echo "Verified lab APK at $apk"
+
+if [[ ${1:-} == --all ]]; then
+    # build-lab.sh runs the JVM tests before packaging. Reading has an
+    # explicit activity only, so checking for a launcher would reject it.
+    for lab in home reading; do
+        bash "$here/../build-lab.sh" "$work/labs" "$lab"
+        # The Linux build uses ephemeral signing keys. Give each Mac lab a
+        # stable, private test key so adb install -r can preserve progress.
+        key="$cache/lab/$lab.p12"
+        if [[ ! -e "$key" ]]; then
+            keytool -genkeypair -keystore "$key" -alias lab -keyalg RSA \
+                -storepass disposable -dname "CN=Lab $lab" -validity 30
+        fi
+        java -jar "$tools/lib/apksigner.jar" sign --ks "$key" --ks-pass pass:disposable \
+            "$work/labs/$lab.apk"
+        verify_apk "$work/labs/$lab.apk" "works.forma.$lab"
+        case "$lab" in
+            home) grep -Fq '"android.intent.category.HOME"' "$work/manifest" ;;
+            reading) grep -Fq '".Board"' "$work/manifest" ;;
+        esac
+    done
+    mv "$work/labs/"*.apk* "$cache/lab/"
+    echo "Verified Home and Reading APKs at $cache/lab/"
+fi
