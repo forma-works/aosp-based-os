@@ -46,9 +46,10 @@ def trials(suite):
     return rows
 
 
-def grounded_reply(prompt, layout, recorded=None):
+def grounded_reply(prompt, layout, recorded=None, *, infer=None):
     """Record parsed model replies, or supply only those replies on replay."""
-    from grounded import infer
+    if infer is None:
+        from grounded import infer
     complete = local_model.complete
     calls = []
     if recorded is not None:
