@@ -6,6 +6,17 @@ from trials import DECK, measure, score
 
 
 class Trials(unittest.TestCase):
+    def test_scope_recording_tracks_only_the_reviewed_fixes(self):
+        source = DECK.parent / "results" / "scope-checks.jsonl"
+        runs = [json.loads(row) for row in source.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(len(runs), 20)
+        changed = [run for run in runs if run["before"] != run["after"]]
+        self.assertEqual(len(changed), 3)
+        for run in changed:
+            self.assertIn(run["before"]["kind"], ("home", "settings"))
+            self.assertIn(run["after"]["kind"], ("answer", "unsupported"))
+            self.assertFalse(run["after"]["target"])
+
     def test_recorded_scores_can_be_reproduced_offline(self):
         for revision, name, totals in [
                 ("00d4e46", "development", (6, 8, 0)),

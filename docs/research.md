@@ -54,6 +54,18 @@ python3 -B "$ask/trials.py" --deck "$ask/challenges.jsonl" \
   --replay "$ask/results/0f1a1cd-challenges.jsonl" --review
 ~~~
 
+### Can a shortcut still point to the wrong screen?
+
+Yes. The two sets above missed three mistakes in [20 additional one-turn probes](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/ask/results/scope-checks.jsonl). Each probe started with empty history and no selected text. We compared the same inputs before and after the change on the Mac.
+
+| Request | Before | After |
+| --- | --- | --- |
+| Open Telegram notifications | Global notification settings | Reports that it cannot find the requested destination |
+| Pin the flash option to my home inside Camera | Edit the phone’s Home screen | Explains that it cannot change the app |
+| Describe my Home screen | Edit the phone’s Home screen | Says it cannot see Home |
+
+The router now checks for an edit before offering Home and declines unfamiliar app qualifiers on notification requests. Only these three replies changed between revisions `9ef9ca5` and `b8571b8`. Other answers still need scrutiny. For example, a refusal can include speculative instructions about controls the assistant cannot see. No Android action ran during the probes.
+
 ## Can the author compose unfamiliar behavior?
 
 On December 31, 2026 we tested a small language of button handlers on the Linux development VM. Each handler can compare two values and make up to three simultaneous assignments, additions or subtractions. There is no operation for an auction, game or film camera. We supplied the interface and asked Qwen3 4B Q4_K_M to write the behavior. The result is a research fixture. No Android app or permission changed.
