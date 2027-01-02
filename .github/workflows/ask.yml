@@ -37,9 +37,17 @@ jobs:
         env:
           LIVE: ${{ inputs.live }}
         run: |
-          test=(python3 -B experiments/luau-device/ask/check.py --serial emulator-5554 --apk "$RUNNER_TEMP/ask/ask.apk")
+          test=(python3 -B experiments/luau-device/ask/check.py --serial emulator-5554
+                --apk "$RUNNER_TEMP/ask/ask.apk" --evidence "$RUNNER_TEMP/ask-screens")
           if [[ "$LIVE" == true ]]; then
             bash experiments/luau-device/home/run-local.sh "${test[@]}" --live
           else
             "${test[@]}"
           fi
+      - name: Save synthetic Android screens
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ask-android-17
+          path: ${{ runner.temp }}/ask-screens/*.png
+          if-no-files-found: error
+          retention-days: 7

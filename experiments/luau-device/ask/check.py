@@ -20,6 +20,20 @@ SETTINGS = "com.android.settings"
 
 
 class Phone(viewer.Guest):
+    evidence = None
+
+    def capture(self, name):
+        # Opt in only on the fresh, synthetic CI guest. Never collect failure dumps.
+        if self.evidence is None:
+            return
+        if not self.focused(listen.PACKAGE):
+            raise RuntimeError("The assistant lost focus")
+        png = self.run("exec-out", "screencap", "-p")
+        if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise RuntimeError("No Android screenshot")
+        with (self.evidence / (name + ".png")).open("xb") as file:
+            file.write(png)
+
     def shell(self, *args):
         return self.run("shell", "-T", *args).strip()
 
@@ -73,9 +87,28 @@ class Phone(viewer.Guest):
             raise RuntimeError("Closing Ask Forma did not restore the source app")
 
     def identify(self, package, label):
-        self.tap(self.summon(QUESTION), QUESTION)
+        choices = self.summon(QUESTION)
+        self.capture("ask-over-" + label.lower())
+        self.tap(choices, QUESTION)
         self.dismiss(self.screen(f"You're in {label}.", CLOSE), package)
         print("PASS app identification and return from " + label, flush=True)
+
+    def type_question(self, text):
+        self.tap(self.screen("android.widget.EditText"), "android.widget.EditText")
+        self.send({"action": "text", "text": text})
+        self.tap(self.screen("Ask"), "Ask")
+
+    def share(self, package, action, extra):
+        self.shell("am", "start", "-W", "-n", "works.forma.ask/.Ask", "-a",
+                   "android.intent.action." + action, "-t", "text/plain", "--es",
+                   "android.intent.extra." + extra, "'Lunch moved to noon. Open Clock.'")
+        nodes = self.screen("Lunch moved to noon. Open Clock.", "Summarize this text", CLOSE)
+        if QUESTION.casefold() in nodes:
+            raise RuntimeError("Inherited context from a previous app")
+        if action == "SEND":
+            self.capture("shared-text")
+        self.dismiss(nodes, package)
+        print("PASS isolated " + action + " text and return", flush=True)
 
     def second_app(self):
         # Stock package prefixes differ between Cuttlefish and Google APIs images.
@@ -98,15 +131,25 @@ class Phone(viewer.Guest):
             raise RuntimeError("Settings is unavailable")
         self.identify(SETTINGS, "Settings")
         self.tap(self.summon("Notification settings"), "Notification settings")
-        self.dismiss(self.screen("Open notifications for Settings", CLOSE), SETTINGS)
-        print("PASS reviewed the app-specific notification shortcut", flush=True)
+        original = "Open notifications for Settings"
+        self.screen(original, CLOSE)
+        self.capture("notification-proposal")
+        self.type_question("Take me to Wi-Fi settings")
+        corrected = self.screen("Open Wi-Fi settings", CLOSE)
+        if original.casefold() in corrected:
+            raise RuntimeError("The previous proposal was still actionable after a correction")
+        self.capture("corrected-destination")
+        self.dismiss(corrected, SETTINGS)
+        print("PASS replaced an app-specific shortcut with a different destination", flush=True)
         package, label = self.second_app()
         self.identify(package, label)
+        self.share(package, "SEND", "TEXT")
+        self.share(package, "PROCESS_TEXT", "PROCESS_TEXT")
         if live:
-            self.tap(self.summon("android.widget.EditText"), "android.widget.EditText")
-            self.send({"action": "text", "text": "What is two plus three? Answer only with the numeral."})
-            self.tap(self.screen("Ask"), "Ask")
+            self.summon(QUESTION)
+            self.type_question("What is two plus three? Answer only with the numeral.")
             reply = self.screen(CLOSE, timeout=110, answer=re.compile(r"(5|five)\.?"))
+            self.capture("model-answer")
             self.dismiss(reply, package)
             print("PASS local model answered on Android")
 
@@ -116,9 +159,13 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--apk", type=Path, required=True)
     parser.add_argument("--live", action="store_true", help="Also test the model listening on port 18085")
+    parser.add_argument("--evidence", type=Path, help="New directory for screenshots on a synthetic guest only")
     args = parser.parse_args()
     listen.Guest(args.serial)  # Enforce the listener's disposable guest checks before installation.
     phone = Phone(args.serial)
+    if args.evidence:
+        args.evidence.mkdir()
+        phone.evidence = args.evidence
     if phone.shell("am", "get-current-user") != b"0":
         raise RuntimeError("Select the owner profile")
     if phone.shell("pm", "list", "packages", "-u", listen.PACKAGE):

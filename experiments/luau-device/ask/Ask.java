@@ -415,6 +415,11 @@ public final class Ask extends Activity {
                 }
                 return button(thread, "Open " + label, true, () -> open(new Intent(page)));
             case "home":
+                Intent home = getPackageManager().getLaunchIntentForPackage(HOME);
+                if (home == null) {
+                    pending.setText("Forma Home isn’t installed on this phone. I can’t offer a layout preview here.");
+                    break;
+                }
                 if (question.length() > 240) {
                     pending.setText("Home accepts 240 characters. Shorten this request to continue.");
                     break;
@@ -422,11 +427,6 @@ public final class Ask extends Activity {
                 pending.setText("In Forma Home, tap Ask Forma and paste the request to preview your layout.");
                 String draft = question;
                 return button(thread, "Copy request and open Home", true, () -> {
-                    Intent home = getPackageManager().getLaunchIntentForPackage(HOME);
-                    if (home == null) {
-                        unavailable();
-                        return;
-                    }
                     getSystemService(ClipboardManager.class).setPrimaryClip(
                             ClipData.newPlainText("Home request", draft));
                     launch(home);
