@@ -381,8 +381,8 @@ public final class Ask extends Activity {
                     case "bluetooth": page = Settings.ACTION_BLUETOOTH_SETTINGS; label = "Bluetooth settings"; break;
                     case "display": page = Settings.ACTION_DISPLAY_SETTINGS; label = "Display settings"; break;
                     case "sound": page = Settings.ACTION_SOUND_SETTINGS; label = "Sound settings"; break;
-                    case "battery": page = Settings.ACTION_BATTERY_SAVER_SETTINGS; label = "Battery Saver"; break;
-                    case "notifications": page = Settings.ACTION_NOTIFICATION_SETTINGS; label = "Notifications"; break;
+                    case "battery": page = "android.intent.action.POWER_USAGE_SUMMARY"; label = "Battery"; break;
+                    case "notifications": page = "android.settings.NOTIFICATION_SETTINGS"; label = "Notifications"; break;
                     case "storage": page = Settings.ACTION_INTERNAL_STORAGE_SETTINGS; label = "Storage"; break;
                     case "main": page = Settings.ACTION_SETTINGS; label = "Settings"; break;
                     default: return null;
