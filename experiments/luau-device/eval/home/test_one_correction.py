@@ -31,6 +31,26 @@ class OutcomeTest(unittest.TestCase):
             if row["edit"]:
                 self.assertFalse(bench.matches(row, bench.base(row)))
 
+    def test_requires_both_sides_of_each_surface_pair(self):
+        rows = bench.cases("surfaces")
+        self.assertEqual(len({r[k] for r in rows for k in ("first", "second")}), 48)
+        self.assertEqual(Counter(r["lang"] for r in rows[::2]), {"en": 6, "es-AR": 6})
+        decline = dict(screen=None, outcome="decline", reply=[])
+        results = []
+        for home, away in zip(rows[::2], rows[1::2]):
+            success = dict(screen=bench.apply(bench.base(home), home["edit"]),
+                           outcome="edit", reply=home["edit"])
+            results += [(home, [success]), (away, [decline, decline])]
+        self.assertEqual(bench.paired(results), dict(pairs=12, strict=12, home=12, wrong_screen=0))
+        results[1][1][1] = results[0][1][0]
+        results[3][1][0] = dict(decline, outcome="clarify")
+        results[5][1][1] = dict(decline, outcome="error", reply=None)
+        self.assertEqual(bench.paired(results), dict(pairs=12, strict=9, home=12, wrong_screen=1))
+        with self.assertRaises(ValueError):
+            bench.paired(results[:-1])
+        with self.assertRaises(ValueError):
+            bench.paired(results[::-1])
+
     def test_whole_screen(self):
         self.row["edit"].append(["add", "note", "*", "Leave at 8", "-"])
         screen = bench.apply(self.base, self.row["edit"])

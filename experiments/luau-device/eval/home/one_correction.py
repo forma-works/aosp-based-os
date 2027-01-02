@@ -15,6 +15,8 @@ import local_model
 
 REQUESTS = Path(__file__).with_name("requests.jsonl")
 DIGEST = "0217f49812f4a18faa9f7cb9b77a86dead33a18c5c9b248188dd380eab29e24e"
+SURFACES = "91ff7c43c662586901d0a87c1b96764d2c12c16939bb9be0895fd25066ddb97e"
+SUITES = {"requests": DIGEST, "surfaces": SURFACES}
 AUTHORS = {"local": local_model.infer, "grounded": grounded.infer}
 OUTSIDE = ("outside", "mixed")
 
@@ -23,9 +25,10 @@ def base(case):
     return [["v1", "blue", "Today" if case["lang"] == "en" else "Hoy"], *case["base"]]
 
 
-def cases():
-    data = REQUESTS.read_bytes()
-    if hashlib.sha256(data).hexdigest() != DIGEST:
+def cases(suite="requests"):
+    digest = SUITES[suite]
+    data = REQUESTS.with_name(suite + ".jsonl").read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError("Changed request set")
     rows = [json.loads(line) for line in data.splitlines()]
     for row in rows:
@@ -147,8 +150,8 @@ def trial(case, author, probe, recorded=None):
     return record
 
 
-def run(author, path, probe, replay=False):
-    rows = cases()
+def run(author, path, probe, replay=False, *, suite="requests"):
+    rows = cases(suite)
     if not replay and probe is None:
         raise ValueError("Live evaluation needs a probe")
     if probe is not None:
@@ -211,9 +214,25 @@ def summary(results):
     return groups
 
 
+def paired(results):
+    totals = Counter()
+    for (home, first), (away, second) in zip(results[::2], results[1::2]):
+        if (home["group"] != "clear" or away["group"] != "outside"
+                or home["task"] != away["task"] or base(home) != base(away)
+                or home["id"].removesuffix("-home") + "-away" != away["id"]):
+            raise ValueError("Mismatched surface pair")
+        positive, negative = score(home, first), score(away, second)
+        totals.update(pairs=1, strict=positive["complete"] * negative["declined_both"],
+                      wrong_screen=negative["exposed"], home=positive["complete"])
+    if totals["pairs"] * 2 != len(results):
+        raise ValueError("Incomplete pair")
+    return totals
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--author", choices=AUTHORS, required=True)
+    parser.add_argument("--suite", choices=SUITES, default="requests")
     parser.add_argument("--probe", type=Path, help="Build with build-probe.sh. Required for live runs.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, help="New file for a live run on loopback")
@@ -223,7 +242,10 @@ def main():
         parser.error("--out requires --probe")
     if args.replay and not args.probe:
         print("Using recorded preview acceptance. Add --probe to verify the recipe and storage.")
-    results = run(args.author, args.out or args.replay, args.probe, replay=bool(args.replay))
+    results = run(args.author, args.out or args.replay, args.probe, replay=bool(args.replay),
+                  suite=args.suite)
+    if args.suite == "surfaces":
+        print("surfaces", dict(paired(results)))
     for label, totals in sorted(summary(results).items()):
         print(label, " ".join(f"{key}={value}" for key, value in totals.items()))
 
