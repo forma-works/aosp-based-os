@@ -15,6 +15,8 @@ Forma separates authoring from execution. The model helps create or revise an **
 
 [Explore the architecture](architecture/) by following a reading timer from a double-tap to a confirmed Android policy change. The chapter distinguishes the proposed system from the standalone Luau experiments you can run today.
 
+The [agent plan](agent-plan/) follows a travel request through Home, app actions and reminders. To try the current launcher, [control a remote Android phone](home-lab/#control-a-remote-phone).
+
 ## Run your first check
 
 With Git and Python 3, run the following in a terminal. If you already have the repository, start at its root and skip the first two commands.

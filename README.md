@@ -18,6 +18,8 @@ The proposed design separates authoring from execution. A model helps the owner 
 | Change a visible label | [UI fixture](docs/visible-change.md) | Check both labels and reset |
 | Run a local model with Android | [Expense tracker](docs/spending.md) | Create a chart, refine the grouping and verify the original entries |
 | Build a customizable launcher | [Home lab](docs/home-lab.md) | Preview a dashboard, change its goal and undo without losing progress |
+| Try the launcher remotely | [Private Android viewer](docs/home-lab.md#control-a-remote-phone) | Save a counter, tap twice and add a clock without losing progress |
+| Plan the next agent capabilities | [Agent plan](docs/agent-plan.md) | Test one itinerary across Home, directions and a scheduled reminder |
 | Test an edit during a session | [Reading lab](docs/reading-lab.md) | Compare the active deadline, next duration and a cancelled reply |
 | Move a demo to Android | [Port Reading](docs/port-a-demo.md) | Separate presentation, input, authority and recovery |
 | Edit the OS | [Platform workflow](docs/platform.md) | Preview a resource or deploy the affected module |

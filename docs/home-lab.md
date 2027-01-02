@@ -31,6 +31,36 @@ To work with a real category chart and private entries, follow the [expense trac
 
 **Apps** opens the native drawer. The APK declares a [package visibility query](https://developer.android.com/training/package-visibility/declaring#intent) for launcher entries, including when Forma is installed alongside another launcher. The drawer looks up activities for the current profile when opened and launches the entry you tap. The app list stays out of the layout, saved history and author request. The model cannot launch apps. No permission to query all installed packages is requested.
 
+## Control a remote phone
+
+The [browser viewer](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/viewer) shows the Android display and relays your taps, drags and typing. It refreshes a few times a second at most. Wait for the next frame before repeating a tap. The viewer can control any app visible on the guest. Use a disposable guest and synthetic data only. Keep the viewer, ADB and model ports private.
+
+Start the [Home app and local listener](../spending/#run-the-conversation) on a Linux host with one unlocked guest. In another terminal on the same host, select the same serial from `adb devices`. Use Python 3.10+ and put `adb` on your path. Pillow is optional for smaller frames.
+
+~~~sh
+viewer=experiments/luau-device/viewer
+python3 -B -m unittest discover -s "$viewer"
+python3 -B "$viewer/viewer.py" --serial "${ANDROID_SERIAL:?Choose a disposable guest}"
+~~~
+
+From your computer, forward the loopback port with `ssh -N -L 127.0.0.1:8080:127.0.0.1:8080 YOUR_VM` and open `http://127.0.0.1:8080/`. On Google Cloud you can instead run the following in [Cloud Shell](https://cloud.google.com/shell/docs/using-web-preview) with the right project selected. Substitute the instance name and zone.
+
+~~~sh
+gcloud compute ssh YOUR_VM --zone YOUR_ZONE --ssh-key-expire-after=15m -- \
+  -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 \
+  -L 127.0.0.1:8080:127.0.0.1:8080
+~~~
+
+Choose **Web Preview** on port **8080**. Keep the tunnel open. **Forma** returns to the lab from any app. **Home** opens the guest’s default launcher. Use **Wake** and swipe up if the phone sleeps.
+
+1. On Android, tap **Ask Forma** and tap the text field. Choose “Give me a counter for six glasses of water” in the viewer. Click **Type on phone**. This types into the focused field. The shortcut accepts up to 240 printable ASCII characters.
+2. Verify the text on Android, tap **Request preview**, then **Save layout** if the goal is six. Tap **+** twice.
+3. Repeat with “Add a clock for Tokyo”. Check the clock and **2 / 6** together. Save. **Undo layout** should remove the clock and keep both glasses.
+
+We tested these two requests on Android 17 with the local Qwen author. The browser receives screen images. Only the request and public layout go to the author. A remote viewer gives a human control of Android. The model has no access to its controls.
+
+When finished, interrupt the tunnel, viewer and listener with Ctrl+C, stop the model and shut down the test VM. Closing the preview alone leaves compute running. See the [agent plan](../agent-plan/) for proposed voice, scheduling and recovery behavior.
+
 ## Correct a request
 
 If a preview only does part of what you asked, tap **Discard**, then **Edit request**. Your saved screen stays in place. The editor reopens your words, including the part the preview missed. You can also edit after a question, a refusal or a reply that repeats the current layout.
