@@ -120,9 +120,18 @@ class Device(Guest):
         require(draft["android.widget.edittext"].get("text") == prompt, "Wrong draft")
         require(self.pending() is None and self.saved() == saved, "Opening the draft changed state")
         self.tap("android.widget.EditText", draft)
+        # Tapping a wrapped draft puts the caret in the middle and starts the
+        # keyboard animation. Wait for the focused editor to settle before
+        # moving the caret. ADB can return before the IME has applied the move.
+        def settled_editor():
+            field = self.screen(prompt, "Request preview")["android.widget.edittext"]
+            require(field.get("focused") == "true" and field.get("text") == prompt,
+                    "Draft lost focus or changed during selection")
+        settled_editor()
         append = revised.startswith(prompt)
         self.shell("input", "keycombination", "KEYCODE_CTRL_LEFT",
                    "KEYCODE_MOVE_END" if append else "KEYCODE_A")
+        settled_editor()
         text = revised[len(prompt):] if append else revised
         self.shell("input", "text", text.replace(" ", "%s"))
         self.tap("Request preview", self.screen(revised, "Request preview"))
