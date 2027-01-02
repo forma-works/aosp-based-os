@@ -180,11 +180,30 @@ def journey(d):
     prompt = "Move one of my cards to the top"
     ticket, context = d.ask(prompt)
     d.respond(d.remote, ambiguous, (ticket, prompt, context))
-    nodes = d.screen("Which card do you mean? Ask again with its name.", "Ask Forma",
+    nodes = d.screen("Which card do you mean? Include its name.", "Edit request", "Ask Forma",
                      "Undo layout", "2 / 6", "Passport", capture="clarify",
                      absent=["PREVIEW", "Save layout", "Cancel request"])
     require(d.pending() is None and d.saved() == before and nodes["passport"].get("checked") == "true",
             "Clarification left a pending request or changed progress or undo")
+
+    # The user can fix the request without retyping it or silently resending it.
+    d.tap("Edit request", nodes)
+    draft = d.screen(prompt, "Request preview", "Cancel", capture="revise")
+    require(d.pending() is None and d.saved() == before, "Opening the draft sent a request")
+    d.tap("android.widget.EditText", draft)
+    d.shell("input", "keyevent", "KEYCODE_MOVE_END")
+    d.shell("input", "text", "%snamely%sPassport")
+    revised = prompt + " namely Passport"
+    d.tap("Request preview", d.screen(revised, "Request preview"))
+    d.screen("Cancel request", absent=["Edit request"])
+    fresh, actual, layout = d.request()
+    require(fresh != ticket and actual == revised and layout == context, "Wrong revised request")
+    d.respond(d.remote, lambda *_: [["first", "passport"]], (fresh, actual, layout))
+    nodes = d.screen("PREVIEW", "Passport", "2 / 6", "Discard", absent=["Edit request"], capture="revised")
+    require(nodes["passport"].get("checked") == "true" and d.saved() == before, "Revision changed state")
+    d.tap("Discard", nodes)
+    d.screen("Discarded", "Ask Forma", absent=["Edit request"])
+    require(d.pending() is None and d.saved() == before, "Discarding a revision changed state")
 
     ticket, context = d.ask(EDIT)
     require(all(len(row) == 4 for row in context[1:]), "Live values leaked to author")
@@ -216,7 +235,11 @@ def recovery(d):
     d.deliver(fresh, b"v1\tblue\tBad\nmessages\tprivate\tAll\t-")
     d.screen("This change is unsupported. Your home is unchanged.", "3 / 6", capture="invalid")
     d.propose("Call my friends", [])
-    d.screen("No supported change. Your home is unchanged.", "3 / 6", capture="declined")
+    nodes = d.screen("No supported change. Your home is unchanged.", "3 / 6", "Edit request", capture="declined")
+    d.tap("Edit request", nodes)
+    d.tap("Cancel", d.screen("Call my friends", "Request preview", "Cancel"))
+    d.screen("Ask Forma", "Edit request", absent=["PREVIEW", "Cancel request"])
+    require(d.pending() is None, "Cancelling a draft sent a request")
     require(before == d.saved(), "Failed proposals wrote to disk")
     d.propose("Plum study board with chapters and review note",
               [["title", "Study"], ["theme", "plum"], ["remove", "ba"], ["remove", "passport"],

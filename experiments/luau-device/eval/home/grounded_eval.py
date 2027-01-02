@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import time
@@ -16,6 +17,12 @@ import plans
 AUTHORS = (*plans.AUTHORS, "grounded")
 SUITES = (*plans.SUITES, "independent")
 PAIRED = (*plans.PAIRED, "independent")
+ARCHIVE = plan_report.RESULTS.with_name("grounded-ae2ceef")
+ARCHIVE_SHA256 = "d12cbfb5324ad2fd402c2d93324160c7d04880f288fc795931b3e79dbb4cce0d"
+
+
+class UnusedCalls(ValueError):
+    """The host stopped before consuming all recorded model replies."""
 
 
 def trials(suite):
@@ -83,12 +90,36 @@ def grounded_reply(prompt, layout, recorded=None):
         except StopIteration as exc:
             raise ValueError("Too many model calls or missing recorded call") from exc
     if recorded is not None and calls != recorded:
-        raise ValueError("Unexpected call count")
+        raise UnusedCalls("Unexpected call count")
     return dict(plan=None, calls=calls, reply=reply, outcome=outcome, error=error,
                 seconds=round(time.monotonic() - start, 3))
 
 
-def run(path, author, suite, replay=False):
+def check_grounded(record, calls, changes):
+    prompt, layout = record["request"], record["layout"]
+    try:
+        actual = grounded_reply(prompt, layout, calls)
+    except UnusedCalls:
+        if changes is None:
+            raise
+        # In the pinned study a final effect veto could reject a proposal
+        # that today's host resolves or rejects before that model call.
+        from grounded import EFFECT, validate
+        effect = calls[-1].get("response")
+        validate(effect, EFFECT)
+        actual = grounded_reply(prompt, layout, calls[:-1])
+        if (effect["effect"] == "layout_only" or record["outcome"] != "decline"
+                or actual["outcome"] not in ("decline", "edit")):
+            raise
+        passed = plans.matches(layout, record["task"], record["expected"], actual["reply"])
+        changes.append((record["suite"], record["language"], record["case"], effect["effect"],
+                        record["outcome"], actual["outcome"], record["passed"], passed))
+        return
+    if any(actual[k] != record[k] for k in ("outcome", "reply", "error")):
+        raise ValueError("Model trace does not reproduce the result")
+
+
+def run(path, author, suite, replay=False, *, changes=None):
     if author not in AUTHORS or suite not in SUITES:
         raise ValueError("Unknown author or suite")
     rows = trials(suite)
@@ -115,13 +146,11 @@ def run(path, author, suite, replay=False):
                 if record["passed"] is not ok:
                     raise ValueError("Incorrect recorded score")
                 if author == "grounded":
-                    actual = grounded_reply(prompt, layout, calls)
-                    if any(actual[k] != record[k] for k in ("outcome", "reply", "error")):
-                        raise ValueError("Model trace does not reproduce the result")
+                    check_grounded(record, calls, changes)
                 elif author == "planned" and record["outcome"] != "error":
                     # Four legacy declines became questions after the original study.
-                    changes = [] if path.parent.resolve() == plan_report.RESULTS.resolve() else None
-                    plans.check_trace(record, changes)
+                    legacy = [] if path.parent.resolve() == plan_report.RESULTS.resolve() else None
+                    plans.check_trace(record, legacy)
             else:
                 record["passed"] = ok
                 print(json.dumps(record, ensure_ascii=False, allow_nan=False), file=file, flush=True)
@@ -162,14 +191,26 @@ def report(directory):
     if supplied and supplied != controls:
         missing = ", ".join(sorted(path.name for path in controls - supplied))
         raise ValueError(f"Supply all earlier baseline and planned transcripts or none. Missing {missing}")
+    changes = None
+    if directory.resolve() == ARCHIVE.resolve():
+        files = sorted(directory.glob("*.jsonl"))
+        digest = hashlib.sha256(b"".join(path.read_bytes() for path in files))
+        if len(files) != 8 or digest.hexdigest() != ARCHIVE_SHA256:
+            raise ValueError("Changed transcripts in the frozen comparison")
+        changes = []
     for suite in SUITES:
         for author in AUTHORS:
             path = directory / f"{suite}-{author}.jsonl"
             if not supplied and path in controls:
                 rows = plan_report.read(plan_report.RESULTS, suite, author, changes=[])
             else:
-                rows = run(path, author, suite, replay=True)
+                rows = run(path, author, suite, replay=True, changes=changes)
             summary(suite, author, rows)
+    if changes:
+        print("suite", "language", "case", "unused final effect", "recorded", "current host",
+              "recorded pass", "current pass", sep="\t")
+        for row in changes:
+            print(*row, sep="\t")
 
 
 def main():

@@ -1,5 +1,6 @@
 """Offline checks for trace integrity and the difference between refusal and clarification."""
 from contextlib import redirect_stdout
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -122,7 +123,7 @@ class ReportSources(unittest.TestCase):
                     if not supplied and path in self.controls:
                         archived.assert_any_call(bench.plan_report.RESULTS, suite, author, changes=[])
                     else:
-                        replay.assert_any_call(path, author, suite, replay=True)
+                        replay.assert_any_call(path, author, suite, replay=True, changes=None)
 
     def test_partial_controls_fail_before_replay(self):
         for n in range(1, len(self.controls)):
@@ -135,9 +136,42 @@ class ReportSources(unittest.TestCase):
                 replay.assert_not_called()
 
 
+class FrozenComparison(unittest.TestCase):
+    def test_published_results_and_host_differences(self):
+        files = sorted(bench.ARCHIVE.glob("*.jsonl"))
+        data = b"".join(path.read_bytes() for path in files)
+        self.assertEqual(len(files), 8)
+        self.assertEqual(len(data.splitlines()), 236)
+        self.assertEqual(hashlib.sha256(data).hexdigest(), bench.ARCHIVE_SHA256)
+        with patch.object(bench.local_model.http.client, "HTTPConnection", side_effect=AssertionError), \
+                redirect_stdout(io.StringIO()) as output:
+            bench.report(bench.ARCHIVE)
+        rows = [line.split("\t") for line in output.getvalue().splitlines()]
+        self.assertEqual([r[3] for r in rows if r[1:3] == ["grounded", "all"]],
+                         ["36/36", "8/8", "12/16", "20/24", "23/32", "24/40"])
+        self.assertEqual([r[3:8] + r[-2:] for r in rows if r[0] == "independent" and r[2] == "all"], [
+            ["24/40", "11/20", "13/20", "6/20", "7", "20/40", "2/20"],
+            ["22/40", "3/20", "19/20", "3/20", "0", "19/40", "2/20"],
+            ["24/40", "4/20", "20/20", "4/20", "0", "23/40", "4/20"]])
+        header = next(i for i, row in enumerate(rows) if row[3] == "unused final effect")
+        differences = rows[header + 1:]
+        self.assertEqual(len(differences), 5)
+        self.assertEqual([r for r in differences if r[4] != r[5] or r[6] != r[7]],
+                         [["transfer", "en", "walk", "another_change", "decline", "edit", "False", "True"]])
+
+    def test_only_the_pinned_report_permits_unused_effects(self):
+        directory = bench.ARCHIVE
+        with patch.object(bench, "ARCHIVE_SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "Changed"):
+            bench.report(directory)
+        with self.assertRaises(bench.UnusedCalls):
+            bench.run(directory / "transfer-grounded.jsonl", "grounded", "transfer", replay=True)
+        with patch.object(bench, "ARCHIVE", Path("other")), redirect_stdout(io.StringIO()), \
+                self.assertRaises(bench.UnusedCalls):
+            bench.report(directory)
+
+
 class IndependentFixture(unittest.TestCase):
     def test_pinned_requests(self):
-        import hashlib
         data = Path(__file__).with_name("independent.tsv").read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
                          "8b1cd83cc237a891fa67b34946d024a9b6465147f6bd6b8339506187f8d0de50")

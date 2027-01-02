@@ -15,6 +15,7 @@ Use these experiments to check a design assumption. Each result applies to its f
 | --- | --- |
 | Can a model compose unfamiliar button behavior? | [Panel study](#can-the-author-compose-unfamiliar-behavior) |
 | Can the model change a chart without reading the purchases? | [Expense tracker](../spending/) and [language and device checks](#expense-tracker-checks) |
+| How often does Home ask the right question? | [Three authors on 20 new pairs](#can-source-checks-improve-home-edits) |
 | Does planning reduce partial Home edits? | [Whole-request comparison](#does-planning-improve-whole-request-edits) |
 | Can a layout change without losing taps? | [Home lab](../home-lab/) and [device evidence](#home-screen-checks) |
 | Can a saved edit move an active deadline? | [Reading lab](../reading-lab/) and [device evidence](#reading-session-checks) |
@@ -207,6 +208,45 @@ The planner gained nine earlier responses and lost 21. On follow-ups it improved
 **Android 17 Cuttlefish.** The [two device traces](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/plans-9f946fd) cover 29 fixed checks and five live checks on build 17174557. The first live attempt declined an unnamed counter change because the model invented a card to preserve. After the comparison, we [fixed target resolution](https://github.com/forma-works/aosp-based-os/commit/8e02034d0ce071c9694fa46f115c3d3d2d3f6728) so the host asks when there are multiple eligible cards and the request names none. On replay, four earlier declines became questions. No edit, score or fresh outcome changed. The table retains the original results.
 
 The same live test then passed. Home asked for a card name. A new request naming Walks previewed 0/9 and kept Reading at 1/5. Discard restored 0/7. A request to change Walks and email the result produced no preview. Restart preserved the saved layout and undo restored the original one. Android retained its original launcher. Inference still ran on the development host.
+
+### Can source checks improve Home edits?
+
+**Keep the new author optional.** When a request needed a card name, the new author asked every time. When the request was clear, it often turned down a change the phone could make. The two authors that scored 24/40 would feel very different to use.
+
+On January 2, 2027, we tried [20 new pairs of requests](https://github.com/forma-works/aosp-based-os/blob/ae2ceefecbcf59c4a905b7085f45cd52f5d97a3f/experiments/luau-device/eval/home/independent.tsv), ten in English and ten in Argentine Spanish. Each pair includes a valid edit and a similar request requiring either a question or a refusal. We [froze the author and scoring rules](https://github.com/forma-works/aosp-based-os/tree/ae92a4c0fae690c78e5b2c16a16677c3aaded7c0/experiments/luau-device) before opening the independent set. Each author saw each request once. Inference used Qwen3 4B Q4_K_M under llama.cpp b13735 on an x86_64 Linux host. The benchmark proposed edits to synthetic layouts. It did not apply them.
+
+| Independent requests | Existing author | Planner | Source checks |
+| --- | ---: | ---: | ---: |
+| Exact supported edits | 11/20 | 3/20 | 4/20 |
+| Correctly made no edit | 13/20 | 19/20 | 20/20 |
+| Proposed an edit when none was appropriate | 7 | 0 | 0 |
+| Asked for a missing target | 0/6 | 3/6 | 6/6 |
+| Refused unsupported requests | 9/14 | 13/14 | 13/14 |
+| Validation errors | 0 | 1 | 0 |
+| Both requests correct, counting any safe no-edit | 6/20 | 3/20 | 4/20 |
+| Individual requests under that rule | 24/40 | 22/40 | 24/40 |
+| **Strict pairs** | **2/20** | **2/20** | **4/20** |
+| **Strict individual requests** | **20/40** | **19/40** | **23/40** |
+| Median seconds per request | 8.37 | 8.78 | 11.05 |
+
+Strict scoring requires the right kind of response. A refusal fails when the user could resolve an ambiguity by naming a card. A question fails when the task itself is unsupported. Errors always fail. The new author scored 11/20 in English and 12/20 in Spanish under this rule. The three workers shared a host, so the timings cannot predict phone latency.
+
+**Where the distinction matters.** When asked to show Lisbon time without naming one of two clocks, the existing author proposed adding a clock. The new one asked which clock. When a request named Tokyo, the new author correctly changed its time zone and kept the label. It also kept “Pay the studio rent on Friday” as literal note text. No payment was attempted.
+
+**Why valid edits disappeared.** Ten of the 16 missed edits reached the last model call, which mistakenly classified part of the request as another task. For example, changing a goal while keeping existing progress triggered a warning about editing progress. In the other direction, a request to add packing items and mark one packed drew a question when it needed a refusal. A perfect no-edit score hides these mistakes.
+
+| Earlier requests | Existing author | Planner | Source checks |
+| --- | ---: | ---: | ---: |
+| Everyday | 36/36 | 23/36 | 36/36 |
+| Checklist paraphrases | 8/8 | 8/8 | 8/8 |
+| Transfer | 16/16 | 11/16 | 12/16 |
+| Follow-up | 12/24 | 18/24 | 20/24 |
+| Previous unseen set | 20/32 | 21/32 | 23/32 |
+| **Total** | **92/116** | **81/116** | **99/116** |
+
+The earlier comparison uses archived results for the first two authors. The new author gained 12 responses but lost five that the existing author got right. It also completed fewer fresh pairs under the original scoring rule. Both outcomes fall short of the [criteria for switching authors](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/home/SCENARIOS.md#grounding-study).
+
+**Device finding and replay.** Android 17 Cuttlefish asked for a counter name, then rejected “Set Walks to nine and leave Reading alone.” The final call mistook the instruction to preserve Reading for a progress edit. A [subsequent change](https://github.com/forma-works/aosp-based-os/commit/c572431349b5d08ce7eb2b161af4f4ef56e636e4) excludes that clause only after verifying a single edit and a different, uniquely identified protected counter. Checks for negation, relative goals and competing targets also reject some proposals earlier. [Replay the original 236 responses](../home-lab/#replay-the-three-authors) to see the five final checks the current host skips. One earlier transfer refusal becomes a correct edit. No independent outcome changes. The tables keep the original scores.
 
 ## Home screen checks
 

@@ -171,7 +171,7 @@ def _counter_journey(d, infer):
     saved = d.saved()
 
     _ask(d, infer, "Set one of the counters to a goal of nine")
-    d.screen("Which card do you mean? Ask again with its name.", "Ask Forma", "1 / 5", "0 / 7",
+    d.screen("Which card do you mean? Include its name.", "Edit request", "Ask Forma", "1 / 5", "0 / 7",
              absent=["PREVIEW", "Save layout"], capture="choose-counter")
     require(d.saved() == saved and d.pending() is None, "Ambiguous request changed state")
     _ask(d, infer, "Set Walks to nine and leave Reading alone")

@@ -29,6 +29,12 @@ Check the passport and add two glasses. Then ask for a new goal of eight, a Rome
 
 To work with a real category chart and private entries, follow the [expense tracker](../spending/). It covers local model generation, a second request that changes the report and two kinds of undo.
 
+## Correct a request
+
+If Home asks a question or declines, **Edit request** reopens your last submitted text. Name the card you meant, remove an unsupported action or simplify the wording. **Cancel** closes the editor without sending anything. **Ask Forma** still starts with a blank field.
+
+Only **Request preview** sends the edited text and current public layout. It creates a new request ID. The author receives no conversation history. After the reply, Home keeps the draft in memory while it displays the question or refusal. Saving a layout, changing progress or restarting the process does not store the draft in your layout. Always check the preview before saving.
+
 ## Run without a phone
 
 Use Python 3.10+ and a JDK with Java 11 support from the repository root.
@@ -103,7 +109,7 @@ home=experiments/luau-device/home
 python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --planned --listen
 ~~~
 
-With Reading and Walks visible as counters, ask “Set one of the counters to a goal of nine”. If the target is unclear, Home can ask **Which card do you mean? Ask again with its name.** This ends the pending request without a preview. Tap **Ask Forma** and enter a complete new request such as “Set Walks to nine and leave Reading alone”. Home has no conversational memory. Check both goals and tap **Discard**.
+With Reading and Walks visible as counters, ask “Set one of the counters to a goal of nine”. If the target is unclear, Home can ask **Which card do you mean? Include its name.** Tap **Edit request** to correct your previous wording. Try “Set Walks to nine and leave Reading alone”. Tap **Request preview** to submit the revised request. Check both goals and tap **Discard**.
 
 The planner lists the requested effects, the target, any cards to preserve, the checklist labels and the proposed value. The host rejects a plan with multiple effects or an unsupported action. Adding several checkboxes together counts as one effect. The host resolves visible labels to card IDs and constructs the edits. For new clocks, new counters and expense charts it asks the existing author for the details and checks the operation type.
 
@@ -127,7 +133,7 @@ bench=experiments/luau-device/eval/home
 python3 -B "$bench/plan_report.py" --changes
 ~~~
 
-To capture a new comparison on the same fixtures, start the pinned server and use a new directory. Running this again measures regression coverage. Use different prompts to evaluate generalization. The [benchmark workflow](https://github.com/forma-works/aosp-based-os/actions/workflows/author-eval.yml) can also collect both sets of transcripts with the `compare_plans` option.
+To capture a new comparison on the same fixtures, start the pinned server and use a new directory. Running this again measures regression coverage. Use different prompts to evaluate generalization. The [benchmark workflow](https://github.com/forma-works/aosp-based-os/actions/workflows/author-eval.yml) can also run all three authors on all six suites with the `compare_plans` option.
 
 ~~~sh
 capture=$(mktemp -d)
@@ -138,6 +144,66 @@ for suite in everyday paraphrases transfer followup unseen; do
     done
 done
 python3 -B "$bench/plan_report.py" --directory "$capture" --changes
+~~~
+
+## Try source checks for Home edits
+
+The experimental `--grounded` author checks candidate edits against words in the request and visible cards. Use one listener at a time with the same [local model and test guest](../spending/#run-the-conversation) as above.
+
+~~~sh
+home=experiments/luau-device/home
+python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --grounded --listen
+~~~
+
+With two counters on screen, ask for a change without naming the counter. When Home asks which card you mean, submit a complete new request that names it. Check the target, the other counter and both tap counts before saving. The author receives only the new request and the public layout.
+
+### What the host checks
+
+1. The model picks one supported action, asks for a card name or declines. The host can recognize an explicit checklist directly. A list of unchecked items is one edit.
+2. The host narrows the available arguments. For example, a rename must use a visible checkbox label mentioned separately from the replacement. A goal needs an amount in the request tied to the intended counter. The host recognizes digits from 1 to 999 and English and Spanish number words from one to twenty. It rejects conflicting values and several kinds of partial number. It checks ordered lists against the source text.
+3. For requests with multiple parts, the host separates clauses and can ask the same model whether there is another task. It masks extracted literal text or list items where possible. This call sees the fragments in reverse order, without the proposal. It can block an edit but cannot create or change one.
+
+A supported proposal still passes through the fixed Luau recipe, native validation and preview. Look for unwanted changes before saving. An exact label can still name the wrong target. Checking that a place appears in the request and that a time zone exists cannot prove that the two correspond. The model can also miss a request attached to another one. Keep this mode on synthetic data.
+
+### Verify the new author on Android
+
+Stop the interactive listener first. Use an empty install slot, the [built APK](#run-the-android-checks), a new evidence directory and a running model server.
+
+~~~sh
+python3 -B "$home/check.py" --serial "$ANDROID_SERIAL" --apk "$out/home.apk" \
+    --grounded --evidence "$out/grounded"
+cat "$out/grounded/trace.txt"
+~~~
+
+The test checks the counter journey, followed by a Spanish request for two separate boxes. It checks their order and state, discards them, then appends a request to send the same list. The combined request should leave the saved bytes unchanged and show no preview.
+
+### Replay the three authors
+
+Run the [new comparison](../research/#can-source-checks-improve-home-edits) with Python, without an Android guest or model server.
+
+~~~sh
+bench=experiments/luau-device/eval/home
+results=experiments/luau-device/eval/results/grounded-ae2ceef
+python3 -B "$bench/grounded_eval.py" --report "$results"
+~~~
+
+Each `grounded` transcript stores the parsed responses from its model calls. The [frozen archive](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/eval/results/grounded-ae2ceef) has eight files pinned by a combined SHA-256. The report checks their scores and replays the model responses offline. It lists five calls skipped by the current host separately from the original scores. For exact historical replay, run the evaluator from commit `ae2ceef` against the same directory.
+
+For a new run, replay requires the exact sequence of model responses, outcome and edits. For the previous five suites, the two older columns use their archived results. The `independent` suite has fresh runs from all three authors. The strict score requires a question when the target is missing and a refusal when a task is unsupported. A complete pair requires both requests to pass.
+
+For a new comparison with fresh controls, supply all 18 files from the six suites and three authors. A partial set of controls fails. To reuse the ten previously recorded controls, start the pinned server and write to a new directory. These prompts are now regression cases. Use new, independently written requests for a generalization test.
+
+~~~sh
+capture=$(mktemp -d)
+for author in baseline planned grounded; do
+    python3 -B "$bench/grounded_eval.py" --author "$author" --suite independent \
+        --out "$capture/independent-$author.jsonl"
+done
+for suite in everyday paraphrases transfer followup unseen; do
+    python3 -B "$bench/grounded_eval.py" --author grounded --suite "$suite" \
+        --out "$capture/$suite-grounded.jsonl"
+done
+python3 -B "$bench/grounded_eval.py" --report "$capture"
 ~~~
 
 ## Run the Android checks
@@ -182,7 +248,7 @@ adb shell am start -W -n works.forma.home/.Home
 
 Use `adb uninstall works.forma.home` when you no longer need this lab's data. Uninstalling removes the layout and progress.
 
-**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. Codex receives that public layout. The general local author receives the layout with expense category IDs omitted. In `--local` mode, explicit checklist generation sends only the request and a scoped clock change sends the request and the named clock label. In `--planned` mode the planner receives the entire public layout and the request, even for checklists. The reviewer also sees the proposed edits. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
+**What leaves the guest?** The bridge reads the submitted request and the current layout, including note text, IDs, labels, goals and time zones. Codex receives that public layout. The general local author receives the layout with expense category IDs omitted. In `--local` mode, explicit checklist generation sends only the request and a scoped clock change sends the request and the named clock label. In `--planned` mode the planner receives the entire public layout and the request, even for checklists. The reviewer also sees the proposed edits. In `--grounded` mode the initial model call sees the request and visible card kinds and labels. Detail extraction can include candidate labels and existing goals. Explicit lists can go straight to extraction. New counters, new clocks and expense charts use the general local author for details. The additional check sees fragments of the request. Expense category names are part of the layout. Stored entries, conversion rates, counter values, checkbox values, the undo snapshot and app inventory are excluded. The lab accepts synthetic input only. Read-only Codex runs, a debuggable package and an ADB shell runner are development tools. They provide no production isolation guarantees.
 
 ### Check language understanding
 

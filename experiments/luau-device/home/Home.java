@@ -43,9 +43,7 @@ public final class Home extends Activity {
         });
         setContentView(panel);
         if (getLastNonConfigurationInstance() instanceof String) {
-            ask();
-            draft.setText((String) getLastNonConfigurationInstance());
-            draft.setSelection(draft.length());
+            ask((String) getLastNonConfigurationInstance());
         }
     }
 
@@ -163,7 +161,7 @@ public final class Home extends Activity {
         }
     }
 
-    private void ask() {
+    private void ask(String original) {
         EditText input = new EditText(this);
         draft = input;
         input.setInputType(android.text.InputType.TYPE_CLASS_TEXT
@@ -173,6 +171,8 @@ public final class Home extends Activity {
         input.setPadding(dp(24), dp(12), dp(24), dp(12));
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(240)});
         input.setHint("Add a clock for Buenos Aires");
+        input.setText(original);
+        input.setSelection(input.length());
         editor = new AlertDialog.Builder(this).setTitle("Shape your home")
                 .setMessage("The connected author can share this request and your layout with AI. Expense entries, rates, counts and ticks stay here. Use sample data.")
                 .setView(input).setNegativeButton("Cancel", null)
@@ -187,7 +187,8 @@ public final class Home extends Activity {
         });
     }
 
-    void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken, Ledger book) {
+    void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken,
+              Ledger book, String revision) {
         if (waiting && busy) return;
         waiting = busy;
         int offset = scroll == null ? 0 : scroll.getScrollY();
@@ -206,8 +207,10 @@ public final class Home extends Activity {
         text(top, preview ? "PREVIEW" : "forma", preview ? 16 : 24, true);
         action(top, "Apps", false, () -> startActivity(new Intent(this, Apps.class)));
         action(top, "Settings", false, () -> startActivity(new Intent(Settings.ACTION_SETTINGS)));
-        TextView status = text(panel, broken ? "Could not read the saved layout." : message, 14, false);
+        LinearLayout feedback = revision == null ? panel : row(panel);
+        TextView status = text(feedback, broken ? "Could not read the saved layout." : message, 14, false);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        if (revision != null) action(feedback, "Edit request", false, () -> ask(revision));
         scroll = new ScrollView(this);
         cards = new LinearLayout(this);
         cards.setOrientation(LinearLayout.VERTICAL);
@@ -241,7 +244,7 @@ public final class Home extends Activity {
             if (preview) action(bar, "Save layout", true, session::save);
         } else {
             if (undo) action(bar, "Undo layout", false, session::undo);
-            action(bar, "Ask Forma", true, this::ask);
+            action(bar, "Ask Forma", true, () -> ask(""));
         }
         if (!preview && message.isEmpty()) scroll.post(() -> scroll.scrollTo(0, offset));
     }

@@ -22,6 +22,10 @@ public final class Session extends Application {
     private AtomicFile saved, request, expenses;
     private Ledger ledger;
     private String pending;
+    // Keep at most one submitted draft in memory. Never put it in the layout or journal.
+    private String requestText;
+    private static final String CLARIFY = "Which card do you mean? Include its name.";
+    private static final String DECLINED = "No supported change. Your home is unchanged.";
     private long expires;
     private Home screen;
     private final Runnable poll = () -> submit(this::receive);
@@ -101,10 +105,14 @@ public final class Session extends Application {
             boolean review = !broken && journal.reviewing();
             boolean undo = !broken && journal.canUndo();
             boolean waiting = pending != null;
+            boolean canRevise = !waiting && !broken && !review
+                    && (CLARIFY.equals(message) || DECLINED.equals(message));
+            if (!waiting && !canRevise) requestText = null;
+            String revision = canRevise ? requestText : null;
             main.post(() -> {
                 if (screen == null) return;
                 main.removeCallbacks(poll);
-                screen.show(layout, message, review, undo, waiting, broken, book);
+                screen.show(layout, message, review, undo, waiting, broken, book, revision);
                 if (waiting) main.postDelayed(poll, 500);
             });
         });
@@ -119,6 +127,7 @@ public final class Session extends Application {
             clearRequest();
             write(request, id + "\n" + prompt + "\n" + journal.context());
             pending = id;
+            requestText = prompt;
             expires = SystemClock.elapsedRealtime() + 240000;
             return "Waiting for the connected author…";
         });
@@ -148,8 +157,8 @@ public final class Session extends Application {
         if (!text.startsWith(pending + "\n")) return null;
         String body = text.substring(pending.length() + 1);
         clearRequest();
-        if (body.equals("clarify")) return "Which card do you mean? Ask again with its name.";
-        if (body.equals("declined")) return "No supported change. Your home is unchanged.";
+        if (body.equals("clarify")) return CLARIFY;
+        if (body.equals("declined")) return DECLINED;
         journal.propose(body);
         return "Review this layout before saving.";
     }
