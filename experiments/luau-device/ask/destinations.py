@@ -10,8 +10,8 @@ import unicodedata
 
 def words(text):
     decomposed = unicodedata.normalize("NFD", text.casefold())
-    return " ".join(re.findall(r"[^\W_]+", "".join(c for c in decomposed
-                                                if not unicodedata.combining(c))))
+    plain = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return " ".join(re.findall(r"[^\W_]+", plain))
 
 
 # Translate common system labels on an English test guest. An ambiguous
@@ -29,9 +29,11 @@ LOCAL_NAMES = {
 PAGES = {
     "wifi": ("Wi-Fi", "wifi", "wi fi", "wireless", "inalambrica", "senza fili"),
     "bluetooth": ("Bluetooth", "bluetooth"),
-    "sound": ("Sound", "sound", "audio", "suoni", "sonido", "volume", "volumen"),
+    "sound": ("Sound", "sound", "audio", "suoni", "sonido", "volume", "volumen",
+              "ringtone", "suoneria", "tono de llamada"),
     "battery": ("Battery", "battery", "bateria", "batteria"),
-    "storage": ("Storage", "storage", "archiviazione", "almacenamiento"),
+    "storage": ("Storage", "storage", "archiviazione", "almacenamiento",
+                "free space", "spazio libero", "espacio libre"),
     "display": ("Display", "display", "screen", "pantalla", "schermo", "brightness", "brillo", "luminosita"),
     "notifications": ("Notifications", "notification", "notifications", "notifiche",
                       "notificaciones", "avvisi", "avisos", "alerts"),
@@ -64,7 +66,17 @@ def single_scope(prompt):
     return not re.search(
         r"\b(?:don t|not|never|no|non|nunca|sin|senza|instead of|without|leave|lascia|deja|"
         r"unchanged|invariata|keep|and|then|also|but|except|or|y|pero|luego|o|e|poi|anche|ma)\b",
-        words(prompt))
+        words(prompt).replace("senza fili", "wireless"))
+
+
+def system_page(phrase, key):
+    """Accept an unqualified page name but never throw an unknown qualifier away."""
+    titles = PAGES[key][1:]
+    return any(phrase.endswith(" " + name) and phrase[:-(len(name) + 1)] in (
+        "bring up", "go to", "take me to", "open", "apri", "impostazioni",
+        "apri le impostazioni", "alle impostazioni di", "ajustes de", "a los ajustes de",
+        "abri los ajustes de", "abre los ajustes de", "configuracion de", "a la configuracion de"
+    ) for name in titles)
 
 
 def possible(prompt, app, apps):
@@ -109,7 +121,8 @@ def possible(prompt, app, apps):
             return card("app_info", "app_info", app, f"Open app info for {app}?")
     # An unknown qualifier (e.g. "Gmail notification settings") is not
     # evidence that the user wants system preferences. Prefer a miss.
-    if mentions(*SETTINGS) and not contextual and not matches:
+    if mentions(*SETTINGS) and not contextual and not matches and not (
+            pages and system_page(text.strip(), pages[0])):
         if not mentions("phone", "device", "system", "android", "telefono", "sistema"):
             return {}
     if len(pages) == 1 and not matches and not contextual:

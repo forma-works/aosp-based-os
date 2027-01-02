@@ -103,9 +103,19 @@ def direct(prompt, app, apps):
             return reply("answer", f"You're in {app}.")
         return reply("answer", "I couldn't identify the app you came from.")
 
+    # Instructions are distinct from an offer to launch. Only give directions
+    # to an app we can identify in the guest's own launcher list.
+    how = re.fullmatch(r"(?:how (?:do|can) i|(?:just )?tell me how to) (?:open|find|get to) "
+                       r"([^.!?]+?)(?: on my own)?(?:[.?] (?:please )?leave me here)?", words)
+    if how:
+        names = [name for name in apps if normalize(name) == how[1]]
+        if len(names) == 1:
+            return reply("answer", f"Open the app drawer and tap {names[0]}. "
+                         "On Forma Home, tap Apps to see the drawer.")
+
     command = re.sub(r"^(?:(?:can|could|would) you )?(?:please )?", "", words)
     command = command.removesuffix(" please")
-    dest = re.fullmatch(r"(open|launch|start|show(?: me)?|go to|take me to|switch to) (.+)",
+    dest = re.fullmatch(r"(open|launch|start|bring up|pull up|show(?: me)?|go to|take me to|switch to) (.+)",
                         command)
     if dest:
         verb, requested = dest.groups()
@@ -130,7 +140,8 @@ def direct(prompt, app, apps):
                 return reply("app_info", f"Open app info for {app}?", app)
             return reply("unsupported", "I couldn't identify the app. Try asking from inside it.")
 
-        matches = [label for label in apps if normalize(label) in (name, requested)]
+        simple = re.sub(r" (?:real quick|for me|please|now)$", "", name.removeprefix("my "))
+        matches = [label for label in apps if normalize(label) in (name, requested, simple)]
         if len(matches) == 1:
             return reply("open", f"Open {matches[0]}?", matches[0])
         if len(matches) > 1:

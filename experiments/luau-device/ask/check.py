@@ -1,5 +1,6 @@
 """Exercise Ask Forma on an unlocked, disposable, English-language Android guest."""
 import argparse
+from contextlib import contextmanager, ExitStack
 from pathlib import Path
 import re
 import subprocess
@@ -17,16 +18,17 @@ import viewer
 QUESTION = "What app am I in?"
 CLOSE = "Close Ask Forma"
 SETTINGS = "com.android.settings"
+HOME = "works.forma.home"
 
 
 class Phone(viewer.Guest):
     evidence = None
 
-    def capture(self, name):
+    def capture(self, name, package=listen.PACKAGE):
         # Opt in only on the fresh, synthetic CI guest. Never collect failure dumps.
         if self.evidence is None:
             return
-        if not self.focused(listen.PACKAGE):
+        if not self.focused(package):
             raise RuntimeError("The assistant lost focus")
         png = self.run("exec-out", "screencap", "-p")
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -46,7 +48,7 @@ class Phone(viewer.Guest):
             time.sleep(.25)
         return False
 
-    def controls(self):
+    def controls(self, package):
         # Always read a fresh dump on stdout. Some guest builds cannot open /dev/stdout
         # directly from uiautomator. Use a unique file and remove it in the same shell.
         path = "/data/local/tmp/ask-" + uuid.uuid4().hex + ".xml"
@@ -55,16 +57,16 @@ class Phone(viewer.Guest):
             return {}
         labels = {}
         for node in ElementTree.fromstring(xml).iter("node"):
-            if node.get("package") == listen.PACKAGE and node.get("enabled") == "true":
+            if node.get("package") == package and node.get("enabled") == "true":
                 for key in ("text", "content-desc", "class"):
                     if node.get(key):
                         labels[node.get(key).casefold()] = node
         return labels
 
-    def screen(self, *expected, timeout=20, answer=None):
+    def screen(self, *expected, timeout=20, answer=None, package=listen.PACKAGE):
         until = time.monotonic() + timeout
         while time.monotonic() < until:
-            nodes = self.controls()
+            nodes = self.controls(package)
             if all(label.casefold() in nodes for label in expected):
                 if answer is None or any(answer.fullmatch(text) for text in nodes):
                     return nodes
@@ -93,10 +95,13 @@ class Phone(viewer.Guest):
         self.dismiss(self.screen(f"You're in {label}.", CLOSE), package)
         print("PASS app identification and return from " + label, flush=True)
 
-    def type_question(self, text):
+    def type_question(self, text, previous=None):
         self.tap(self.screen("android.widget.EditText"), "android.widget.EditText")
         self.send({"action": "text", "text": text})
-        self.tap(self.screen("Ask"), "Ask")
+        ready = self.screen("Ask", text)
+        if previous and previous.casefold() in ready:
+            raise RuntimeError("The previous action was visible while typing a correction")
+        self.tap(ready, "Ask")
 
     def share(self, package, action, extra):
         self.shell("am", "start", "-W", "-n", "works.forma.ask/.Ask", "-a",
@@ -138,7 +143,7 @@ class Phone(viewer.Guest):
         corrected = self.screen("Open Wi-Fi settings", CLOSE)
         if original.casefold() in corrected:
             raise RuntimeError("The previous proposal was still actionable after a correction")
-        self.type_question("Actually, Bluetooth")
+        self.type_question("Actually, Bluetooth", previous="Open Wi-Fi settings")
         corrected = self.screen("Open Bluetooth settings", CLOSE)
         if "open wi-fi settings" in corrected:
             raise RuntimeError("The shorter correction did not replace Wi-Fi")
@@ -157,11 +162,48 @@ class Phone(viewer.Guest):
             self.dismiss(reply, package)
             print("PASS local model answered on Android")
 
+    def review_home(self):
+        prompt = "Add a Tokyo clock to my Home screen"
+        self.summon(QUESTION)
+        self.type_question(prompt)
+        action = "Review in Forma Home"
+        self.tap(self.screen(action), action)
+        form = self.screen("Request preview", "Cancel", prompt, package=HOME)
+        if form[prompt.casefold()].get("class") != "android.widget.EditText":
+            raise RuntimeError("The request was not editable")
+        self.capture("home-draft", HOME)
+        self.tap(form, "Cancel")
+        home = self.screen("My day", "Edit Home", "Ask Forma", package=HOME)
+        if self.shell("run-as", HOME, "sh", "-c", "'test ! -e files/ask && echo clean'") != b"clean":
+            raise RuntimeError("Home submitted a request without confirmation")
+        self.capture("home-controls", HOME)
+        self.tap(home, "Ask Forma")
+        self.dismiss(self.screen(QUESTION, CLOSE), HOME)
+        self.tap(self.screen("Edit Home", package=HOME), "Edit Home")
+        form = self.screen("Request preview", "Cancel", package=HOME)
+        if prompt.casefold() in form:
+            raise RuntimeError("The cancelled draft reappeared")
+        self.tap(form, "Cancel")
+        self.screen("My day", "Edit Home", package=HOME)
+        print("PASS Home draft, cancellation and separate general assistant", flush=True)
+
+    @contextmanager
+    def install(self, apk, package):
+        if self.shell("pm", "list", "packages", "-u", package):
+            raise RuntimeError(package + " must be absent. Choose a fresh test guest.")
+        subprocess.run([*self.adb, "install", "--no-incremental", "--user", "0", apk],
+                       timeout=60, check=True)
+        try:
+            yield
+        finally:
+            subprocess.run([*self.adb, "uninstall", package], timeout=30, check=True)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True)
     parser.add_argument("--apk", type=Path, required=True)
+    parser.add_argument("--home-apk", type=Path, help="Also test the optional Home handoff")
     parser.add_argument("--live", action="store_true", help="Also test the model listening on port 18085")
     parser.add_argument("--evidence", type=Path, help="New directory for screenshots on a synthetic guest only")
     args = parser.parse_args()
@@ -172,23 +214,22 @@ def main():
         phone.evidence = args.evidence
     if phone.shell("am", "get-current-user") != b"0":
         raise RuntimeError("Select the owner profile")
-    if phone.shell("pm", "list", "packages", "-u", listen.PACKAGE):
-        raise RuntimeError("Ask Forma must be absent. Choose a fresh test guest.")
     if re.search(rb"(?m)^\s*KeyguardServiceDelegate\s+showing=true\s*$",
                  phone.shell("dumpsys", "window", "policy")):
         raise RuntimeError("Unlock the guest before testing")
 
-    subprocess.run([*phone.adb, "install", "--no-incremental", "--user", "0", args.apk],
-                   timeout=60, check=True)
-    try:
+    with ExitStack() as stack:
+        stack.enter_context(phone.install(args.apk, listen.PACKAGE))
+        if args.home_apk:
+            stack.enter_context(phone.install(args.home_apk, HOME))
         command = [sys.executable, "-B", HERE / "listen.py", "--serial", args.serial]
         with subprocess.Popen(command) as listener:
             try:
                 phone.exercise(args.live)
+                if args.home_apk:
+                    phone.review_home()
             finally:
                 listener.terminate()
-    finally:
-        subprocess.run([*phone.adb, "uninstall", listen.PACKAGE], timeout=30, check=True)
 
 
 if __name__ == "__main__":

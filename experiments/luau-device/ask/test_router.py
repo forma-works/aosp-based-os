@@ -29,6 +29,8 @@ class AskRouter(unittest.TestCase):
         for prompt, kind, target in [
             ("Open Calculator", "open", "Calculator"),
             ("Could you switch to files?", "open", "Files"),
+            ("Can you bring up my clock real quick?", "open", "Clock"),
+            ("Please pull up Calculator for me", "open", "Calculator"),
             ("Show notification settings for this app", "app_notifications", "Clock"),
             ("Show me this app’s notification settings", "app_notifications", "Clock"),
             ("Open notification settings for Clock", "app_notifications", "Clock"),
@@ -51,6 +53,14 @@ class AskRouter(unittest.TestCase):
             self.assertEqual(result["kind"], "answer")
             self.assertIn(label, result["text"])
         self.assertIn("couldn't identify", self.ask("What app am I in?", app="")["text"])
+        self.client.assert_not_called()
+
+    def test_instructions_for_a_known_app_stay_conversational(self):
+        for prompt in ("How do I open Files on my own? Please leave me here.",
+                       "How can I find Calculator?", "Tell me how to get to Clock"):
+            result = self.ask(prompt)
+            self.assertEqual((result["kind"], result["target"]), ("answer", ""))
+            self.assertIn("drawer", result["text"])
         self.client.assert_not_called()
 
     def test_no_guessing(self):

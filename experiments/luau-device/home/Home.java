@@ -19,6 +19,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextClock;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /** Lab launcher. Chrome, review and recovery are always owned by the host. */
 public final class Home extends Activity {
@@ -29,6 +30,7 @@ public final class Home extends Activity {
     private boolean waiting;
     private AlertDialog editor;
     private EditText draft;
+    private String incoming;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -44,7 +46,30 @@ public final class Home extends Activity {
         setContentView(panel);
         if (getLastNonConfigurationInstance() instanceof String) {
             ask((String) getLastNonConfigurationInstance());
+        } else if (state == null) {
+            receive(getIntent());
         }
+    }
+
+    @Override public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        receive(intent);
+    }
+
+    // Any app could send this intent. Never replace an open draft, submit a
+    // request, or accept a saved layout from it. Check state after attach.
+    private void receive(Intent intent) {
+        incoming = null;
+        if (!"works.forma.home.REVIEW_DRAFT".equals(intent.getAction())) return;
+        setIntent(new Intent(this, Home.class));
+        if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+        if (text == null || text.trim().isEmpty() || text.length() > 240
+                || text.matches("(?s).*[\\p{Cntrl}\\p{Cf}].*")) {
+            Toast.makeText(this, "Use a single line of up to 240 characters.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        incoming = text;
     }
 
     @Override public Object onRetainNonConfigurationInstance() {
@@ -189,6 +214,12 @@ public final class Home extends Activity {
 
     void show(Layout layout, String message, boolean preview, boolean undo, boolean busy, boolean broken,
               Ledger book, String revision) {
+        if (incoming != null) {
+            String text = incoming;
+            incoming = null;
+            if (editor == null && !preview && !busy && !broken) ask(text);
+            else Toast.makeText(this, "Finish your current Home edit first.", Toast.LENGTH_LONG).show();
+        }
         if (waiting && busy) return;
         waiting = busy;
         int offset = scroll == null ? 0 : scroll.getScrollY();
@@ -204,7 +235,20 @@ public final class Home extends Activity {
         int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
         getWindow().getInsetsController().setSystemBarsAppearance(dark ? 0 : light, light);
         LinearLayout top = row(panel);
-        text(top, preview ? "PREVIEW" : "forma", preview ? 16 : 24, true);
+        Intent assistant = getPackageManager().getLaunchIntentForPackage("works.forma.ask");
+        if (assistant != null && !preview && !busy && !broken) {
+            assistant.putExtra("origin", getPackageName());
+            Button general = action(top, "Ask Forma", true, () -> {
+                try {
+                    startActivity(assistant);
+                } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                    Toast.makeText(this, "Ask Forma is unavailable.", Toast.LENGTH_SHORT).show();
+                }
+            });
+            general.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+        } else {
+            text(top, preview ? "PREVIEW" : "forma", preview ? 16 : 24, true);
+        }
         action(top, "Apps", false, () -> startActivity(new Intent(this, Apps.class)));
         action(top, "Settings", false, () -> startActivity(new Intent(Settings.ACTION_SETTINGS)));
         LinearLayout feedback = revision == null ? panel : row(panel);
@@ -249,7 +293,7 @@ public final class Home extends Activity {
             action(bar, "Cancel request", false, session::cancel);
         } else {
             if (undo) action(bar, "Undo layout", false, session::undo);
-            action(bar, "Ask Forma", true, () -> ask(""));
+            action(bar, assistant == null ? "Ask Forma" : "Edit Home", true, () -> ask(""));
         }
         if (!preview && message.isEmpty()) scroll.post(() -> scroll.scrollTo(0, offset));
     }

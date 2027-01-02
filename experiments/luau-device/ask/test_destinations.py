@@ -38,6 +38,10 @@ class Choices(unittest.TestCase):
         infer.assert_not_called()
 
     def test_wrong_place_has_no_global_fallback(self):
+        for prompt, key in [("A los ajustes de almacenamiento", "storage"),
+                            ("Apri le impostazioni suoni", "sound"),
+                            ("Fammi vedere le reti senza fili", "wifi")]:
+            self.assertEqual(list(destinations.possible(prompt, "Clock", self.apps)), [key])
         for prompt in ("Open notification settings for Files", "Manage notifications for Maps",
                        "Mostrar notificaciones para Correo", "Notifiche di Calendar",
                        "Open Gmail notification settings", "Open Gmail settings",

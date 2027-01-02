@@ -16,6 +16,8 @@ import android.os.Process;
 import android.provider.Settings;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
@@ -247,6 +249,15 @@ public final class Ask extends Activity {
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         input.setMinLines(1);
         input.setMaxLines(4);
+        // A new draft suspends the old button even before it is sent.
+        input.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            public void afterTextChanged(Editable s) {
+                if (suggestion != null)
+                    suggestion.setVisibility(s.length() == 0 ? View.VISIBLE : View.GONE);
+            }
+        });
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(500)});
         input.setPadding(dp(10), dp(10), dp(6), dp(10));
         input.setImeOptions(EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING | EditorInfo.IME_ACTION_SEND);
@@ -321,6 +332,7 @@ public final class Ask extends Activity {
         }
         if (history.isEmpty()) thread.removeAllViews();
         if (suggestion != null) thread.removeView(suggestion);
+        suggestion = null;
         input.setText("");
         input.setHint("Ask a follow-up");
         getWindow().getInsetsController().hide(WindowInsets.Type.ime());
@@ -424,10 +436,17 @@ public final class Ask extends Activity {
                     pending.setText("Forma Home isn’t installed on this phone. I can’t offer a layout preview here.");
                     break;
                 }
-                if (question.length() > 240) {
-                    pending.setText("Home accepts 240 characters. Shorten this request to continue.");
+                if (question.length() > 240 || question.matches("(?s).*[\\p{Cntrl}\\p{Cf}].*")) {
+                    pending.setText("Home accepts a single line of up to 240 characters.");
                     break;
                 }
+                Intent review = new Intent("works.forma.home.REVIEW_DRAFT").setPackage(HOME)
+                        .putExtra(Intent.EXTRA_TEXT, question);
+                if (review.resolveActivity(getPackageManager()) != null) {
+                    pending.setText("Review the draft in Home before requesting a preview.");
+                    return button(thread, "Review in Forma Home", true, () -> launch(review));
+                }
+                // Older standalone Home lab builds have no draft entry point.
                 pending.setText("In Forma Home, tap Ask Forma and paste the request to preview your layout.");
                 String draft = question;
                 return button(thread, "Copy request and open Home", true, () -> {
