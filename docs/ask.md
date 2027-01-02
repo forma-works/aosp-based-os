@@ -67,6 +67,8 @@ bash "$ask/mac-check.sh" --all
 
 Type `/app Files` to change apps or `/share Boarding moved to gate C3` to attach text. Ask “Which gate?” Use `/quit` to stop the session. The terminal prints proposals only. The first run caches the [build tools](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/ask/MAC-NATIVE.md) and [Qwen model](https://github.com/forma-works/aosp-based-os/blob/main/experiments/luau-device/ask/MAC.md) under `.forma-cache`. Run one model client at a time.
 
+To test Home layouts, run `bash "$ask/mac-check.sh" --replay` with Git, CMake and a C++17 compiler. The Mac builds the same Luau revision used on Android and runs [recorded Home edits](../home-lab/#measure-one-correction) through the Java layout and journal. This checks how a proposed layout behaves after save, reopen and undo.
+
 Record both turns of the synthetic scenarios, then replay them offline.
 
 ~~~sh

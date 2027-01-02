@@ -2,8 +2,8 @@
 # Compile and verify the lab APKs on Apple silicon without a system SDK or JDK.
 set -euo pipefail
 umask 077
-if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --all ) ]]; then
-    echo "Usage: bash mac-check.sh [--all]" >&2
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --all && ${1:-} != --replay ) ]]; then
+    echo "Usage: bash mac-check.sh [--all | --replay]" >&2
     exit 2
 fi
 if [[ $(uname -sm) != "Darwin arm64" ]]; then
@@ -82,7 +82,7 @@ for entry in android.intent.action.{ASSIST,PROCESS_TEXT,SEND} android.service.qu
 done
 echo "Verified lab APK at $apk"
 
-if [[ ${1:-} == --all ]]; then
+if [[ ${1:-} == --all || ${1:-} == --replay ]]; then
     # build-lab.sh runs the JVM tests before packaging. Reading has an
     # explicit activity only, so checking for a launcher would reject it.
     for lab in home reading; do
@@ -104,4 +104,33 @@ if [[ ${1:-} == --all ]]; then
     done
     mv "$work/labs/"*.apk* "$cache/lab/"
     echo "Verified Home and Reading APKs at $cache/lab/"
+fi
+
+if [[ ${1:-} == --replay ]]; then
+    # Exercise recorded edits through Luau and the Java journal. No emulator,
+    # Android bindings, model service or fresh inference is involved.
+    for tool in cmake c++ git; do
+        command -v "$tool" >/dev/null || { echo "Install $tool to run --replay" >&2; exit 2; }
+    done
+    bench="$here/../eval/home"
+    records="$bench/../results/recovery-f8e7c5c"
+    (cd "$records" && shasum -a 256 -c SHA256SUMS)
+    rev=$(cd "$here/.." && python3 -B -c 'from verify import REV; print(REV)')
+    probe="$cache/recipe-$rev"
+    # A failed first fetch must not leave a half-created checkout in the cache.
+    if [[ ! -d "$probe/luau" ]]; then
+        git init -q "$work/luau"
+        git -C "$work/luau" fetch --depth=1 https://github.com/luau-lang/luau.git "$rev"
+        git -C "$work/luau" checkout --detach "$rev"
+        mkdir -p "$probe"
+        mv "$work/luau" "$probe/luau"
+    fi
+    bash "$bench/build-probe.sh" "$probe"
+    for author in local grounded; do
+        echo "Replaying $author with the compiled recipe"
+        python3 -B "$bench/one_correction.py" --author "$author" --probe "$probe" \
+            --replay "$records/$author.jsonl"
+        python3 -B "$bench/one_correction.py" --author "$author" --probe "$probe" \
+            --suite surfaces --replay "$records/surfaces-$author.jsonl"
+    done
 fi

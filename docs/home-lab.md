@@ -92,6 +92,8 @@ The [132 scenarios](https://github.com/forma-works/aosp-based-os/blob/main/exper
 
 [See the results](../research/#how-often-does-one-correction-work) or replay the four recordings from the repository root with Python. The separate `surfaces` set gives the same name to a Home card and something in another app or Android. A pair passes if the author builds the right Home screen and explicitly declines both wordings targeting the other place.
 
+On Apple silicon, `bash experiments/luau-device/ask/mac-check.sh --replay` builds the APKs and replays all four recordings through the compiled Luau and Java code. This uses Git, CMake and a C++17 compiler. The [Mac guide](../ask/#develop-on-a-mac-without-a-phone) also covers trying new questions locally.
+
 ~~~sh
 bench=experiments/luau-device/eval/home
 results=experiments/luau-device/eval/results/recovery-f8e7c5c
