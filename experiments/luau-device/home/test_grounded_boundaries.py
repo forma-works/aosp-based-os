@@ -11,7 +11,7 @@ class GroundedBoundaries(unittest.TestCase):
     counters = empty + [["count", "read", "Reading", "5"], ["count", "walk", "Walks", "7"]]
 
     def propose(self, prompt, action, **fields):
-        replies = [dict(action=action), dict(action=action, **fields)]
+        replies = [dict(action=action), dict(action=action, **fields), {"effect": "layout_only"}]
         base = self.counters if action == "goal" else self.empty
         with patch.object(local_model, "complete", side_effect=replies):
             return grounded.infer(prompt, base)

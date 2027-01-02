@@ -16,7 +16,7 @@ class Grounded(unittest.TestCase):
     def ask(self, prompt, layout, action, **args):
         original = deepcopy(layout)
         with patch.object(local_model, "complete", side_effect=[
-                dict(action=action), dict(action=action, **args)]) as call:
+                dict(action=action), dict(action=action, **args), {"effect": "layout_only"}]) as call:
             reply = grounded.infer(prompt, layout)
         self.assertEqual(original, layout)
         self.assertNotIn("id", repr(call.call_args_list[0].args[2]["cards"]))
@@ -28,7 +28,8 @@ class Grounded(unittest.TestCase):
             text = "Raise the limit on Reading to eleven"
             edits = grounded.infer(text, self.goals)
             self.assertEqual(edits, [["update", "count", "books", "Reading", "11"]])
-            self.assertEqual(call.call_args.args[2], {"request": text, "candidates": ["Reading"]})
+            self.assertEqual(call.call_args.args[2], {"request": text, "candidates": ["Reading"],
+                                                      "current_goals": {"Reading": "5"}})
             self.assertEqual(call.call_count, 2)
 
     def test_no_model_calls_for_private_data(self):
@@ -89,3 +90,43 @@ class Grounded(unittest.TestCase):
         self.assertEqual([x[3] for x in self.ask(text, self.empty, "checklist", items=items)], items)
         for subset in (items[1:], items[:2], items[::2], items[::-1], ["Gorra, Mate", "Té"], ["Mate", "Mate"]):
             self.assertEqual(self.ask(text, self.empty, "checklist", items=subset), [])
+
+    def test_explicit_list_cannot_be_rerouted_to_a_note(self):
+        with patch.object(local_model, "complete", return_value={
+                "action": "checklist", "items": ["Plums", "Apples"]}) as call:
+            edits = grounded.infer("Shopping list: Plums, Apples", self.empty)
+        self.assertEqual(len(edits), 2)
+        call.assert_called_once()
+        self.assertEqual(set(call.call_args.args[2]), {"request"})
+
+    def test_other_demand_checked_apart_from_the_proposed_answer(self):
+        prompt = "Plums and Apples need boxes. Have them delivered."
+        for effect in grounded.EFFECT["properties"]["effect"]["enum"]:
+            replies = [{"action": "checklist"}, {"action": "checklist", "items": ["Plums", "Apples"]},
+                       {"effect": effect}]
+            with patch.object(local_model, "complete", side_effect=replies) as call:
+                edits = grounded.infer(prompt, self.empty)
+            self.assertEqual(bool(edits), effect == "layout_only")
+            self.assertEqual(call.call_args.args[2],
+                             {"fragments": ["Have them delivered", "<items> need boxes"]})
+
+    def test_invalid_audit_may_not_add_edits(self):
+        replies = [dict(action="first"),
+                   dict(effect="layout_only", edits=[["first", "a"]])]
+        with patch.object(local_model, "complete", side_effect=replies), self.assertRaises(ValueError):
+            grounded.infer("Move Work first and leave its name", self.clocks)
+
+    def test_instruction_cannot_be_its_own_note(self):
+        text = "Increase my goal"
+        self.assertEqual(self.ask(text, self.empty, "note", text=text), [])
+
+    def test_explicit_and_partial_source_goals(self):
+        for text, amount in (("Set Jogging to 5. Keep Reading alone", "5"),
+                             ("Make 5 the new goal for Jogging", "five")):
+            self.assertEqual(self.ask(text, self.goals, "goal", target="Jogging", amount=amount),
+                             [["update", "count", "run", "Jogging", "5"]])
+
+    def test_move_only_uses_the_named_card(self):
+        with patch.object(local_model, "complete", return_value={"action": "first"}) as call:
+            self.assertEqual(grounded.infer("Put Work on top", self.clocks), [["first", "b"]])
+            call.assert_called_once()
