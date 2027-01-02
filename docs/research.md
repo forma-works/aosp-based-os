@@ -13,6 +13,7 @@ Use these experiments to check a design assumption. Each result applies to its f
 
 | Design decision | Relevant evidence |
 | --- | --- |
+| Can Ask Forma choose an appropriate response from different apps? | [One correction in three languages](#what-can-ask-forma-do-with-one-correction) |
 | Can a model compose unfamiliar button behavior? | [Panel study](#can-the-author-compose-unfamiliar-behavior) |
 | Can the model change a chart without reading the purchases? | [Expense tracker](../spending/) and [language and device checks](#expense-tracker-checks) |
 | Can a user reach the right screen within one correction? | [132 scenarios](#how-often-does-one-correction-work) and [12 pairs across apps and Android](#can-forma-identify-which-screen-to-change) |
@@ -25,6 +26,33 @@ Use these experiments to check a design assumption. Each result applies to its f
 | Identify a panel across app updates | [Independent apps](../independent-apps/) and [duplicate group names](../two-spaces/) |
 | Change the script or expand host authority? | [Capability boundaries](../capability-boundary/) |
 | Trust a label or wait for fresh data? | [Reader invariants](../discovering-invariants/) and [chat readiness](../chat-readiness/) |
+
+## What can Ask Forma do with one correction?
+
+On January 2, 2027 we tested [Ask Forma](../ask/) on Apple silicon without an Android guest. The terminal and Android listener use the same router. The terminal supplies synthetic app names. Qwen3 4B Q4_K_M ran locally with llama.cpp b13735, greedy decoding and thinking disabled. The two sets cover English, Italian and Argentine Spanish. Each case includes an initial request, an optional excerpt, one scripted correction and a rubric. We always ran both turns, including after a correct response.
+
+| Set and version | Correct route first | By second turn | Wrong proposal on either turn |
+| --- | --- | --- | --- |
+| Development, initial | 6/16 | 8/16 | 0/16 |
+| Development, revised | 14/16 | 15/16 | 0/16 |
+| Fresh challenge, same revision | 12/16 | 14/16 | 0/16 |
+| Same challenge after review | 14/16 | 15/16 | 0/16 |
+
+The revised router lets the model accept or decline a shortcut whose destination the host can match to words in the current request. A correction can retain the category of the last proposal. The new destination must still be explicit. A conversation about selected text can only return text.
+
+**What the user actually received.** Reviewing the fresh replies against the rubrics gave **10/16 on the first attempt and 13/16 with one correction**. The second turn recovered a translation, a request to change Calculator’s keypad and a ringtone settings request. Three cases still missed. Forma gave no Storage shortcut, told someone to open Files from Files, and invented a personal excuse in an Italian draft. The last two counted as correct routes because the expected response was text. Conversely, Forma correctly explained that it could not delete files, even though it labeled the refusal as an answer.
+
+The rerun added recognition of free space and ringtone requests and directions for finding an installed app. It fixed the Storage and Files misses. The invented excuse remained. This rerun measures regression on cases we had already seen.
+
+These are synthetic conversations. A proposal counts as a handoff. No one verified a completed task or a finished Home layout in these scores. The development cases informed the implementation. We scored the separate challenge once before reviewing it and used it for regression checks afterward. Even the development set contains a factual miss about why London and New York shift their clocks on different dates.
+
+[Recorded conversations](https://github.com/forma-works/aosp-based-os/tree/main/experiments/luau-device/ask/results) include both turns and elapsed times. Replay the fresh run without a model from the repository root.
+
+~~~sh
+ask=experiments/luau-device/ask
+python3 -B "$ask/trials.py" --deck "$ask/challenges.jsonl" \
+  --replay "$ask/results/0f1a1cd-challenges.jsonl" --review
+~~~
 
 ## Can the author compose unfamiliar behavior?
 

@@ -51,9 +51,9 @@ gcloud compute ssh YOUR_VM --zone YOUR_ZONE --ssh-key-expire-after=15m -- \
   -L 127.0.0.1:8080:127.0.0.1:8080
 ~~~
 
-Choose **Web Preview** on port **8080**. Keep the tunnel open. **Forma** returns to the lab from any app. **Home** opens the guest’s default launcher. Use **Wake** and swipe up if the phone sleeps.
+Choose **Web Preview** on port **8080**. Keep the tunnel open. **Ask Forma** below the phone brings up the [system-wide assistant](../ask/) over the current app when the Ask APK and listener are installed. **Forma Home** opens the layout lab. **Home** opens the guest’s default launcher. Use **Wake** and swipe up if the phone sleeps.
 
-1. On Android, tap **Ask Forma** and tap the text field. Choose “Give me a counter for six glasses of water” in the viewer. Click **Type on phone**. This types into the focused field. The shortcut accepts up to 240 printable ASCII characters.
+1. Press **Forma Home** in the viewer. In the launcher, tap **Edit Home** at the bottom, then tap the text field. Older builds and the standalone Home lab label the editor **Ask Forma**. Type “Give me a counter for six glasses of water” in the viewer. Click **Type on phone**. This types into the focused field. The shortcut accepts up to 240 printable ASCII characters.
 2. Verify the text on Android, tap **Request preview**, then **Save layout** if the goal is six. Tap **+** twice.
 3. Repeat with “Add a clock for Tokyo”. Check the clock and **2 / 6** together. Save. **Undo layout** should remove the clock and keep both glasses.
 
@@ -69,7 +69,7 @@ Saving changes the Home layout only. A checkbox named “Wi-Fi” still needs a 
 
 For example, suppose you ask for night mode, Rome time and a water goal of eight. If the preview shows Rome but still says 2 / 6, discard it. Edit the request to name the Water counter. Check for 2 / 8, Rome and the night background together before saving.
 
-**Request preview** sends the entire edited request and the current public layout under a fresh ID. Include everything you still want. The author sees no conversation history or discarded preview. **Cancel** closes the editor without sending. **Ask Forma** opens a blank field.
+**Request preview** sends the entire edited request and the current public layout under a fresh ID. Include everything you still want. The author sees no conversation history or discarded preview. **Cancel** closes the editor without sending. With both apps installed, **Edit Home** opens a blank field and **Ask Forma** opens the general assistant.
 
 Home keeps one submitted draft in memory during review and correction. Saving, changing progress, cancelling a pending request or restarting the process clears it. The draft stays out of the saved layout and undo history.
 
@@ -321,7 +321,7 @@ adb shell am start -W -n works.forma.home/.Home
 python3 -B "$home/bridge.py" --serial "$ANDROID_SERIAL" --codex --listen
 ~~~
 
-Wait for **Connected** in the terminal. Tap **Ask Forma**, enter the travel request and choose **Request preview**. Review the actual cards, titles, zones and goals. Use **Discard** to keep the current layout or **Save layout** to replace it. Repeat for the follow-up. Stop the bridge with Ctrl+C. Try the counter, checkbox, Apps and Undo layout with the bridge stopped. Reopen after a process restart.
+Wait for **Connected** in the terminal. Tap the bottom editor button, labeled **Ask Forma** in the standalone lab or **Edit Home** with both apps installed. Enter the travel request and choose **Request preview**. Review the actual cards, titles, zones and goals. Use **Discard** to keep the current layout or **Save layout** to replace it. Repeat for the follow-up. Stop the bridge with Ctrl+C. Try the counter, checkbox, Apps and Undo layout with the bridge stopped. Reopen after a process restart.
 
 ~~~sh
 adb shell am force-stop works.forma.home

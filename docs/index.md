@@ -15,7 +15,7 @@ Forma separates authoring from execution. The model helps create or revise an **
 
 [Explore the architecture](architecture/) by following a reading timer from a double-tap to a confirmed Android policy change. The chapter distinguishes the proposed system from the standalone Luau experiments you can run today.
 
-The [agent plan](agent-plan/) follows a travel request through Home, app actions and reminders. To try the current launcher, [control a remote Android phone](home-lab/#control-a-remote-phone).
+Try [Ask Forma](ask/) over an Android app or run the same conversation with sample app names on a Mac. The [agent plan](agent-plan/) follows a travel request through Home, app actions and reminders.
 
 ## Run your first check
 
@@ -33,6 +33,7 @@ A successful exit means the recorded observations satisfy the audit. Open `exper
 
 | I want to… | Start here | Check the result |
 | --- | --- | --- |
+| Ask from different apps | [Ask Forma](ask/) | Open a conversation from Clock and Settings, check each suggested destination and return |
 | Create a local expense tracker | [Expense tracker](spending/) | Compare the cash and card subtotals after a follow-up |
 | Build a customizable home screen | [Home lab](home-lab/) | Check preview, local taps, restart and undo |
 | Run a Luau script on Android | [Read a device value](device-model/) | Compare raw bytes with Android |

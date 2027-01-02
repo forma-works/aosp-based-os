@@ -17,6 +17,7 @@ The proposed design separates authoring from execution. A model helps the owner 
 | Add a host function | [Binding tutorial](docs/extend.md) | Compare with an independent Android read and reject invalid calls |
 | Change a visible label | [UI fixture](docs/visible-change.md) | Check both labels and reset |
 | Run a local model with Android | [Expense tracker](docs/spending.md) | Create a chart, refine the grouping and verify the original entries |
+| Ask from any app | [Ask Forma](docs/ask.md) | Try a conversation on a Mac, then verify the same assistant on Android 17 |
 | Build a customizable launcher | [Home lab](docs/home-lab.md) | Preview a dashboard, change its goal and undo without losing progress |
 | Try the launcher remotely | [Private Android viewer](docs/home-lab.md#control-a-remote-phone) | Save a counter, tap twice and add a clock without losing progress |
 | Plan the next agent capabilities | [Agent plan](docs/agent-plan.md) | Test one itinerary across Home, directions and a scheduled reminder |

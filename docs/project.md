@@ -10,6 +10,8 @@ nav_title: Workspace brief
 
 Project context for Codex CLI and VS Code. When setting up a new machine, use the [current build guide](https://github.com/forma-works/aosp-based-os#build-and-run-android). The VM setup and build checkpoints below are historical.
 
+**January 2, 2027.** Start assistant work on the [Mac](../ask/#develop-on-a-mac-without-a-phone). It can run the local model, replay conversations, build all three lab APKs and test Java behavior. Use the [Android 17 emulator workflow](https://github.com/forma-works/aosp-based-os/actions/workflows/ask.yml) for app switching and screen checks. Reserve the AOSP host for platform builds and Cuttlefish-specific integration. This changes where we test. The [agent plan](../agent-plan/) still targets Android 17.
+
 ## Goal
 
 I am building a custom Android OS on top of AOSP from a MacBook Pro. I use Codex CLI over SSH and VS Code Remote SSH from the MacBook Pro to work in the Linux checkout. The Ubuntu VM builds the userdebug image, runs one Cuttlefish instance, and handles device verification with adb and atest.

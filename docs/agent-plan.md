@@ -12,7 +12,9 @@ nav_title: Agent plan
 
 One conversation should let the owner customize the phone, do something now and schedule work. Each part needs its own destination, approval and evidence that it worked. Start with a fictional itinerary shared with Forma and a test clock. Let someone correct “tomorrow” to “tonight at seven” without changing the route or the Home card.
 
-**Try it today.** The [Android Home lab](../home-lab/#control-a-remote-phone) supports typed requests, layout previews, local interactions and undo. Its native fallback keeps Settings accessible when a saved layout is damaged. Our [spoken requests](../spoken-requests/) used synthetic transcripts. System-wide recovery, microphone input, cross-app execution and scheduled agent tasks are proposed work.
+**Try it today.** Open [Ask Forma](../ask/) from Quick Settings, the remote viewer or Android’s text sharing menu. The sheet answers questions and can offer a specific app or Settings page to open after a tap. It knows the foreground app’s name when available. It can only read text the owner explicitly provides. Test the conversation and build the APK on a Mac, then check app switching on a fresh Android 17 emulator.
+
+The [Android Home lab](../home-lab/#control-a-remote-phone) handles layout previews, local interactions and undo. Its native fallback keeps Settings accessible when a saved layout is damaged. Our [spoken requests](../spoken-requests/) used synthetic transcripts. System-wide recovery, microphone input, operating controls in another app and scheduled agent tasks are proposed work.
 
 ## What to build for
 
