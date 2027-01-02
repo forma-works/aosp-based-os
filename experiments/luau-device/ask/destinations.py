@@ -69,11 +69,30 @@ def single_scope(prompt):
         words(prompt).replace("senza fili", "wireless"))
 
 
+def home_edit(prompt):
+    """The phone's dashboard is distinct from an app's own home page."""
+    text = words(prompt)
+    if not single_scope(prompt) or re.search(
+            r"\b(?:inside|within|dentro|interno|feed|tab|pestana|home page|pagina de inicio|"
+            r"this app|questa app|esta app|describe|descrivi|read|leggi)\b", text):
+        return False
+    if re.match(r"(?:what|which|how|why|quale|cosa|come|como|que hay)\b", text):
+        return False
+    # A destination alone does not establish an edit. Require a change verb
+    # or a concrete dashboard element, including short noun-phrase follow-ups.
+    return bool(re.search(
+        r"\b(?:add|put|place|pin|remove|move|hide|customize|edit|redesign|change|make|"
+        r"aggiungi|metti|togli|sposta|modifica|cambia|vorrei|agrega|agregame|pone|poneme|"
+        r"quita|quiero|clock|time|note|checklist|checkbox|counter|widget|tracker|"
+        r"orologio|ora|nota|lista|contatore|reloj|hora|casilla|casillita|contador)\b", text))
+
+
 def system_page(phrase, key):
     """Accept an unqualified page name but never throw an unknown qualifier away."""
     titles = PAGES[key][1:]
     return any(phrase.endswith(" " + name) and phrase[:-(len(name) + 1)] in (
         "bring up", "go to", "take me to", "open", "apri", "impostazioni",
+        "abri", "abre", "mostrame", "mostrami", "fammi vedere",
         "apri le impostazioni", "alle impostazioni di", "ajustes de", "a los ajustes de",
         "abri los ajustes de", "abre los ajustes de", "configuracion de", "a la configuracion de"
     ) for name in titles)
@@ -94,6 +113,8 @@ def possible(prompt, app, apps):
         return {key: {"kind": kind, "target": target, "text": label}}
 
     if mentions(*HOME):
+        if not home_edit(prompt):
+            return {}
         return card("home", "home", "", "Customize the Home screen with the requested layout?")
 
     # Settings and Phone can also be nouns modifying a system page.
@@ -102,11 +123,12 @@ def possible(prompt, app, apps):
         return {}
     matches = [a for a in apps if words(a) != "settings"
                and mentions(words(a), *LOCAL_NAMES.get(words(a), ()))]
-    if pages:
+    if pages and "notifications" not in pages:
         matches = [a for a in matches if words(a) != "phone"]
     if len(matches) > 1:
         return {}
     contextual = mentions(*CURRENT) or bool(app and app in matches)
+    explicit_system = mentions("device", "system", "android", "sistema", "global")
     if "notifications" in pages:
         # Never suggest global preferences to resolve an app-specific request.
         if contextual and app and (not matches or app in matches):
@@ -114,6 +136,9 @@ def possible(prompt, app, apps):
                         f"Open notification settings for {app}?")
         if contextual or matches or mentions("app", "application", "aplicacion", "applicazione",
                                              "for", "de", "di", "per", "para"):
+            return {}
+        # A qualifier may be an unlisted app, even without the word "settings".
+        if not explicit_system and not system_page(text.strip(), "notifications"):
             return {}
     if app and contextual and (not matches or app in matches):
         if mentions(*SETTINGS, "info", "informacion", "informazioni", "permissions", "permessi",
@@ -123,7 +148,7 @@ def possible(prompt, app, apps):
     # evidence that the user wants system preferences. Prefer a miss.
     if mentions(*SETTINGS) and not contextual and not matches and not (
             pages and system_page(text.strip(), pages[0])):
-        if not mentions("phone", "device", "system", "android", "telefono", "sistema"):
+        if not explicit_system and not mentions("phone", "telefono"):
             return {}
     if len(pages) == 1 and not matches and not contextual:
         key = pages[0]

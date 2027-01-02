@@ -152,7 +152,7 @@ def direct(prompt, app, apps):
     # A destination must be explicitly named. The current app is never a
     # substitute for a Home request, even if a Home card shares its name.
     home = r"(?:my |the )?(?:forma )?home(?: screen)?"
-    if destinations.single_scope(command) and not re.search(r"[.!?]", command) and re.fullmatch(
+    if destinations.home_edit(command) and not re.search(r"[.!?]", command) and re.fullmatch(
             rf"(?:add|put|place|pin|remove|move|hide) .+ (?:to|on|from) {home}|"
             rf"(?:customize|edit|redesign) {home}", command):
         return reply("home", "Review this request in Forma Home. You decide whether to save it.")

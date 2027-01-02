@@ -67,6 +67,25 @@ class Choices(unittest.TestCase):
                 model.assert_not_called()
                 converse.assert_called_once()
 
+    def test_no_proposals_for_reading_or_editing_an_apps_own_home(self):
+        for prompt in ("Describe my Home screen", "What's on my Home screen?",
+                       "Pin the flash option to my home inside Camera.",
+                       "Hide a widget inside this app on Home",
+                       "Modifica la home dentro questa app", "Poneme un reloj en la pestaña Home"):
+            with self.subTest(prompt=prompt):
+                self.assertIsNone(router.direct(prompt, "Camera", self.apps))
+                self.assertFalse(destinations.possible(prompt, "Camera", self.apps))
+
+    def test_notification_scope_never_defaults_to_global_for_an_unlisted_app(self):
+        for prompt in ("Open Telegram notifications", "Open Phone notifications",
+                       "Open Telegram alerts", "Abrí notificaciones de Telegram"):
+            with self.subTest(prompt=prompt):
+                self.assertFalse(destinations.possible(prompt, "Files", self.apps))
+        candidate = destinations.possible("Open Phone notifications", "Phone", self.apps)
+        self.assertEqual(list(candidate), ["app_notifications"])
+        self.assertEqual(list(destinations.possible("Open alerts", "Phone", self.apps)),
+                         ["notifications"])
+
     def test_selection_never_supplies_a_handoff_or_loses_a_reference(self):
         for prompt in ("Put this on Home", "Open Camera"):
             req = dict(self.request, prompt=prompt, shared="Dinner starts at 8 pm.")
